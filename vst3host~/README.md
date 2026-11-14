@@ -12,27 +12,37 @@ the PreSonus `IGainReductionInfo` extension — the same data REAPER shows in it
  L   R   gain red. dB   info (param / paraminfo / latency / loaded / gr_supported)
 ```
 
-> Status: written against VST3 SDK 3.7.x and max-sdk 8.x/9.x but **not yet compiled**.
-> Expect a few small compile fixes on first build — paste the errors back to Claude.
+> Status: builds (universal) against the current vst3sdk and max-sdk (max-sdk-base
+> FetchContent layout). Not yet tested in Max.
 
 ---
 
 ## Build
 
-Requirements: macOS, Xcode (or Command Line Tools), CMake ≥ 3.19, git.
+Requirements: macOS, Xcode (or Command Line Tools), CMake ≥ 3.25, git.
+
+**Quick way:** `./build.sh` fetches both SDKs (next to this folder), builds, and installs
+into `~/Documents/Max 9/Packages/vst3host/externals`. Options: `--debug`, `--no-install`;
+override the destination with `MAX_PACKAGES=...`. Afterwards `./clean.sh` removes the
+build tree (`--all` also removes the SDK clones, `-n` for a dry run).
+
+Manual steps:
 
 ```bash
 # 1. SDKs
 git clone --recursive https://github.com/Cycling74/max-sdk.git
 git clone --recursive https://github.com/steinbergmedia/vst3sdk.git
 
-# 2. Put this folder inside the Max SDK's source tree
-cp -R "vst3host~" max-sdk/source/audio/
+# 2. Put this folder inside the Max SDK's source tree (a symlink keeps one copy)
+#    and register it — source/audio/CMakeLists.txt lists subfolders explicitly
+ln -s "../../../vst3host~" "max-sdk/source/audio/vst3host~"
+echo 'add_subdirectory(vst3host~)' >> max-sdk/source/audio/CMakeLists.txt
 
 # 3. Configure + build only this target
 cd max-sdk && mkdir -p build && cd build
 cmake -G Xcode -DVST3_SDK_ROOT="$PWD/../../vst3sdk" ..
-cmake --build . --config Release --target "vst3host~"
+cmake --build . --config Release --target vst3host_tilde
+
 ```
 
 The result is `max-sdk/externals/vst3host~.mxo` (universal arm64 + x86_64).

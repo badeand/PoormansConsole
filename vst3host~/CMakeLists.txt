@@ -1,12 +1,17 @@
-# vst3host~ — drop this folder into  max-sdk/source/audio/vst3host~
+# vst3host~ — drop this folder into  max-sdk/source/audio/vst3host~,
+# add `add_subdirectory(vst3host~)` to max-sdk/source/audio/CMakeLists.txt
 # and configure max-sdk with -DVST3_SDK_ROOT=/path/to/vst3sdk  (macOS only)
-
-include(${CMAKE_CURRENT_SOURCE_DIR}/../../max-sdk-base/script/max-pretarget.cmake)
+#
+# Uses the current max-sdk-base layout: project() creates the MODULE target
+# `vst3host_tilde` (output vst3host~.mxo) and links Max::Max / Max::MSP.
 
 if(NOT APPLE)
 	message(STATUS "vst3host~: macOS only for now, skipping")
 	return()
 endif()
+
+set_property(DIRECTORY PROPERTY max::external YES)
+project(vst3host_tilde LANGUAGES C CXX OBJCXX)
 
 #--- VST3 SDK ---------------------------------------------------------------
 set(VST3_SDK_ROOT "" CACHE PATH "Path to a clone of github.com/steinbergmedia/vst3sdk (recursive)")
@@ -48,6 +53,8 @@ set(VST3_HOSTING_SRC
 	"${SDK}/public.sdk/source/vst/hosting/eventlist.cpp"
 	"${SDK}/public.sdk/source/vst/vstinitiids.cpp"
 	"${SDK}/public.sdk/source/common/memorystream.cpp"
+	"${SDK}/public.sdk/source/common/commoniids.cpp"       # IPlugView / IPlugFrame IIDs
+	"${SDK}/public.sdk/source/common/threadchecker_mac.mm" # used by ConnectionProxy
 )
 # file names that moved between SDK versions
 foreach(_f
@@ -61,17 +68,12 @@ endforeach()
 # module_mac.mm in the SDK requires ARC; so does our editor
 set_source_files_properties(
 	"${SDK}/public.sdk/source/vst/hosting/module_mac.mm"
+	"${SDK}/public.sdk/source/common/threadchecker_mac.mm"
 	"${CMAKE_CURRENT_SOURCE_DIR}/editor_mac.mm"
 	PROPERTIES COMPILE_FLAGS "-fobjc-arc")
 
-#--- Max external -------------------------------------------------------------
-include_directories(
-	"${MAX_SDK_INCLUDES}"
-	"${MAX_SDK_MSP_INCLUDES}"
-	"${MAX_SDK_JIT_INCLUDES}"
-)
-
-add_library(${PROJECT_NAME} MODULE
+#--- Max external (target created by max-sdk-base on project()) --------------
+target_sources(${PROJECT_NAME} PRIVATE
 	"${CMAKE_CURRENT_SOURCE_DIR}/vst3host~.cpp"
 	"${CMAKE_CURRENT_SOURCE_DIR}/editor_mac.mm"
 	"${CMAKE_CURRENT_SOURCE_DIR}/editor_mac.h"
@@ -85,11 +87,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 	$<$<CONFIG:Debug>:DEVELOPMENT=1>
 	$<$<NOT:$<CONFIG:Debug>>:RELEASE=1>
 )
-# link_options (not target_link_libraries) so we don't clash with the
-# signature max-posttarget.cmake uses
-target_link_options(${PROJECT_NAME} PRIVATE
-	"SHELL:-framework Cocoa"
-	"SHELL:-framework CoreFoundation"
+target_link_libraries(${PROJECT_NAME} PRIVATE
+	"-framework Cocoa"
+	"-framework CoreFoundation"
 )
-
-include(${CMAKE_CURRENT_SOURCE_DIR}/../../max-sdk-base/script/max-posttarget.cmake)
