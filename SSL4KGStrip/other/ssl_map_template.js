@@ -3,13 +3,18 @@
 //
 // inlet 0 : "<varname> <value>" from a panel control (physical units, enum index or 0/1)
 // inlet 1 : info outlet of vst3host~ (param / loaded / gr_supported / latency ...)
-// outlet 0: "param <index> <0..1>" to vst3host~
+// inlet 2 : gain reduction in dB from vst3host~ (forwarded to PoormansConsole)
+// inlet 3 : "init" from live.thisdevice, "editor <device id>" from [r pmc_cmd]
+// outlet 0: "param <index> <0..1>" / "open" to vst3host~
 // outlet 1: DYNAMICS IN state (0/1) for the GR meter's bottom LED
+//
+// PoormansConsole link: GR goes to the global receive "pmc_meter" as "<device id> <dB>".
+// The console finds this device and its parameters through the Live API by itself.
 //
 // Each plug-in parameter is a piecewise-linear taper; SPEC holds [normalized, physical]
 // breakpoints taken from the plug-in's own display strings (tools/vst3dump).
 
-inlets = 2;
+inlets = 4;
 outlets = 2;
 autowatch = 0;
 
@@ -129,3 +134,42 @@ function anything() {
 	}
 }
 
+
+
+// --- PoormansConsole link ----------------------------------------------
+var devId = 0;          // this device's Live API id (session-only; re-read every 2 s)
+var idTask = null;
+var lastGr = 999, lastGrTime = 0;
+
+function refreshId() {
+	try {
+		var a = new LiveAPI("this_device");
+		var id = Number(a.id);
+		if (id > 0) devId = id;
+	} catch (e) {}
+}
+
+function init() {
+	refreshId();
+	if (!idTask) {
+		idTask = new Task(refreshId, this);
+		idTask.interval = 2000;
+		idTask.repeat();
+	}
+}
+
+// GR from vst3host~: only send changes, plus a refresh every second for late listeners
+function msg_float(v) {
+	if (inlet != 2 || !devId) return;
+	var t = now();
+	if (Math.abs(v - lastGr) < 0.05 && t - lastGrTime < 1000) return;
+	lastGr = v;
+	lastGrTime = t;
+	messnamed("pmc_meter", devId, v);
+}
+function msg_int(v) { msg_float(v); }
+
+// "editor <id>" on pmc_cmd: open the SSL editor of the addressed strip
+function editor(id) {
+	if (devId && Number(id) == devId && loaded) outlet(0, "open");
+}

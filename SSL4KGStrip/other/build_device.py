@@ -298,9 +298,18 @@ state = add({"maxclass": "newobj", "text": "pattr sslstate @bindto sslhost", "va
                  "parameter_longname": "SSL State", "parameter_shortname": "SSL State",
                  "parameter_type": 3, "parameter_invisible": 1}}})
 
-mapper = obj("js ssl_map.js", 2, 2, ["", ""], x=X, y=140, w=120)
+mapper = obj("js ssl_map.js", 4, 2, ["", ""], x=X, y=140, w=120)
 link(mapper, 0, host, 0)
 link(host, 3, mapper, 1)
+link(host, 2, mapper, 2)        # GR -> PoormansConsole (global receive pmc_meter)
+
+# PoormansConsole link: learn our Live device id, take "editor <id>" commands
+thisdev = obj("live.thisdevice", 1, 3, ["bang", "int", "int"], x=X + 280, y=120, w=100)
+initm = msg("init", X + 280, 150)
+pmccmd = obj("r pmc_cmd", 1, 1, [""], x=X + 340, y=150, w=70)
+link(thisdev, 0, initm, 0)
+link(initm, 0, mapper, 3)
+link(pmccmd, 0, mapper, 3)
 
 # =============================================================== Presentation / UI
 panel([0, 0, DEVICE_W, DEVICE_H], BG)

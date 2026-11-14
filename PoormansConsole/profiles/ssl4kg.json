@@ -1,0 +1,42 @@
+{
+ "id": "ssl4kg",
+ "label": "SSL 4K G",
+ "match": ["Input Trim", "Mic Gain", "Comp Threshold", "Dynamics In", "Analogue VCA", "EQ Type"],
+ "source": "../SSL4KGStrip/patchers/SSL4KGStrip.maxpat",
+ "meter": "gr",
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"knob": "Input Trim", "label": "INPUT", "cap": "grey"},
+    {"knob": "Mic Gain", "label": "MIC", "cap": "orange"}],
+   [{"knob": "HPF", "label": "HPF", "cap": "white"},
+    {"knob": "LPF", "label": "LPF", "cap": "white"}],
+   [{"button": "Polarity", "label": "Ø", "led": "amber"},
+    {"button": "Filters In", "label": "FLT IN", "led": "green"}]
+  ]},
+  {"name": "EQ", "enable": "EQ In", "rows": [
+   [{"knob": "HF Gain", "label": "HF", "cap": "red"},
+    {"knob": "HF Freq", "label": "kHz", "cap": "red"}],
+   [{"knob": "HMF Gain", "label": "HMF", "cap": "green"},
+    {"knob": "HMF Freq", "label": "kHz", "cap": "green"}],
+   [{"knob": "LMF Gain", "label": "LMF", "cap": "blue"},
+    {"knob": "LMF Freq", "label": "kHz", "cap": "blue"}],
+   [{"knob": "LF Gain", "label": "LF", "cap": "black"},
+    {"knob": "LF Freq", "label": "Hz", "cap": "black"}],
+   [{"button": "EQ In", "label": "EQ IN", "led": "green"},
+    {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]
+  ]},
+  {"name": "COMP", "enable": "Dynamics In", "rows": [
+   [{"knob": "Comp Ratio", "label": "RATIO", "cap": "grey"},
+    {"knob": "Comp Threshold", "label": "THRESH", "cap": "grey"}],
+   [{"knob": "Comp Release", "label": "RELEASE", "cap": "grey"},
+    {"knob": "Comp Mix", "label": "MIX", "cap": "grey"}],
+   [{"button": "Dynamics In", "label": "DYN IN", "led": "red"},
+    {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output Trim", "label": "OUTPUT", "cap": "grey"},
+    {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]
+  ]}
+ ]
+}

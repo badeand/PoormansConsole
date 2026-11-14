@@ -12,7 +12,13 @@ plugin~ ─► vst3host~ "SSL 4K G" ─► plugout~ / live.meter~
               │ outlet 4: param/loaded ──► ssl_map.js ──► panel (set, no feedback)
 panel ─► [prepend name] ─► ssl_map.js ─► param <index> <0..1> ─► vst3host~
 pattr (Blob) ⇄ vst3host~   full plug-in state saved in the Live Set
+GR ─► ssl_map.js ─► [send pmc_meter] "<device id> <dB>"   ◄─ [r pmc_cmd] "editor <id>"
 ```
+
+The strip also appears in **PoormansConsole** (`../PoormansConsole`), the console window
+for the Master track. The console finds the strip through the Live API by its parameter
+names, so **don't rename parameter longnames** without updating
+`../PoormansConsole/profiles/ssl4kg.json`. The console build fails if they don't match.
 
 ## Requirements
 - `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
