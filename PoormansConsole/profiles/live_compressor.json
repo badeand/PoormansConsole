@@ -1,0 +1,21 @@
+{
+ "id": "live_compressor",
+ "label": "Compressor",
+ "native": ["Compressor2"],
+ "sections": [
+  {"name": "COMP", "enable": "Device On", "rows": [
+   [{"knob": "Threshold", "label": "THRESH", "cap": "grey"},
+    {"knob": "Ratio", "label": "RATIO", "cap": "grey"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "grey"},
+    {"knob": "Release", "label": "RELEASE", "cap": "grey"}],
+   [{"knob": "Knee", "label": "KNEE", "cap": "grey"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "red"},
+    {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"},
+    {"button": "Makeup", "label": "MAKEUP", "led": "green"}]
+  ]}
+ ]
+}

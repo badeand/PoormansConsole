@@ -2,8 +2,9 @@
 
 A Max for Live audio effect for the **Master track**. **OPEN CONSOLE** opens a floating
 window with one column per channel strip device in the Live Set, in the style of a
-console or SSL 360's plug-in mixer. Each column has the track name and colour, INPUT/MIC,
-filters, the 4-band EQ, the compressor with its GR meter, and OUTPUT. The gate is left out.
+console or SSL 360's plug-in mixer. Each column has the track name and colour, the track's
+output meter, INPUT/MIC, filters, the 4-band EQ, the compressor with its GR meter, OUTPUT,
+and a MIX section with Live's own SOLO, MUTE and track volume fader. The gate is left out.
 
 ```
 PoormansConsole.amxd (Master)
@@ -24,6 +25,14 @@ console knobs.
 - Drag a knob up or down. Hold **shift** for fine control. Double-click a knob to reset it
   to its default.
 - Click a button to toggle it. The EQ and COMP sections dim when EQ IN or DYN IN is off.
+- The meter under the header is Live's output meter for the track (`output_meter_left/right`,
+  in Live's own 0..1 meter scale: amber from 0.8, red from 0.92), with a 1.5 s peak hold.
+  MIDI tracks without an instrument show NO AUDIO.
+- MIX controls the Live track, not the strip: **SOLO** and **MUTE** toggle the track's solo
+  and mute (a red outline on MUTE means the track is muted by another track's solo), and the
+  fader is the track volume (drag, shift = fine, double-click = 0 dB). Soloing from the
+  console is additive, like Live's Cmd/Ctrl-click. The Master track has no SOLO/MUTE.
+  Several strips on one track all show the same track mixer.
 - Click a **track header** to select that track in Live. **Double-click** the header to
   open the strip's SSL editor.
 - The console rescans automatically when tracks or devices are added, removed or moved.
@@ -57,6 +66,26 @@ To make a new device send meters, send `<its Live device id> <value>` to the glo
 `pmc_meter` receive. To let it open its editor, handle `editor <id>` from `[r pmc_cmd]`.
 See `init`, `msg_float` and `editor` in `SSL4KGStrip/other/ssl_map_template.js`.
 
+## Native Live devices
+Live's own devices get a column too, each with the track's meter and MIX section:
+
+| Profile | Device (`class_name`) | Shows |
+|---|---|---|
+| `live_compressor` | Compressor (`Compressor2`) | threshold, ratio, attack, release, knee, mix, auto release, output, makeup |
+| `live_glue` | Glue Compressor (`GlueCompressor`) | threshold, ratio, attack, release, range, mix, soft clip, makeup |
+| `live_channeleq` | Channel EQ (`ChannelEq`) | high, mid gain and frequency, low, HPF, output |
+| `live_eq8` | EQ Eight (`Eq8`) | gain and frequency of bands 1 to 8 (A curve), output, scale |
+| `live_utility` | Utility (`StereoGain`) | gain, width, balance, mono, L/R phase |
+
+A native profile has `"native": ["<class_name>", ...]` in place of `match` and `source`, and
+uses the parameter names the Live API reports. The build can't check those names, so after
+each scan the Max Console lists any profile name a device doesn't have, along with all the
+names it does have. A missing parameter shows as a dimmed control. Every section's
+`enable` is `Device On`, so a section dims when the device is off. Native devices have no
+GR meter, and the build rejects `meter` rows in native profiles. Knobs on a positive
+range of 100:1 or more, such as a frequency in Hz, use a log taper. Double-click a
+native device's header to select it and show it in Device View.
+
 ## Rebuilding
 ```
 python3 SSL4KGStrip/other/build_device.py       # first, if the strip changed (profile source)
@@ -73,4 +102,5 @@ shared in `shared/m4l.py`.
   a console opened later still gets a value.
 - Every step of a knob drag is a separate undo entry in Live.
 - After every scan the Max Console lists the track count, the strip count, and each Max device that matched no profile, with the parameter names it was missing.
-- Not yet: Live's own track fader/pan/mute/solo, banking, and a per-strip GR peak hold.
+- The window redraws at up to 30 fps while any track meter moves.
+- Not yet: Live's track pan, banking, and a per-strip GR peak hold.

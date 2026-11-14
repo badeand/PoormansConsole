@@ -1,0 +1,20 @@
+{
+ "id": "live_glue",
+ "label": "Glue Comp",
+ "native": ["GlueCompressor"],
+ "sections": [
+  {"name": "COMP", "enable": "Device On", "rows": [
+   [{"knob": "Threshold", "label": "THRESH", "cap": "grey"},
+    {"knob": "Ratio", "label": "RATIO", "cap": "grey"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "grey"},
+    {"knob": "Release", "label": "RELEASE", "cap": "grey"}],
+   [{"knob": "Range", "label": "RANGE", "cap": "grey"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "red"},
+    {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]
+  ]}
+ ]
+}

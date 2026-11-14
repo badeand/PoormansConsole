@@ -2,17 +2,25 @@
 // GENERATED into code/pmc_console.js by other/build_console.py – edit other/pmc_console_template.js.
 //
 // Finds every channel strip device in the Live Set through the Live API, matching each
-// Max for Live device against the PROFILES (profiles/*.json, by parameter names). Every
+// Max for Live device against the PROFILES (profiles/*.json, by parameter names), and each
+// native Live device by its class_name (profiles with "native"). Every
 // profile parameter is observed ("value") and edited through its DeviceParameter, so the
 // strip's own panel, automation and undo stay in sync. Meters arrive on the global receive
 // "pmc_meter" as "<device id> <value>"; commands go out on "pmc_cmd".
+//
+// Every strip also shows its Live track's mixer: a stereo output meter under the header
+// (Track output_meter_left/right) and a MIX section at the bottom with SOLO, MUTE and the
+// track volume fader (Track solo/mute, mixer_device volume). Several strips on one track
+// share that track's mixer.
 //
 // messages: init (from live.thisdevice) · scan · fit (size the open window to the strips)
 //           list <device id> <dB> (meter, from [r pmc_meter])
 // outlet 0: "set <status text>" for the device panel
 //
-// mouse: drag a knob (shift = fine) · double-click a knob = default · click a button = toggle
+// mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
+//        click a button = toggle
 //        click a track header = select the track · double-click it = open the plug-in editor
+//        (native Live devices: show the device in Device View)
 
 inlets = 1;
 outlets = 1;
@@ -30,6 +38,10 @@ var ROW_H = { knob: 46, button: 20, meter: 20 };
 var KNOB_D = 28;
 var MAX_WIN_W = 1800, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
+var VU_H = 66;                       // track meter band under the header
+var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
+var MIX_H = SEC_HEAD + 20 + FADER_H + 16 + 3;
+var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)
 
 function hex(h, a) {
 	return [parseInt(h.substr(1, 2), 16) / 255, parseInt(h.substr(3, 2), 16) / 255,
@@ -38,7 +50,9 @@ function hex(h, a) {
 var C = {
 	bg: hex("#1e2023"), section: hex("#35393d"), border: hex("#4a4f55"),
 	text: hex("#e8e6df"), dim: hex("#a9a8a2"), head: hex("#2b2e31"), headSel: hex("#474d55"),
-	btnOff: hex("#1f2124"), btnBorder: hex("#5a5f66"), popup: hex("#111214", 0.92)
+	btnOff: hex("#1f2124"), btnBorder: hex("#5a5f66"), popup: hex("#111214", 0.92),
+	well: hex("#0d0e0f"), slot: hex("#060607"), thumb: hex("#d9d7cf"),
+	vuGreen: hex("#3ccf5f"), vuAmber: hex("#e8b51e"), vuRed: hex("#f0362c")
 };
 var CAP = {
 	red: hex("#c42a2a"), green: hex("#2e8a45"), blue: hex("#2c5fb0"), black: hex("#1d1d1f"),
@@ -49,7 +63,7 @@ var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), w
 
 // Precompute each profile's cell layout (strip-local coordinates).
 function layoutProfile(pr) {
-	var y = HEAD_H + PAD;
+	var y = HEAD_H + VU_H + PAD;
 	pr.cells = [];
 	pr.names = {};
 	for (var s = 0; s < pr.sections.length; s++) {
@@ -85,6 +99,24 @@ function layoutProfile(pr) {
 	pr.height = y;
 }
 for (var _i = 0; _i < PROFILES.length; _i++) layoutProfile(PROFILES[_i]);
+
+// native Live devices: class_name -> profile
+var NATIVE = {};
+for (_i = 0; _i < PROFILES.length; _i++) {
+	var _n = PROFILES[_i].native || [];
+	for (var _k = 0; _k < _n.length; _k++) NATIVE[_n[_k]] = PROFILES[_i];
+}
+
+// MIX section: below the tallest profile, so it lines up across every strip
+var MIX_Y = 0;
+for (_i = 0; _i < PROFILES.length; _i++) MIX_Y = Math.max(MIX_Y, PROFILES[_i].height);
+var MIX_SEC = { name: "MIX", y: MIX_Y, h: MIX_H };
+var MIX_CELLS = [
+	{ kind: "solo", label: "SOLO", led: "amber", x: 0, y: MIX_Y + SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
+	{ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: MIX_Y + SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
+	{ kind: "fader", label: "", x: 0, y: MIX_Y + SEC_HEAD + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC }
+];
+var TOTAL_H = MIX_Y + MIX_H + PAD;
 
 // ------------------------------------------------------------------ model
 var strips = [];        // {track, dev, prof, p: {longname: param}, gr}
@@ -159,6 +191,7 @@ function teardown() {
 // ------------------------------------------------------------------ discovery
 function matchProfile(names) {
 	for (var i = 0; i < PROFILES.length; i++) {
+		if (PROFILES[i].native) continue;
 		var m = PROFILES[i].match, ok = true;
 		for (var k = 0; k < m.length; k++) if (!names[m[k]]) { ok = false; break; }
 		if (ok) return PROFILES[i];
@@ -170,6 +203,7 @@ var diag = [];          // Max devices that matched no profile (posted after eac
 function missingNames(names) {
 	var out = [];
 	for (var i = 0; i < PROFILES.length; i++) {
+		if (PROFILES[i].native) continue;
 		var m = PROFILES[i].match, miss = [];
 		for (var k = 0; k < m.length; k++) if (!names[m[k]]) miss.push(m[k]);
 		out.push(PROFILES[i].id + ": " + miss.join(", "));
@@ -177,23 +211,38 @@ function missingNames(names) {
 	return out.join("; ");
 }
 
+function paramsByName(a) {
+	var pids = ids(a.get("parameters")), byName = {}, list = [];
+	for (var i = 0; i < pids.length; i++) {
+		var n = sget(cursor("id " + pids[i]), "name");
+		if (!byName[n]) byName[n] = pids[i];
+		list.push(n);
+	}
+	return { byName: byName, list: list };
+}
+
 function scanDevice(did, track, found, depth) {
 	var a = cursor("id " + did);
 	var cls = sget(a, "class_name");
+	var npr = NATIVE[cls];
+	if (npr) {
+		var np = paramsByName(a), miss = [];
+		for (var nm in npr.names) if (!np.byName[nm]) miss.push(nm);
+		// the profile names are written by hand: say which ones this Live version doesn't have
+		if (miss.length)
+			diag.push(track.name + " / " + cls + ": profile '" + npr.id + "' names not found: " +
+				miss.join(", ") + " | device has: " + np.list.join(", "));
+		found.push({ track: track, dev: did, prof: npr, pids: np.byName });
+		return;
+	}
 	if (cls.indexOf("MxDevice") == 0) {
-		var pids = ids(a.get("parameters"));
-		var names = {}, byName = {};
-		for (var i = 0; i < pids.length; i++) {
-			var n = sget(cursor("id " + pids[i]), "name");
-			names[n] = 1;
-			byName[n] = pids[i];
-		}
+		var pp = paramsByName(a), pids = pp.list, byName = pp.byName, names = byName;
 		var pr = matchProfile(names);
 		if (pr) found.push({ track: track, dev: did, prof: pr, pids: byName });
 		else {
 			var dn = "?";
 			try { dn = sget(cursor("id " + did), "name"); } catch (e) {}
-			diag.push(track.name + " / " + dn + " (" + pids.length +
+			diag.push("not a strip: " + track.name + " / " + dn + " (" + pids.length +
 			" params, missing: " + missingNames(names) + ")");
 		}
 		return;
@@ -214,11 +263,15 @@ function scan() {
 	diag = [];
 	try {
 		var song = cursor("live_set");
-		tids = ids(song.get("tracks")).concat(ids(song.get("return_tracks")))
-			.concat(ids(song.get("master_track")));
+		var master = ids(song.get("master_track"));
+		tids = ids(song.get("tracks")).concat(ids(song.get("return_tracks"))).concat(master);
 		for (var t = 0; t < tids.length; t++) {
 			var ta = cursor("id " + tids[t]);
-			var track = { id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), hasStrip: 0 };
+			var track = {
+				id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), hasStrip: 0,
+				master: tids[t] == master[0], api: null, mute: 0, solo: 0, viaSolo: 0, vol: null,
+				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0
+			};
 			var devs = ids(ta.get("devices"));
 			for (var d = 0; d < devs.length; d++) {
 				try { scanDevice(devs[d], track, found, 0); } catch (e) { post("PoormansConsole: device " + devs[d] + ": " + e + "\n"); }
@@ -253,26 +306,92 @@ function scan() {
 	}
 	scanned = 1;
 	post("PoormansConsole: " + tids.length + " tracks, " + strips.length + " strips\n");
-	for (i = 0; i < diag.length; i++) post("PoormansConsole: not a strip: " + diag[i] + "\n");
+	for (i = 0; i < diag.length; i++) post("PoormansConsole: " + diag[i] + "\n");
 	outlet(0, "set", strips.length + (strips.length == 1 ? " strip" : " strips"));
 	fitBox();
 	dirty = 1;
 }
 
 function watchTrack(tr) {
-	obs("id " + tr.id, "name", function (v) { tr.name = strOf(v); dirty = 1; });
-	obs("id " + tr.id, "color", function (v) { tr.color = Number(v[0]); dirty = 1; });
+	var path = "id " + tr.id;
+	obs(path, "name", function (v) { tr.name = strOf(v); dirty = 1; });
+	obs(path, "color", function (v) { tr.color = Number(v[0]); dirty = 1; });
+	tr.api = cursor(path);
+
+	// mute/solo: the master track has neither
+	if (!tr.master) {
+		try {
+			tr.mute = nget(tr.api, "mute");
+			tr.solo = nget(tr.api, "solo");
+			tr.viaSolo = nget(tr.api, "muted_via_solo");
+			obs(path, "mute", function (v) { tr.mute = Number(v[0]); dirty = 1; });
+			obs(path, "solo", function (v) { tr.solo = Number(v[0]); dirty = 1; });
+			obs(path, "muted_via_solo", function (v) { tr.viaSolo = Number(v[0]); dirty = 1; });
+		} catch (e) { post("PoormansConsole: mute/solo " + tr.name + ": " + e + "\n"); }
+	}
+
+	// output meter (0..1, Live's own meter scale); a MIDI track without an instrument has none
+	try {
+		if (nget(tr.api, "has_audio_output")) {
+			tr.meter = 1;
+			obs(path, "output_meter_left", function (v) { meterIn(tr, 0, Number(v[0])); });
+			obs(path, "output_meter_right", function (v) { meterIn(tr, 1, Number(v[0])); });
+		}
+	} catch (e) {}
+
+	// volume: the track's mixer_device volume DeviceParameter
+	try {
+		var md = ids(tr.api.get("mixer_device"));
+		var vid = md.length ? ids(cursor("id " + md[0]).get("volume")) : [];
+		if (vid.length) tr.vol = watchParam(vid[0], null, "Volume");
+	} catch (e) { post("PoormansConsole: volume " + tr.name + ": " + e + "\n"); }
+}
+
+function meterIn(tr, ch, v) {
+	if (isNaN(v)) return;
+	var now = Date.now();
+	if (ch == 0) {
+		tr.mL = v;
+		if (v >= tr.pkL) { tr.pkL = v; tr.tL = now; }
+	} else {
+		tr.mR = v;
+		if (v >= tr.pkR) { tr.pkR = v; tr.tR = now; }
+	}
+	dirty = 1;
+}
+
+// peak hold: keep each peak PEAK_HOLD ms, then let it fall back to the level
+function meterTick() {
+	var now = Date.now(), seen = {};
+	for (var i = 0; i < strips.length; i++) {
+		var tr = strips[i].track;
+		if (seen[tr.id] || !tr.meter) continue;
+		seen[tr.id] = 1;
+		if (tr.pkL > tr.mL && now - tr.tL > PEAK_HOLD) { tr.pkL = Math.max(tr.mL, tr.pkL - PEAK_FALL); dirty = 1; }
+		if (tr.pkR > tr.mR && now - tr.tR > PEAK_HOLD) { tr.pkR = Math.max(tr.mR, tr.pkR - PEAK_FALL); dirty = 1; }
+	}
+}
+
+function toggleTrack(tr, prop) {
+	if (tr.master || !tr.api) return;
+	var v = tr[prop] ? 0 : 1;
+	tr[prop] = v;
+	try { tr.api.set(prop, v); } catch (e) { post("PoormansConsole: set " + prop + ": " + e + "\n"); }
+	dirty = 1;
 }
 
 function watchParam(pid, pr, name) {
 	var a = cursor("id " + pid);
 	var p = {
 		id: pid, name: name, min: nget(a, "min"), max: nget(a, "max"), quant: nget(a, "is_quantized"),
-		exp: (pr.exp && pr.exp[name]) || 1, value: nget(a, "value"), def: null, api: null
+		exp: (pr && pr.exp && pr.exp[name]) || 1, value: nget(a, "value"), def: null, api: null,
+		txt: null, txtOf: null
 	};
 	if (!p.quant) {
 		try { p.def = nget(a, "default_value"); if (isNaN(p.def)) p.def = null; } catch (e) {}
 	}
+	// native devices have no exponent to read: a wide positive range (a frequency in Hz) gets a log taper
+	p.log = !!(pr && pr.native && !p.quant && p.min > 0 && p.max / p.min >= 100);
 	p.api = obs("id " + pid, "value", function (v) {
 		if (drag && drag.p === p) return;           // our own echo while dragging
 		p.value = Number(v[0]);
@@ -302,9 +421,7 @@ function list() {
 }
 
 function contentSize() {
-	var h = MIN_H;
-	for (var i = 0; i < strips.length; i++) h = Math.max(h, strips[i].prof.height);
-	return [Math.max(MIN_W, strips.length * STRIP_W + 2 * PAD), h];
+	return [Math.max(MIN_W, strips.length * STRIP_W + 2 * PAD), strips.length ? TOTAL_H : MIN_H];
 }
 
 // the jsui box follows the strip count; the window itself is only sized on "fit", which the
@@ -329,6 +446,7 @@ function fit() {
 function anything() {}     // ignore pcontrol / unknown messages
 
 var redrawTask = new Task(function () {
+	meterTick();
 	if (dirty) { dirty = 0; mgraphics.redraw(); }
 }, this);
 redrawTask.interval = 33;
@@ -343,11 +461,13 @@ function notifydeleted() {
 // ------------------------------------------------------------------ parameters
 function clamp(v) { return Math.max(0, Math.min(1, v)); }
 function toPos(p, v) {
+	if (p.log) return clamp(Math.log(Math.max(v, p.min) / p.min) / Math.log(p.max / p.min));
 	var n = p.max != p.min ? clamp((v - p.min) / (p.max - p.min)) : 0;
 	return p.exp != 1 ? Math.pow(n, 1 / p.exp) : n;
 }
 function fromPos(p, pos) {
 	pos = clamp(pos);
+	if (p.log) return p.min * Math.pow(p.max / p.min, pos);
 	var v = p.min + (p.max - p.min) * (p.exp != 1 ? Math.pow(pos, p.exp) : pos);
 	return p.quant ? Math.round(v) : v;
 }
@@ -449,6 +569,130 @@ function drawMeter(x, y, w, gr, label) {
 	}
 }
 
+// vertical bar in Live's meter scale: green, amber from 0.8, red from 0.92 (the top)
+function drawBar(x, y, w, h, v, pk) {
+	rgba(C.slot);
+	mgraphics.rectangle(x, y, w, h);
+	mgraphics.fill();
+	var zones = [[0, 0.8, C.vuGreen], [0.8, 0.92, C.vuAmber], [0.92, 1, C.vuRed]];
+	v = clamp(v);
+	for (var z = 0; z < zones.length; z++) {
+		var a = zones[z][0], b = zones[z][1];
+		// unlit zone
+		rgba(zones[z][2], 0.13);
+		mgraphics.rectangle(x + 1, y + h - b * h, w - 2, (b - a) * h);
+		mgraphics.fill();
+		if (v > a) {
+			var top = Math.min(v, b);
+			rgba(zones[z][2]);
+			mgraphics.rectangle(x + 1, y + h - top * h, w - 2, (top - a) * h);
+			mgraphics.fill();
+		}
+	}
+	pk = clamp(pk);
+	if (pk > 0.01) {
+		rgba(pk >= 0.92 ? C.vuRed : pk >= 0.8 ? C.vuAmber : C.text);
+		mgraphics.rectangle(x + 1, y + h - pk * h, w - 2, 1.5);
+		mgraphics.fill();
+	}
+}
+
+function drawVU(x0, tr) {
+	var y = HEAD_H, h = VU_H - 4, bw = 9, cx = x0 + STRIP_W / 2;
+	rgba(C.well);
+	mgraphics.rectangle_rounded(x0 + 2, y, STRIP_W - 4, h, 5, 5);
+	mgraphics.fill();
+	var by = y + 5, bh = h - 10;
+	// zone marks either side
+	mgraphics.set_line_width(1);
+	var marks = [0.25, 0.5, 0.8, 0.92];
+	for (var m = 0; m < marks.length; m++) {
+		rgba(C.dim, 0.5);
+		var my = Math.round(by + bh - marks[m] * bh) + 0.5;
+		mgraphics.move_to(cx - bw - 7, my); mgraphics.line_to(cx - bw - 3, my);
+		mgraphics.move_to(cx + bw + 3, my); mgraphics.line_to(cx + bw + 7, my);
+		mgraphics.stroke();
+	}
+	if (!tr.meter) {
+		textC("NO AUDIO", cx, by + bh / 2 + 3, 7, C.dim, false);
+		return;
+	}
+	drawBar(cx - bw - 1, by, bw, bh, tr.mL, tr.pkL);
+	drawBar(cx + 1, by, bw, bh, tr.mR, tr.pkR);
+}
+
+function drawFader(x0, cell, p) {
+	var cx = x0 + STRIP_W / 2, top = cell.y + FADER_PAD, travel = cell.h - 2 * FADER_PAD;
+	var alpha = p ? 1 : 0.3;
+	// scale: ticks every 10 %, longer at 0 dB (the default)
+	mgraphics.set_line_width(1);
+	for (var t = 0; t <= 10; t++) {
+		var ty = Math.round(top + travel - t / 10 * travel) + 0.5;
+		rgba(C.dim, 0.45 * alpha);
+		mgraphics.move_to(cx - 16, ty); mgraphics.line_to(cx - 10, ty);
+		mgraphics.move_to(cx + 10, ty); mgraphics.line_to(cx + 16, ty);
+		mgraphics.stroke();
+	}
+	if (p && p.def !== null) {
+		var dy = Math.round(top + travel - toPos(p, p.def) * travel) + 0.5;
+		rgba(C.text, 0.8);
+		mgraphics.move_to(cx - 20, dy); mgraphics.line_to(cx - 10, dy);
+		mgraphics.move_to(cx + 10, dy); mgraphics.line_to(cx + 20, dy);
+		mgraphics.stroke();
+		textC("0", cx - 26, dy + 3, 7, C.dim, false);
+	}
+	// slot
+	rgba(C.slot, alpha);
+	mgraphics.rectangle_rounded(cx - 2, top - 2, 4, travel + 4, 2, 2);
+	mgraphics.fill();
+	if (!p) return;
+	// thumb
+	var y = top + travel - toPos(p, p.value) * travel;
+	mgraphics.set_source_rgba(0, 0, 0, 0.5);
+	mgraphics.rectangle_rounded(cx - 13 + 1, y - 7 + 1.5, 26, 14, 3, 3);
+	mgraphics.fill();
+	rgba(C.thumb);
+	mgraphics.rectangle_rounded(cx - 13, y - 7, 26, 14, 3, 3);
+	mgraphics.fill();
+	mgraphics.set_source_rgba(0.1, 0.1, 0.1, 1);
+	mgraphics.rectangle(cx - 11, y - 0.75, 22, 1.5);
+	mgraphics.fill();
+	// value (str_for_value is a Live API call: only redo it when the value changed)
+	if (p.txtOf !== p.value) { p.txt = valueText(p, p.value); p.txtOf = p.value; }
+	textC(p.txt, cx, cell.y + cell.h + 11, 8, C.text);
+}
+
+function drawMix(x0, tr) {
+	var sec = MIX_SEC;
+	rgba(C.section);
+	mgraphics.rectangle_rounded(x0 + 2, sec.y, STRIP_W - 4, sec.h, 6, 6);
+	mgraphics.fill();
+	rgba(C.border);
+	mgraphics.set_line_width(1);
+	mgraphics.rectangle_rounded(x0 + 2.5, sec.y + 0.5, STRIP_W - 5, sec.h - 1, 6, 6);
+	mgraphics.stroke();
+	textC(sec.name, x0 + STRIP_W / 2, sec.y + 10, 7.5, C.text);
+	for (var c = 0; c < MIX_CELLS.length; c++) {
+		var cell = MIX_CELLS[c];
+		if (cell.kind == "fader") { drawFader(x0, cell, tr.vol); continue; }
+		var bx = x0 + cell.x + 3, by = cell.y + 3, bw = cell.w - 6;
+		if (tr.master) {
+			mgraphics.push_group();
+			drawButton(bx, by, bw, 14, 0, cell.label, cell.led);
+			mgraphics.pop_group_to_source();
+			mgraphics.paint_with_alpha(0.3);
+			continue;
+		}
+		drawButton(bx, by, bw, 14, tr[cell.kind], cell.label, cell.led);
+		if (cell.kind == "mute" && tr.viaSolo && !tr.mute) {   // implicitly muted by another solo
+			rgba(LED.red, 0.8);
+			mgraphics.set_line_width(1.5);
+			mgraphics.rectangle_rounded(bx + 1, by + 1, bw - 2, 12, 3, 3);
+			mgraphics.stroke();
+		}
+	}
+}
+
 function drawStrip(i) {
 	var st = strips[i], pr = st.prof, x0 = PAD + i * STRIP_W, tr = st.track, s, c;
 
@@ -461,6 +705,8 @@ function drawStrip(i) {
 	mgraphics.fill();
 	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, 21, 9, C.text);
 	textC(pr.label, x0 + STRIP_W / 2, 32, 7, C.dim, false);
+	drawVU(x0, tr);
+	drawMix(x0, tr);
 
 	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
@@ -515,7 +761,7 @@ function paint() {
 	mgraphics.fill();
 	if (!strips.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
-		if (scanned) textC("Add a supported strip device (e.g. SSL4KGStrip) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
+		if (scanned) textC("Add a supported device (SSL4KGStrip, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
 	for (var i = 0; i < strips.length; i++) drawStrip(i);
@@ -528,10 +774,13 @@ function hit(x, y) {
 	if (i < 0 || i >= strips.length) return null;
 	var st = strips[i], lx = x - PAD - i * STRIP_W;
 	if (y < HEAD_H) return { st: st, i: i, head: 1 };
-	var cells = st.prof.cells;
-	for (var c = 0; c < cells.length; c++) {
-		var k = cells[c];
-		if (lx >= k.x && lx < k.x + k.w && y >= k.y && y < k.y + k.h) return { st: st, i: i, cell: k };
+	var lists = [st.prof.cells, MIX_CELLS];
+	for (var l = 0; l < lists.length; l++) {
+		var cells = lists[l];
+		for (var c = 0; c < cells.length; c++) {
+			var k = cells[c];
+			if (lx >= k.x && lx < k.x + k.w && y >= k.y && y < k.y + k.h) return { st: st, i: i, cell: k };
+		}
 	}
 	return null;
 }
@@ -542,10 +791,14 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	if (h.head) { selectTrack(h.st.track.id); return; }
 	var c = h.cell;
 	if (c.kind == "meter") return;
-	var p = h.st.p[c.param];
+	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.st.track, c.kind); return; }
+	var p = c.kind == "fader" ? h.st.track.vol : h.st.p[c.param];
 	if (!p) return;
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
-	drag = { st: h.st, i: h.i, cell: c, p: p, y: y, pos: toPos(p, p.value), text: valueText(p, p.value) };
+	drag = {
+		st: h.st, i: h.i, cell: c, p: p, y: y, pos: toPos(p, p.value), text: valueText(p, p.value),
+		scale: c.kind == "fader" ? FADER_H - 2 * FADER_PAD : 150
+	};
 	dirty = 1;
 }
 
@@ -554,7 +807,7 @@ function ondrag(x, y, but, cmd, shift) {
 	if (!but) { drag = null; dirty = 1; return; }
 	var dy = drag.y - y;
 	drag.y = y;
-	drag.pos = clamp(drag.pos + dy / (shift ? 900 : 150));
+	drag.pos = clamp(drag.pos + dy / (drag.scale * (shift ? 6 : 1)));
 	var v = fromPos(drag.p, drag.pos);
 	if (v != drag.p.value) {
 		setParam(drag.p, v);
@@ -565,9 +818,13 @@ function ondrag(x, y, but, cmd, shift) {
 function ondblclick(x, y) {
 	var h = hit(x, y);
 	if (!h) return;
-	if (h.head) { messnamed("pmc_cmd", "editor", h.st.dev); return; }
-	if (h.cell.kind != "knob") return;
-	var p = h.st.p[h.cell.param];
+	if (h.head) {
+		if (h.st.prof.native) selectDevice(h.st.track.id, h.st.dev);   // no editor: show it in Device View
+		else messnamed("pmc_cmd", "editor", h.st.dev);
+		return;
+	}
+	if (h.cell.kind != "knob" && h.cell.kind != "fader") return;
+	var p = h.cell.kind == "fader" ? h.st.track.vol : h.st.p[h.cell.param];
 	drag = null;
 	if (p && p.def !== null) setParam(p, p.def);
 }
@@ -577,4 +834,14 @@ function selectTrack(tid) {
 		var v = new LiveAPI("live_set view");
 		v.set("selected_track", "id", tid);
 	} catch (e) { post("PoormansConsole: select track: " + e + "\n"); }
+}
+
+function selectDevice(tid, did) {
+	try {
+		var v = new LiveAPI("live_set view");
+		v.set("selected_track", "id", tid);
+		v.call("select_device", "id", did);
+		var app = new LiveAPI("live_app view");
+		app.call("show_view", "Detail/DeviceChain");
+	} catch (e) { post("PoormansConsole: select device: " + e + "\n"); }
 }

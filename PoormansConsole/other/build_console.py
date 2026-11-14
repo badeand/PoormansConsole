@@ -7,7 +7,10 @@ floating console window showing every supported channel strip in the Live Set.
   OPEN button -> pcontrol -> opens the [p PoormansConsole] window ("fit" sizes it first)
   [r pmc_meter] <- strips send "<device id> <dB>"     jsui -> messnamed pmc_cmd "editor <id>"
 
-Strip types are profiles/*.json, written with parameter LONGnames. The build checks them
+Native Live devices (Compressor, EQ Eight, ...) are profiles with "native": [class_name], written
+with the Live API's parameter names and not checked at build time.
+
+Max strip types are profiles/*.json, written with parameter LONGnames. The build checks them
 against the strip's own patcher ("source"), reads each knob's exponent from it, and
 translates the names to the SHORTnames the Live API reports, so a renamed parameter fails
 here instead of silently disappearing from the console.
@@ -39,6 +42,21 @@ TEXT, TEXT_DIM = rgba("#e8e6df"), rgba("#a9a8a2")
 profiles = []
 for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     pr = json.load(open(path, encoding="utf-8"))
+    if pr.get("native"):
+        # Native Live device: matched by class_name, written with the names the Live API
+        # reports. There's no patcher to check them against: the console posts the device's
+        # real parameter names when a profile name isn't found.
+        if "source" in pr:
+            sys.exit("%s: a native profile has no source" % os.path.basename(path))
+        if isinstance(pr["native"], str):
+            pr["native"] = [pr["native"]]
+        for sec in pr["sections"]:
+            for row in sec["rows"]:
+                if any(it.get("meter") for it in row):
+                    sys.exit("%s: native devices can't send meters" % os.path.basename(path))
+        pr["match"], pr["exp"] = [], {}
+        profiles.append(pr)
+        continue
     src = os.path.normpath(os.path.join(ROOT, pr.pop("source")))
     if not os.path.exists(src):
         sys.exit("%s: source patcher %s not found (build that device first)" % (path, src))

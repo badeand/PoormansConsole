@@ -1,0 +1,135 @@
+{
+ "id": "live_eq8",
+ "label": "EQ Eight",
+ "native": [
+  "Eq8"
+ ],
+ "sections": [
+  {
+   "name": "EQ",
+   "enable": "Device On",
+   "rows": [
+    [
+     {
+      "knob": "8 Gain A",
+      "label": "8",
+      "cap": "grey"
+     },
+     {
+      "knob": "8 Frequency A",
+      "label": "Hz",
+      "cap": "grey"
+     }
+    ],
+    [
+     {
+      "knob": "7 Gain A",
+      "label": "7",
+      "cap": "black"
+     },
+     {
+      "knob": "7 Frequency A",
+      "label": "Hz",
+      "cap": "black"
+     }
+    ],
+    [
+     {
+      "knob": "6 Gain A",
+      "label": "6",
+      "cap": "brown"
+     },
+     {
+      "knob": "6 Frequency A",
+      "label": "Hz",
+      "cap": "brown"
+     }
+    ],
+    [
+     {
+      "knob": "5 Gain A",
+      "label": "5",
+      "cap": "blue"
+     },
+     {
+      "knob": "5 Frequency A",
+      "label": "Hz",
+      "cap": "blue"
+     }
+    ],
+    [
+     {
+      "knob": "4 Gain A",
+      "label": "4",
+      "cap": "blue"
+     },
+     {
+      "knob": "4 Frequency A",
+      "label": "Hz",
+      "cap": "blue"
+     }
+    ],
+    [
+     {
+      "knob": "3 Gain A",
+      "label": "3",
+      "cap": "green"
+     },
+     {
+      "knob": "3 Frequency A",
+      "label": "Hz",
+      "cap": "green"
+     }
+    ],
+    [
+     {
+      "knob": "2 Gain A",
+      "label": "2",
+      "cap": "orange"
+     },
+     {
+      "knob": "2 Frequency A",
+      "label": "Hz",
+      "cap": "orange"
+     }
+    ],
+    [
+     {
+      "knob": "1 Gain A",
+      "label": "1",
+      "cap": "red"
+     },
+     {
+      "knob": "1 Frequency A",
+      "label": "Hz",
+      "cap": "red"
+     }
+    ],
+    [
+     {
+      "button": "Device On",
+      "label": "ON",
+      "led": "green"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "OUTPUT",
+   "rows": [
+    [
+     {
+      "knob": "Output Gain",
+      "label": "OUTPUT",
+      "cap": "grey"
+     },
+     {
+      "knob": "Scale",
+      "label": "SCALE",
+      "cap": "grey"
+     }
+    ]
+   ]
+  }
+ ]
+}

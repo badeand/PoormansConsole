@@ -1,0 +1,16 @@
+{
+ "id": "live_utility",
+ "label": "Utility",
+ "native": ["StereoGain"],
+ "sections": [
+  {"name": "UTILITY", "enable": "Device On", "rows": [
+   [{"knob": "Gain", "label": "GAIN", "cap": "grey"},
+    {"knob": "Stereo Width", "label": "WIDTH", "cap": "grey"}],
+   [{"knob": "Balance", "label": "PAN", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "green"},
+    {"button": "Mono", "label": "MONO", "led": "amber"}],
+   [{"button": "Left Inv", "label": "Ø L", "led": "amber"},
+    {"button": "Right Inv", "label": "Ø R", "led": "amber"}]
+  ]}
+ ]
+}

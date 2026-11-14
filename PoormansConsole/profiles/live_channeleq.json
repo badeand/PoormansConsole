@@ -1,0 +1,18 @@
+{
+ "id": "live_channeleq",
+ "label": "Channel EQ",
+ "native": ["ChannelEq"],
+ "sections": [
+  {"name": "EQ", "enable": "Device On", "rows": [
+   [{"knob": "High Gain", "label": "HIGH", "cap": "red"}],
+   [{"knob": "Mid Gain", "label": "MID", "cap": "green"},
+    {"knob": "Mid Freq", "label": "Hz", "cap": "green"}],
+   [{"knob": "Low Gain", "label": "LOW", "cap": "black"}],
+   [{"button": "Device On", "label": "ON", "led": "green"},
+    {"button": "Highpass On", "label": "HPF", "led": "amber"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]
+  ]}
+ ]
+}
