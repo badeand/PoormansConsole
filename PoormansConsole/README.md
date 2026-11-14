@@ -1,8 +1,9 @@
 # PoormansConsole: one window for every channel strip
 
 A Max for Live audio effect for the **Master track**. **OPEN CONSOLE** opens a floating
-window with one column per channel strip device in the Live Set, in the style of a
-console or SSL 360's plug-in mixer. Each column has the track name and colour, the track's
+window with one column per track that has a supported device, in the style of a
+console or SSL 360's plug-in mixer. A track with several devices shows them stacked top to
+bottom in processing order (device chain order; devices inside racks depth-first). Each column has the track name and colour, the track's
 output meter, INPUT/MIC, filters, the 4-band EQ, the compressor with its GR meter, OUTPUT,
 and a MIX section with Live's own SOLO, MUTE and track volume fader. The gate is left out.
 
@@ -32,14 +33,15 @@ console knobs.
   and mute (a red outline on MUTE means the track is muted by another track's solo), and the
   fader is the track volume (drag, shift = fine, double-click = 0 dB). Soloing from the
   console is additive, like Live's Cmd/Ctrl-click. The Master track has no SOLO/MUTE.
-  Several strips on one track all show the same track mixer.
-- Click a **track header** to select that track in Live. **Double-click** the header to
-  open the strip's SSL editor.
+  A track with several devices has one column, with one meter and one MIX section.
+- Click a **track header** or a device's title bar to select that track in Live.
+  **Double-click** a device's title bar to open its editor (or, on a track with only one
+  device, the track header).
 - The console rescans automatically when tracks or devices are added, removed or moved.
   **RESCAN** forces a rescan. Strips inside racks are found up to 4 levels deep, but a
   change inside a rack chain needs RESCAN.
-- The window sizes itself to the strips each time **OPEN CONSOLE** is pressed, up to 1800 px wide. Scroll
-  sideways if there are more strips than fit.
+- The window sizes itself to the columns each time **OPEN CONSOLE** is pressed, up to
+  1800 x 1200 px. Scroll if there are more columns, or taller stacks, than fit.
 
 ## Requirements
 - Live 12 with Max for Live.
@@ -76,6 +78,7 @@ Live's own devices get a column too, each with the track's meter and MIX section
 | `live_channeleq` | Channel EQ (`ChannelEq`) | high, mid gain and frequency, low, HPF, output |
 | `live_eq8` | EQ Eight (`Eq8`) | gain and frequency of bands 1 to 8 (A curve), output, scale |
 | `live_utility` | Utility (`StereoGain`) | gain, width, balance, mono, L/R phase |
+| `live_echo` | Echo (`Echo`) | left delay time (synced, 16ths), feedback, reverb, mix, on |
 
 A native profile has `"native": ["<class_name>", ...]` in place of `match` and `source`, and
 uses the parameter names the Live API reports. The build can't check those names, so after
@@ -84,7 +87,7 @@ names it does have. A missing parameter shows as a dimmed control. Every section
 `enable` is `Device On`, so a section dims when the device is off. Native devices have no
 GR meter, and the build rejects `meter` rows in native profiles. Knobs on a positive
 range of 100:1 or more, such as a frequency in Hz, use a log taper. Double-click a
-native device's header to select it and show it in Device View.
+native device's title bar to select it and show it in Device View.
 
 ## Rebuilding
 ```

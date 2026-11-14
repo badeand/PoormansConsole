@@ -1,0 +1,14 @@
+{
+ "id": "live_echo",
+ "label": "Echo",
+ "native": ["Echo"],
+ "sections": [
+  {"name": "ECHO", "enable": "Device On", "rows": [
+   [{"knob": "L 16th", "label": "TIME", "cap": "grey"},
+    {"knob": "Feedback", "label": "FDBK", "cap": "grey"}],
+   [{"knob": "Reverb Level", "label": "REVERB", "cap": "grey"},
+    {"knob": "Dry Wet", "label": "MIX", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "red"}]
+  ]}
+ ]
+}

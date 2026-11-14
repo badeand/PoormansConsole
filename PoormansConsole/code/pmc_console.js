@@ -17,10 +17,14 @@
 //           list <device id> <dB> (meter, from [r pmc_meter])
 // outlet 0: "set <status text>" for the device panel
 //
+// layout: one column per track; a track with several devices stacks them top to bottom in
+//         processing order (chain order, racks depth-first) between its meter and MIX.
+//
 // mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
 //        click a button = toggle
-//        click a track header = select the track · double-click it = open the plug-in editor
-//        (native Live devices: show the device in Device View)
+//        click a track header or device title bar = select the track
+//        double-click a device title bar (or the track header, on a one-device track) = open
+//        the plug-in editor (native Live devices: show the device in Device View)
 
 inlets = 1;
 outlets = 1;
@@ -30,13 +34,14 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var PROFILES = [{"id": "live_channeleq", "label": "Channel EQ", "native": ["ChannelEq"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "High Gain", "label": "HIGH", "cap": "red"}], [{"knob": "Mid Gain", "label": "MID", "cap": "green"}, {"knob": "Mid Freq", "label": "Hz", "cap": "green"}], [{"knob": "Low Gain", "label": "LOW", "cap": "black"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Highpass On", "label": "HPF", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_compressor", "label": "Compressor", "native": ["Compressor2"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Knee", "label": "KNEE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"button": "Makeup", "label": "MAKEUP", "led": "green"}]]}], "match": [], "exp": {}}, {"id": "live_eq8", "label": "EQ Eight", "native": ["Eq8"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "8 Gain A", "label": "8", "cap": "grey"}, {"knob": "8 Frequency A", "label": "Hz", "cap": "grey"}], [{"knob": "7 Gain A", "label": "7", "cap": "black"}, {"knob": "7 Frequency A", "label": "Hz", "cap": "black"}], [{"knob": "6 Gain A", "label": "6", "cap": "brown"}, {"knob": "6 Frequency A", "label": "Hz", "cap": "brown"}], [{"knob": "5 Gain A", "label": "5", "cap": "blue"}, {"knob": "5 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "4 Gain A", "label": "4", "cap": "blue"}, {"knob": "4 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "3 Gain A", "label": "3", "cap": "green"}, {"knob": "3 Frequency A", "label": "Hz", "cap": "green"}], [{"knob": "2 Gain A", "label": "2", "cap": "orange"}, {"knob": "2 Frequency A", "label": "Hz", "cap": "orange"}], [{"knob": "1 Gain A", "label": "1", "cap": "red"}, {"knob": "1 Frequency A", "label": "Hz", "cap": "red"}], [{"button": "Device On", "label": "ON", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"knob": "Scale", "label": "SCALE", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_glue", "label": "Glue Comp", "native": ["GlueCompressor"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Range", "label": "RANGE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_utility", "label": "Utility", "native": ["StereoGain"], "sections": [{"name": "UTILITY", "enable": "Device On", "rows": [[{"knob": "Gain", "label": "GAIN", "cap": "grey"}, {"knob": "Stereo Width", "label": "WIDTH", "cap": "grey"}], [{"knob": "Balance", "label": "PAN", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Mono", "label": "MONO", "led": "amber"}], [{"button": "Left Inv", "label": "Ø L", "led": "amber"}, {"button": "Right Inv", "label": "Ø R", "led": "amber"}]]}], "match": [], "exp": {}}, {"id": "ssl4kg", "label": "SSL 4K G", "match": ["Input", "Mic", "C Thresh", "Dynamics In", "Analogue VCA", "EQ Type"], "meter": "gr", "sections": [{"name": "INPUT", "rows": [[{"knob": "Input", "label": "INPUT", "cap": "grey"}, {"knob": "Mic", "label": "MIC", "cap": "orange"}], [{"knob": "HPF", "label": "HPF", "cap": "white"}, {"knob": "LPF", "label": "LPF", "cap": "white"}], [{"button": "Polarity", "label": "Ø", "led": "amber"}, {"button": "Filters In", "label": "FLT IN", "led": "green"}]]}, {"name": "EQ", "enable": "EQ In", "rows": [[{"knob": "HF", "label": "HF", "cap": "red"}, {"knob": "HF Hz", "label": "kHz", "cap": "red"}], [{"knob": "HMF", "label": "HMF", "cap": "green"}, {"knob": "HMF Hz", "label": "kHz", "cap": "green"}], [{"knob": "LMF", "label": "LMF", "cap": "blue"}, {"knob": "LMF Hz", "label": "kHz", "cap": "blue"}], [{"knob": "LF", "label": "LF", "cap": "black"}, {"knob": "LF Hz", "label": "Hz", "cap": "black"}], [{"button": "EQ In", "label": "EQ IN", "led": "green"}, {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]]}, {"name": "COMP", "enable": "Dynamics In", "rows": [[{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "C Thresh", "label": "THRESH", "cap": "grey"}], [{"knob": "C Rel", "label": "RELEASE", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Dynamics In", "label": "DYN IN", "led": "red"}, {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]]}], "exp": {"HPF": 1.58, "LPF": 3.34, "HF Hz": 1.3, "HMF Hz": 1.56, "LMF Hz": 1.42, "LF Hz": 1.42, "Ratio": 2.82, "C Rel": 3.08}}];
+var PROFILES = [{"id": "live_channeleq", "label": "Channel EQ", "native": ["ChannelEq"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "High Gain", "label": "HIGH", "cap": "red"}], [{"knob": "Mid Gain", "label": "MID", "cap": "green"}, {"knob": "Mid Freq", "label": "Hz", "cap": "green"}], [{"knob": "Low Gain", "label": "LOW", "cap": "black"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Highpass On", "label": "HPF", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_compressor", "label": "Compressor", "native": ["Compressor2"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Knee", "label": "KNEE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"button": "Makeup", "label": "MAKEUP", "led": "green"}]]}], "match": [], "exp": {}}, {"id": "live_echo", "label": "Echo", "native": ["Echo"], "sections": [{"name": "ECHO", "enable": "Device On", "rows": [[{"knob": "L 16th", "label": "TIME", "cap": "grey"}, {"knob": "Feedback", "label": "FDBK", "cap": "grey"}], [{"knob": "Reverb Level", "label": "REVERB", "cap": "grey"}, {"knob": "Dry Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}]]}], "match": [], "exp": {}}, {"id": "live_eq8", "label": "EQ Eight", "native": ["Eq8"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "8 Gain A", "label": "8", "cap": "grey"}, {"knob": "8 Frequency A", "label": "Hz", "cap": "grey"}], [{"knob": "7 Gain A", "label": "7", "cap": "black"}, {"knob": "7 Frequency A", "label": "Hz", "cap": "black"}], [{"knob": "6 Gain A", "label": "6", "cap": "brown"}, {"knob": "6 Frequency A", "label": "Hz", "cap": "brown"}], [{"knob": "5 Gain A", "label": "5", "cap": "blue"}, {"knob": "5 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "4 Gain A", "label": "4", "cap": "blue"}, {"knob": "4 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "3 Gain A", "label": "3", "cap": "green"}, {"knob": "3 Frequency A", "label": "Hz", "cap": "green"}], [{"knob": "2 Gain A", "label": "2", "cap": "orange"}, {"knob": "2 Frequency A", "label": "Hz", "cap": "orange"}], [{"knob": "1 Gain A", "label": "1", "cap": "red"}, {"knob": "1 Frequency A", "label": "Hz", "cap": "red"}], [{"button": "Device On", "label": "ON", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"knob": "Scale", "label": "SCALE", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_glue", "label": "Glue Comp", "native": ["GlueCompressor"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Range", "label": "RANGE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]]}], "match": [], "exp": {}}, {"id": "live_utility", "label": "Utility", "native": ["StereoGain"], "sections": [{"name": "UTILITY", "enable": "Device On", "rows": [[{"knob": "Gain", "label": "GAIN", "cap": "grey"}, {"knob": "Stereo Width", "label": "WIDTH", "cap": "grey"}], [{"knob": "Balance", "label": "PAN", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Mono", "label": "MONO", "led": "amber"}], [{"button": "Left Inv", "label": "Ø L", "led": "amber"}, {"button": "Right Inv", "label": "Ø R", "led": "amber"}]]}], "match": [], "exp": {}}, {"id": "ssl4kg", "label": "SSL 4K G", "match": ["Input", "Mic", "C Thresh", "Dynamics In", "Analogue VCA", "EQ Type"], "meter": "gr", "sections": [{"name": "INPUT", "rows": [[{"knob": "Input", "label": "INPUT", "cap": "grey"}, {"knob": "Mic", "label": "MIC", "cap": "orange"}], [{"knob": "HPF", "label": "HPF", "cap": "white"}, {"knob": "LPF", "label": "LPF", "cap": "white"}], [{"button": "Polarity", "label": "Ø", "led": "amber"}, {"button": "Filters In", "label": "FLT IN", "led": "green"}]]}, {"name": "EQ", "enable": "EQ In", "rows": [[{"knob": "HF", "label": "HF", "cap": "red"}, {"knob": "HF Hz", "label": "kHz", "cap": "red"}], [{"knob": "HMF", "label": "HMF", "cap": "green"}, {"knob": "HMF Hz", "label": "kHz", "cap": "green"}], [{"knob": "LMF", "label": "LMF", "cap": "blue"}, {"knob": "LMF Hz", "label": "kHz", "cap": "blue"}], [{"knob": "LF", "label": "LF", "cap": "black"}, {"knob": "LF Hz", "label": "Hz", "cap": "black"}], [{"button": "EQ In", "label": "EQ IN", "led": "green"}, {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]]}, {"name": "COMP", "enable": "Dynamics In", "rows": [[{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "C Thresh", "label": "THRESH", "cap": "grey"}], [{"knob": "C Rel", "label": "RELEASE", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Dynamics In", "label": "DYN IN", "led": "red"}, {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]]}], "exp": {"HPF": 1.58, "LPF": 3.34, "HF Hz": 1.3, "HMF Hz": 1.56, "LMF Hz": 1.42, "LF Hz": 1.42, "Ratio": 2.82, "C Rel": 3.08}}];
 
 // ------------------------------------------------------------------ layout & palette
 var STRIP_W = 84, COL_W = 42, PAD = 4, HEAD_H = 40, SEC_HEAD = 13;
+var DEV_H = 15;                      // device title bar at the top of each device block
 var ROW_H = { knob: 46, button: 20, meter: 20 };
 var KNOB_D = 28;
-var MAX_WIN_W = 1800, MIN_W = 260, MIN_H = 160;
+var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
 var VU_H = 66;                       // track meter band under the header
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
@@ -61,9 +66,10 @@ var CAP = {
 };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
-// Precompute each profile's cell layout (strip-local coordinates).
+// Precompute each profile's cell layout, relative to the top of its device block (a column
+// stacks one block per device on the track, in processing order).
 function layoutProfile(pr) {
-	var y = HEAD_H + VU_H + PAD;
+	var y = DEV_H + 2;
 	pr.cells = [];
 	pr.names = {};
 	for (var s = 0; s < pr.sections.length; s++) {
@@ -107,19 +113,20 @@ for (_i = 0; _i < PROFILES.length; _i++) {
 	for (var _k = 0; _k < _n.length; _k++) NATIVE[_n[_k]] = PROFILES[_i];
 }
 
-// MIX section: below the tallest profile, so it lines up across every strip
-var MIX_Y = 0;
-for (_i = 0; _i < PROFILES.length; _i++) MIX_Y = Math.max(MIX_Y, PROFILES[_i].height);
-var MIX_SEC = { name: "MIX", y: MIX_Y, h: MIX_H };
+// MIX section: below the tallest column (mixY, set by scan), so it lines up across every
+// column. Its cells are relative to the section top.
+var TOP_Y = HEAD_H + VU_H + PAD;     // first device block
+var mixY = TOP_Y, totalH = MIN_H;
+var MIX_SEC = { name: "MIX", h: MIX_H };
 var MIX_CELLS = [
-	{ kind: "solo", label: "SOLO", led: "amber", x: 0, y: MIX_Y + SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
-	{ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: MIX_Y + SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
-	{ kind: "fader", label: "", x: 0, y: MIX_Y + SEC_HEAD + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC }
+	{ kind: "solo", label: "SOLO", led: "amber", x: 0, y: SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
+	{ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
+	{ kind: "fader", label: "", x: 0, y: SEC_HEAD + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC }
 ];
-var TOTAL_H = MIX_Y + MIX_H + PAD;
 
 // ------------------------------------------------------------------ model
-var strips = [];        // {track, dev, prof, p: {longname: param}, gr}
+var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y}
+var cols = [];          // one per track: {track, strips (processing order), h}
 var byDev = {};         // device id -> strip
 var observers = [];
 var gen = 0;            // bumps on every rescan; stale callbacks check it
@@ -184,6 +191,7 @@ function teardown() {
 	}
 	observers = [];
 	strips = [];
+	cols = [];
 	byDev = {};
 	drag = null;
 }
@@ -304,6 +312,26 @@ function scan() {
 		strips.push(st);
 		byDev[f.dev] = st;
 	}
+
+	// one column per track; `found` is in track order and each track's devices in chain
+	// order (racks depth-first), so a column stacks its devices top to bottom as they process
+	var colOf = {};
+	for (i = 0; i < strips.length; i++) {
+		var s = strips[i], col = colOf[s.track.id];
+		if (!col) {
+			col = { track: s.track, strips: [], h: TOP_Y, i: cols.length };
+			colOf[s.track.id] = col;
+			cols.push(col);
+		}
+		s.col = col.i;
+		s.y = col.h;
+		col.strips.push(s);
+		col.h += s.prof.height;
+	}
+	mixY = TOP_Y;
+	for (i = 0; i < cols.length; i++) mixY = Math.max(mixY, cols[i].h);
+	totalH = mixY + MIX_H + PAD;
+
 	scanned = 1;
 	post("PoormansConsole: " + tids.length + " tracks, " + strips.length + " strips\n");
 	for (i = 0; i < diag.length; i++) post("PoormansConsole: " + diag[i] + "\n");
@@ -362,11 +390,10 @@ function meterIn(tr, ch, v) {
 
 // peak hold: keep each peak PEAK_HOLD ms, then let it fall back to the level
 function meterTick() {
-	var now = Date.now(), seen = {};
-	for (var i = 0; i < strips.length; i++) {
-		var tr = strips[i].track;
-		if (seen[tr.id] || !tr.meter) continue;
-		seen[tr.id] = 1;
+	var now = Date.now();
+	for (var i = 0; i < cols.length; i++) {
+		var tr = cols[i].track;
+		if (!tr.meter) continue;
 		if (tr.pkL > tr.mL && now - tr.tL > PEAK_HOLD) { tr.pkL = Math.max(tr.mL, tr.pkL - PEAK_FALL); dirty = 1; }
 		if (tr.pkR > tr.mR && now - tr.tR > PEAK_HOLD) { tr.pkR = Math.max(tr.mR, tr.pkR - PEAK_FALL); dirty = 1; }
 	}
@@ -421,7 +448,7 @@ function list() {
 }
 
 function contentSize() {
-	return [Math.max(MIN_W, strips.length * STRIP_W + 2 * PAD), strips.length ? TOTAL_H : MIN_H];
+	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), strips.length ? totalH : MIN_H];
 }
 
 // the jsui box follows the strip count; the window itself is only sized on "fit", which the
@@ -438,7 +465,7 @@ function fit() {
 	var s = fitBox();
 	try {
 		var w = this.patcher.wind;
-		w.size = [Math.min(s[0], MAX_WIN_W), s[1]];
+		w.size = [Math.min(s[0], MAX_WIN_W), Math.min(s[1], MAX_WIN_H)];
 		w.title = "Poormans Console";
 	} catch (e) {}
 }
@@ -621,8 +648,8 @@ function drawVU(x0, tr) {
 	drawBar(cx + 1, by, bw, bh, tr.mR, tr.pkR);
 }
 
-function drawFader(x0, cell, p) {
-	var cx = x0 + STRIP_W / 2, top = cell.y + FADER_PAD, travel = cell.h - 2 * FADER_PAD;
+function drawFader(x0, oy, cell, p) {
+	var cx = x0 + STRIP_W / 2, top = oy + cell.y + FADER_PAD, travel = cell.h - 2 * FADER_PAD;
 	var alpha = p ? 1 : 0.3;
 	// scale: ticks every 10 %, longer at 0 dB (the default)
 	mgraphics.set_line_width(1);
@@ -659,23 +686,26 @@ function drawFader(x0, cell, p) {
 	mgraphics.fill();
 	// value (str_for_value is a Live API call: only redo it when the value changed)
 	if (p.txtOf !== p.value) { p.txt = valueText(p, p.value); p.txtOf = p.value; }
-	textC(p.txt, cx, cell.y + cell.h + 11, 8, C.text);
+	textC(p.txt, cx, oy + cell.y + cell.h + 11, 8, C.text);
 }
 
-function drawMix(x0, tr) {
-	var sec = MIX_SEC;
+function drawSection(x0, y, h, name) {
 	rgba(C.section);
-	mgraphics.rectangle_rounded(x0 + 2, sec.y, STRIP_W - 4, sec.h, 6, 6);
+	mgraphics.rectangle_rounded(x0 + 2, y, STRIP_W - 4, h, 6, 6);
 	mgraphics.fill();
 	rgba(C.border);
 	mgraphics.set_line_width(1);
-	mgraphics.rectangle_rounded(x0 + 2.5, sec.y + 0.5, STRIP_W - 5, sec.h - 1, 6, 6);
+	mgraphics.rectangle_rounded(x0 + 2.5, y + 0.5, STRIP_W - 5, h - 1, 6, 6);
 	mgraphics.stroke();
-	textC(sec.name, x0 + STRIP_W / 2, sec.y + 10, 7.5, C.text);
+	textC(name, x0 + STRIP_W / 2, y + 10, 7.5, C.text);
+}
+
+function drawMix(x0, tr) {
+	drawSection(x0, mixY, MIX_SEC.h, MIX_SEC.name);
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
-		if (cell.kind == "fader") { drawFader(x0, cell, tr.vol); continue; }
-		var bx = x0 + cell.x + 3, by = cell.y + 3, bw = cell.w - 6;
+		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
+		var bx = x0 + cell.x + 3, by = mixY + cell.y + 3, bw = cell.w - 6;
 		if (tr.master) {
 			mgraphics.push_group();
 			drawButton(bx, by, bw, 14, 0, cell.label, cell.led);
@@ -693,48 +723,56 @@ function drawMix(x0, tr) {
 	}
 }
 
-function drawStrip(i) {
-	var st = strips[i], pr = st.prof, x0 = PAD + i * STRIP_W, tr = st.track, s, c;
+// one column per track: header, track meter, the track's devices top to bottom in
+// processing order, MIX
+function drawColumn(i) {
+	var col = cols[i], tr = col.track, x0 = PAD + i * STRIP_W, n = col.strips.length;
 
-	// header: track colour, name, device type
+	// header: track colour, name, device count
 	rgba(tr.id == selTrack ? C.headSel : C.head);
 	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, HEAD_H - 4, 5, 5);
 	mgraphics.fill();
 	rgba(trackRGB(tr.color));
 	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, 6, 3, 3);
 	mgraphics.fill();
-	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, 21, 9, C.text);
-	textC(pr.label, x0 + STRIP_W / 2, 32, 7, C.dim, false);
+	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, n > 1 ? 21 : 25, 9, C.text);
+	if (n > 1) textC(n + " devices", x0 + STRIP_W / 2, 32, 7, C.dim, false);
 	drawVU(x0, tr);
+	for (var s = 0; s < n; s++) drawStrip(col.strips[s], x0, n > 1 ? s + 1 : 0);
 	drawMix(x0, tr);
+}
+
+// one device block at st.y; num = its position in the chain (0 = only device on the track)
+function drawStrip(st, x0, num) {
+	var pr = st.prof, oy = st.y, s, c;
+
+	// device title bar: chain position and device type
+	rgba(C.head);
+	mgraphics.rectangle_rounded(x0 + 2, oy, STRIP_W - 4, DEV_H, 4, 4);
+	mgraphics.fill();
+	var title = (num ? num + "  " : "") + pr.label;
+	textC(fitText(title, STRIP_W - 10, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 
 	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
-		rgba(C.section);
-		mgraphics.rectangle_rounded(x0 + 2, sec.y, STRIP_W - 4, sec.h, 6, 6);
-		mgraphics.fill();
-		rgba(C.border);
-		mgraphics.set_line_width(1);
-		mgraphics.rectangle_rounded(x0 + 2.5, sec.y + 0.5, STRIP_W - 5, sec.h - 1, 6, 6);
-		mgraphics.stroke();
-		textC(sec.name, x0 + STRIP_W / 2, sec.y + 10, 7.5, C.text);
+		drawSection(x0, oy + sec.y, sec.h, sec.name);
 	}
 
 	for (c = 0; c < pr.cells.length; c++) {
-		var cell = pr.cells[c], cx = x0 + cell.x + cell.w / 2;
+		var cell = pr.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
 		var live = !cell.sec.enable || isOn(st, cell.sec.enable);
 		if (cell.kind == "meter") {
-			drawMeter(x0 + cell.x + 2, cell.y + 3, cell.w - 4, live ? st.gr : 0, cell.label);
+			drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label);
 			continue;
 		}
 		var p = st.p[cell.param];
 		if (cell.kind == "knob") {
-			textC(cell.label, cx, cell.y + 9, 7, live ? C.dim : [C.dim[0], C.dim[1], C.dim[2], 0.5], false);
-			drawKnob(cx, cell.y + 12 + KNOB_D / 2, KNOB_D, p ? toPos(p, p.value) : 0,
+			textC(cell.label, cx, cy + 9, 7, live ? C.dim : [C.dim[0], C.dim[1], C.dim[2], 0.5], false);
+			drawKnob(cx, cy + 12 + KNOB_D / 2, KNOB_D, p ? toPos(p, p.value) : 0,
 				CAP[cell.cap] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2);
 		} else {
 			var on = p && p.value >= 0.5;
-			drawButton(x0 + cell.x + 3, cell.y + 3, cell.w - 6, 14, on,
+			drawButton(x0 + cell.x + 3, cy + 3, cell.w - 6, 14, on,
 				(!on && cell.off) ? cell.off : cell.label, cell.led);
 		}
 	}
@@ -747,7 +785,7 @@ function drawPopup() {
 	mgraphics.set_font_size(9);
 	var w = mgraphics.text_measure(drag.text)[0] + 10, h = 15;
 	var cx = x0 + cell.x + cell.w / 2;
-	var x = Math.max(1, Math.min(mgraphics.size[0] - w - 1, cx - w / 2)), y = cell.y - h + 2;
+	var x = Math.max(1, Math.min(mgraphics.size[0] - w - 1, cx - w / 2)), y = drag.oy + cell.y - h + 2;
 	rgba(C.popup);
 	mgraphics.rectangle_rounded(x, y, w, h, 4, 4);
 	mgraphics.fill();
@@ -764,23 +802,31 @@ function paint() {
 		if (scanned) textC("Add a supported device (SSL4KGStrip, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
-	for (var i = 0; i < strips.length; i++) drawStrip(i);
+	for (var i = 0; i < cols.length; i++) drawColumn(i);
 	drawPopup();
 }
 
 // ------------------------------------------------------------------ mouse
+function hitCells(cells, st, i, oy, lx, ly) {
+	for (var c = 0; c < cells.length; c++) {
+		var k = cells[c];
+		if (lx >= k.x && lx < k.x + k.w && ly >= k.y && ly < k.y + k.h) return { st: st, i: i, cell: k, oy: oy };
+	}
+	return null;
+}
+
+// -> {st, i (column), head: 1, dev: 1 (a device title bar)} or {st, i, cell, oy (cell y offset)}
 function hit(x, y) {
 	var i = Math.floor((x - PAD) / STRIP_W);
-	if (i < 0 || i >= strips.length) return null;
-	var st = strips[i], lx = x - PAD - i * STRIP_W;
-	if (y < HEAD_H) return { st: st, i: i, head: 1 };
-	var lists = [st.prof.cells, MIX_CELLS];
-	for (var l = 0; l < lists.length; l++) {
-		var cells = lists[l];
-		for (var c = 0; c < cells.length; c++) {
-			var k = cells[c];
-			if (lx >= k.x && lx < k.x + k.w && y >= k.y && y < k.y + k.h) return { st: st, i: i, cell: k };
-		}
+	if (i < 0 || i >= cols.length) return null;
+	var col = cols[i], lx = x - PAD - i * STRIP_W;
+	if (y < HEAD_H) return { st: col.strips[0], i: i, head: 1 };
+	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], i, mixY, lx, y - mixY);
+	for (var s = 0; s < col.strips.length; s++) {
+		var st = col.strips[s];
+		if (y < st.y || y >= st.y + st.prof.height) continue;
+		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1 };
+		return hitCells(st.prof.cells, st, i, st.y, lx, y - st.y);
 	}
 	return null;
 }
@@ -796,7 +842,7 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	if (!p) return;
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
 	drag = {
-		st: h.st, i: h.i, cell: c, p: p, y: y, pos: toPos(p, p.value), text: valueText(p, p.value),
+		st: h.st, i: h.i, oy: h.oy, cell: c, p: p, y: y, pos: toPos(p, p.value), text: valueText(p, p.value),
 		scale: c.kind == "fader" ? FADER_H - 2 * FADER_PAD : 150
 	};
 	dirty = 1;
@@ -819,6 +865,8 @@ function ondblclick(x, y) {
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
+		// the track header opens the device only when it's the track's only one
+		if (!h.dev && cols[h.i].strips.length > 1) return;
 		if (h.st.prof.native) selectDevice(h.st.track.id, h.st.dev);   // no editor: show it in Device View
 		else messnamed("pmc_cmd", "editor", h.st.dev);
 		return;
