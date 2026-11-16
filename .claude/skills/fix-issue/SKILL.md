@@ -42,10 +42,11 @@ Keep `--no-track`: without it the new branch tracks `origin/main`, and a later p
 
 Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the device, not by reading the diff.
 
-The devices are generated. Edit the sources: the generators and templates (`*/other/*.py`, `*/other/*_template.js`), `PoormansConsole/profiles/*.json`, and the hand-written `SSL4KGStrip/code/cs_knob.js` and `cs_grmeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `SSL4KGStrip/code/ssl_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strip comes first when it changed, because the console reads it:
+The devices are generated. Edit the sources: the generators and templates (`*/other/*.py`, `*/other/*_template.js`), `PoormansConsole/profiles/*.json`, the shared strip builder `shared/strip.py`, and the hand-written `*Strip/code/cs_knob.js` and `cs_grmeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `SSL4KGStrip/code/ssl_map.js`, `FGStressStrip/code/fgstress_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strips come first when they changed, because the console reads them:
 
 ```sh
 python3 SSL4KGStrip/other/build_device.py
+python3 FGStressStrip/other/build_device.py
 python3 PoormansConsole/other/build_console.py
 ```
 
