@@ -36,11 +36,20 @@ git switch --no-track -c issue-<id>-<slug> origin/main
 
 Keep `--no-track`: without it the new branch tracks `origin/main`, and a later plain `git push` fails because the upstream name doesn't match the branch name.
 
-`<slug>` is the issue title in lowercase kebab-case, ASCII only, at most ~5 words (`ccmap: wrong position` → `issue-1-ccmap-wrong-position`).
+`<slug>` is the issue title in lowercase kebab-case, ASCII only, at most ~5 words (`Console: GR meter stuck at zero` → `issue-1-console-gr-meter-stuck`).
 
 ## 3. Fix
 
-Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the app, not by reading the diff.
+Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the device, not by reading the diff.
+
+The devices are generated. Edit the sources: the generators and templates (`*/other/*.py`, `*/other/*_template.js`), `PoormansConsole/profiles/*.json`, and the hand-written `SSL4KGStrip/code/cs_knob.js` and `cs_grmeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `SSL4KGStrip/code/ssl_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strip comes first when it changed, because the console reads it:
+
+```sh
+python3 SSL4KGStrip/other/build_device.py
+python3 PoormansConsole/other/build_console.py
+```
+
+A clean build is the least you can show. The builds check parameter names and profiles, but the devices only run inside Live 12 with Max for Live, where you can't run them. When the fix can only be seen in Live, ask the user to load the rebuilt device and confirm, and say exactly what to check. Commit the rebuilt outputs together with the source change.
 
 Commit to the issue branch with a message referencing the issue (`Fix #<id>: <title>`).
 
@@ -57,26 +66,26 @@ EOF
 
 ### How to comment bugs
 
-If the issue is labeled as bug, , body is short Markdown with:
+If the issue is labeled `bug`, the body is short Markdown with:
 
 - **Branch:** `issue-<id>-<slug>` and the commit's short hash
 - **Cause:** what made the wrong behaviour happen, in one or two sentences
 - **Change:** what was changed, naming the main files
-- **Verified:** how the fix was shown to work (test name, script, or app run)
+- **Verified:** how the fix was shown to work (test name, script, build, or check in Live)
 
 Write for someone reading the issue later, not for the user in this session. Don't close the issue or change its labels.
 
-### How to comment enhachement
+### How to comment enhancements
 
-If the issue is labeled as enhachement, , body is short Markdown with:
+If the issue is labeled `enhancement` (or has neither label), the body is short Markdown with:
 
 - **Branch:** `issue-<id>-<slug>` and the commit's short hash
 - **Motivation:** what should be improved in one or two sentences
 - **Change:** what was changed, naming the main files
-- **Verified:** how the change was shown to work (test name, script, or app run)
+- **Verified:** how the change was shown to work (test name, script, build, or check in Live)
 
 Write for someone reading the issue later, not for the user in this session. Don't close the issue or change its labels.
 
 ## 5. Hand back
 
-Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment.
+Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment. Remind the user that once they've checked it, `scripts/closeissue.sh` pushes the branch, closes the issue and merges it to `main`.
