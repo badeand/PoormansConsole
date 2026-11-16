@@ -335,7 +335,9 @@ def rcontrol(maxclass, name, rect, cmd, size=None, **kw):
     return c
 
 
-rbox("mira.frame", [0, 0, R_W, R_H], numinlets=1, numoutlets=1, outlettype=[""],
+# as Max creates it: in the background layer, no inlets or outlets. In the foreground layer,
+# Mira showed the tab but none of the objects in it.
+rbox("mira.frame", [0, 0, R_W, R_H], numinlets=0, numoutlets=0, background=1, ignoreclick=1,
      tabname="Poormans Console", taborder=0, draw_tab_name=1)
 rpanel([0, 0, R_W, R_H], rgba("#1e2023"), rounded=0)
 rtext("mr_title", [KX0, 8, 640, 30], size=22.0, just=0, text="Poormans Console")

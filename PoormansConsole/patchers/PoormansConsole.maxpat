@@ -987,11 +987,10 @@
           1024,
           768
          ],
-         "numinlets": 1,
-         "numoutlets": 1,
-         "outlettype": [
-          ""
-         ],
+         "numinlets": 0,
+         "numoutlets": 0,
+         "background": 1,
+         "ignoreclick": 1,
          "tabname": "Poormans Console",
          "taborder": 0,
          "draw_tab_name": 1,
