@@ -12,7 +12,9 @@ if [ "$BRANCH" = "$TARGET" ]; then
   exit 1
 fi
 
-if [ -n "$(git status --porcelain)" ]; then
+# Ignore dirty content inside submodules (e.g. max-sdk work-in-progress);
+# it can't be committed from here and doesn't affect the merge.
+if [ -n "$(git status --porcelain --ignore-submodules=dirty)" ]; then
   echo "Working tree has uncommitted changes. Commit or stash them first."
   exit 1
 fi
