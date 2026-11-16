@@ -608,13 +608,14 @@ function rObj(name) {
 	}
 	return rObjs[name];
 }
-// send a message to a remote object, only when it differs from the last one sent to it
+// send a message to a remote object, only when it differs from the last one with the same
+// selector ("set", "bgcolor", ...) sent to it
 function rsend(name) {
-	var a = Array.prototype.slice.call(arguments, 1), key = a.join(" ");
-	if (rLast[name] === key) return;
+	var a = Array.prototype.slice.call(arguments, 1), key = a.join(" "), slot = name + " " + a[0];
+	if (rLast[slot] === key) return;
 	var o = rObj(name);
 	if (!o) return;
-	rLast[name] = key;
+	rLast[slot] = key;
 	try { o.message.apply(o, a); } catch (e) {}
 }
 function rtext(name, s) {
@@ -640,6 +641,17 @@ function rshow(name, on) {
 		o.setboxattr("presentation_rect", r[0], r[1], r[2] - r[0], r[3] - r[1]);
 		o.hidden = on ? 0 : 1;
 	} catch (e) {}
+}
+// knob and button colours as in the console: the cap colour as the dial's face, with a dark
+// needle on light caps; the LED colour as the toggle's checked colour
+function rcolor(name, attr, c) {
+	rsend(name, attr, Math.round(c[0] * 1000) / 1000, Math.round(c[1] * 1000) / 1000,
+		Math.round(c[2] * 1000) / 1000, 1);
+}
+function rknobColor(i, cap) {
+	var c = CAP[cap] || CAP.grey, light = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55;
+	rcolor("mr_kd" + i, "bgcolor", c);
+	rcolor("mr_kd" + i, "needlecolor", light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]);
 }
 function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
 function rpos(name, p) {
@@ -671,6 +683,7 @@ function remoteTick() {
 		rshow("mr_kl" + i, p);
 		rshow("mr_kd" + i, p);
 		rshow("mr_kv" + i, p);
+		if (p) rknobColor(i, s[2]);
 		rtext("mr_kl" + i, s ? s[1] : "");
 		rpos("mr_kd" + i, p);
 		rvalue("mr_kv" + i, p);
@@ -680,6 +693,7 @@ function remoteTick() {
 		p = s ? st.p[s[0]] : null;
 		rshow("mr_bt" + i, p);
 		rshow("mr_bl" + i, p);
+		if (p) rcolor("mr_bt" + i, "checkedcolor", LED[s[3]] || LED.red);
 		var on = !!(p && p.value >= 0.5);
 		if (!rtouched("mr_bt" + i)) rsend("mr_bt" + i, "set", on ? 1 : 0);
 		rtext("mr_bl" + i, !s ? "" : !on && s[2] ? s[2] : s[1]);
@@ -712,7 +726,7 @@ function remote(kind, slot, v) {
 	else if (kind == "b") name = "mr_bt" + slot;
 	else name = "mr_" + kind;
 	rem.touch[name] = Date.now();
-	delete rLast[name];                 // re-sync it once the touch is over
+	delete rLast[name + " set"];        // re-sync it once the touch is over
 	if (!st) return;
 	if (kind == "solo" || kind == "mute") { setTrack(st.track, kind, v ? 1 : 0); return; }
 	if (kind == "vol") p = st.track.vol;

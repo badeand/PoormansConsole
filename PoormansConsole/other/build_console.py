@@ -117,10 +117,10 @@ def remote_slots(pr):
     knobs, buttons = [], []
     for sec in pr["sections"]:
         for row in sec["rows"]:
-            ks = [[it["knob"], it.get("label", "")] for it in row if it.get("knob")]
+            ks = [[it["knob"], it.get("label", ""), it.get("cap", "grey")] for it in row if it.get("knob")]
             if ks:
                 knobs += ks + [None] * (2 - len(ks))
-            buttons += [[it["button"], it.get("label", ""), it.get("off")]
+            buttons += [[it["button"], it.get("label", ""), it.get("off"), it.get("led", "red")]
                         for it in row if it.get("button")]
     if len(knobs) > R_KNOBS or len(buttons) > R_BUTTONS:
         sys.exit("%s: too many controls for the Mira remote (%d knob rows of %d, %d buttons of %d)"

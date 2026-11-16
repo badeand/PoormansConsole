@@ -60,6 +60,8 @@ strips, the remote keeps the last one.
 - Up to 9 knob pairs, laid out like the console's two-wide rows (read top to bottom, then
   left to right), with each knob's label and value. Each console row with knobs takes one
   pair. Up to 8 buttons in a row below them (a button with an `off` label shows it when off).
+  Knobs have the console's cap colours (as the dial's face, with a dark needle on light
+  caps), and buttons light in their LED colour.
   A lone knob leaves the pair's right slot empty.
 - Knobs and buttons with no parameter for the current device (an empty slot, or a profile
   name the device doesn't have) are hidden and moved out of the frame, so Mira drops them.
