@@ -382,6 +382,14 @@ for j, kind in enumerate(("solo", "mute")):
              checkedcolor=rgba("#e8a81e" if kind == "solo" else "#e0362c"),
              uncheckedcolor=rgba("#3a3d41"), bgcolor=rgba("#111214"))
     rtext("mr_%sl" % kind, [MX0 + MW - 84, y + 60, 80, 20], size=12.0)
+# PREV / NEXT: step to the neighbouring device on the same track, level with the button row.
+# NEXT sits under SOLO and MUTE; the jsui hides a button with no device in its direction.
+for j, kind in enumerate(("prev", "next")):
+    cx = MX0 + MW - 44 - (1 - j) * 96
+    rcontrol("button", "mr_" + kind, [cx - 22, BY0 + 12, 44, 44], kind + " 0",
+             outlettype=["bang"], bgcolor=rgba("#111214"), outlinecolor=rgba("#3a3d41"),
+             blinkcolor=rgba("#e8a81e"))
+    rtext("mr_%sl" % kind, [cx - 40, BY0 + 62, 80, 20], size=12.0)
 
 remote_patcher = patcher_dict(R, [140, 100, 140 + R_W, 100 + R_H], presentation=False,
                               bgcolor=R_BG, editing_bgcolor=R_BG)

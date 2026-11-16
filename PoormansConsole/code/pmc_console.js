@@ -573,7 +573,7 @@ function isOn(st, name) {
 // A mira.frame in the device's [p PoormansRemote] subpatcher (varname "miraremote", opened
 // with MIRA) holds a fixed bank of plain Max UI objects (Mira can't
 // mirror this jsui): 18 dials in pairs, 8 toggles, a GR bar, the track's meter, volume
-// fader, SOLO and MUTE. They show the current strip: Live's appointed device (the one
+// fader, SOLO and MUTE, and PREV/NEXT to step through the track's devices. They show the current strip: Live's appointed device (the one
 // selected in Device View) when it's a strip, else the strip already shown when it's on the
 // selected track, else the selected track's first strip, else the last one shown. The slot
 // lists come from the build (profile.remote). Objects are addressed by varname and only get
@@ -706,6 +706,13 @@ function remoteTick() {
 	rtext("mr_mutel", mix ? "MUTE" : "");
 	if (!rtouched("mr_solo")) rsend("mr_solo", "set", mix && tr.solo ? 1 : 0);
 	if (!rtouched("mr_mute")) rsend("mr_mute", "set", mix && tr.mute ? 1 : 0);
+	var nb2 = remoteNeighbours(st);
+	rshow("mr_prev", nb2.prev);
+	rshow("mr_prevl", nb2.prev);
+	rshow("mr_next", nb2.next);
+	rshow("mr_nextl", nb2.next);
+	rtext("mr_prevl", nb2.prev ? "PREV" : "");
+	rtext("mr_nextl", nb2.next ? "NEXT" : "");
 	rpos("mr_vol", tr ? tr.vol : null);
 	rvalue("mr_volv", tr ? tr.vol : null);
 
@@ -718,9 +725,26 @@ function remoteTick() {
 	rsend("mr_vu1", "set", tr && tr.meter ? Math.round(tr.mR * R_RES) : 0);
 }
 
+// the strips before and after `st` on its track (its column, in processing order)
+function remoteNeighbours(st) {
+	var col = st ? cols[st.col] : null, k = col ? col.strips.indexOf(st) : -1;
+	if (k < 0) return { prev: null, next: null };
+	return { prev: col.strips[k - 1] || null, next: col.strips[k + 1] || null };
+}
+
 // "remote <kind> <slot> <value>" from a remote control
 function remote(kind, slot, v) {
 	var st = rem.st, name, s, p;
+	if (kind == "prev" || kind == "next") {
+		// select the neighbour in Live, so the console, Device View and the remote agree;
+		// the remote follows at once, and again through appointed_device
+		var to = remoteNeighbours(st)[kind];
+		if (!to) return;
+		selectDevice(to.track.id, to.dev);
+		rem.ap = to.dev;
+		remoteRetarget();
+		return;
+	}
 	v = Number(v);
 	if (kind == "k") name = "mr_kd" + slot;
 	else if (kind == "b") name = "mr_bt" + slot;

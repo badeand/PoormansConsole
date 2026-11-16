@@ -67,6 +67,9 @@ strips, the remote keeps the last one.
   name the device doesn't have) are hidden and moved out of the frame, so Mira drops them.
 - MIX column: GR bar (strips that send GR), the track's output meter, the volume fader,
   SOLO and MUTE (not on the Master track).
+- **PREV** and **NEXT** (bottom right) step to the previous or next device on the same track,
+  in processing order, by selecting it in Live (Device View follows). Each shows only when
+  there's a device in its direction, so neither shows on a track with one device.
 - Everything edits the same Live parameters as the console, so the console, the device and
   the remote stay in sync. Knob tapers match the console.
 - The remote is plain Max UI objects in the `[p PoormansRemote]` subpatcher (Mira can't
