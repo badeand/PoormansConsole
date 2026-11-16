@@ -102,6 +102,7 @@ Every device type is a profile in `profiles/*.json`:
 | `source` | That device's generated `.maxpat`. The build reads the knob exponents from it and fails if a parameter used in the profile doesn't exist |
 | `sections[]` | `name`, optional `enable` (a parameter that dims the section's knobs when off), `rows[]` |
 | names | Profiles use longnames. The Live API reports a parameter's **short name**, so the build translates the names and requires the device's short names to be unique |
+| `Device On` | Live's on/off switch, which every device has. The console observes it for every profile: while it's off, the device's controls are dimmed and ignore the mouse and the Mira remote. Show it as `{"button": "Device On", "label": "ON", "led": "red"}`. Strip profiles may name it although it isn't in the strip's patcher |
 | row item | `{"knob": longname, "label", "cap"}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
 
 Caps: red, green, blue, black, brown, grey, white, gate, orange. LEDs: red, green, amber, white.
@@ -126,8 +127,8 @@ Live's own devices get a column too, each with the track's meter and MIX section
 A native profile has `"native": ["<class_name>", ...]` in place of `match` and `source`, and
 uses the parameter names the Live API reports. The build can't check those names, so after
 each scan the Max Console lists any profile name a device doesn't have, along with all the
-names it does have. A missing parameter shows as a dimmed control. Every section's
-`enable` is `Device On`, so a section dims when the device is off. Native devices have no
+names it does have. A missing parameter shows as a dimmed control. Like every profile, a native one has an ON
+button for `Device On`, and the device's controls dim when it's off. Native devices have no
 GR meter, and the build rejects `meter` rows in native profiles. Knobs on a positive
 range of 100:1 or more, such as a frequency in Hz, use a log taper. Double-click a
 native device's title bar to select it and show it in Device View.

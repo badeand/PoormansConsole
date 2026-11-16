@@ -6,7 +6,8 @@
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [
-   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"}]
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"},
+    {"button": "Device On", "label": "ON", "led": "red"}]
   ]},
   {"name": "LEVELER", "rows": [
    [{"knob": "Peak Reduction", "label": "PEAK RED", "cap": "black"},

@@ -6,6 +6,7 @@
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
    [{"knob": "Input Trim", "label": "INPUT", "cap": "grey"},
     {"knob": "Mic Gain", "label": "MIC", "cap": "orange"}],
    [{"knob": "HPF", "label": "HPF", "cap": "white"},

@@ -39,6 +39,11 @@ BG, SECTION, BORDER = rgba("#2b2e31"), rgba("#35393d"), rgba("#4a4f55")
 TEXT, TEXT_DIM = rgba("#e8e6df"), rgba("#a9a8a2")
 
 # =============================================================== profiles
+# Live gives every device, native or Max for Live, its on/off switch as a parameter with this
+# name. It isn't in a strip's patcher, so strip profiles may use it without the check. The
+# console observes it for every device and deactivates the device's controls while it's off.
+POWER = "Device On"
+
 profiles = []
 for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     pr = json.load(open(path, encoding="utf-8"))
@@ -69,6 +74,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
             for it in row:
                 if it.get("knob") or it.get("button"):
                     used.add(it.get("knob") or it.get("button"))
+    used.discard(POWER)
     missing = sorted(n for n in used if n not in params)
     if missing:
         sys.exit("%s: parameters not in %s: %s" % (os.path.basename(path), src, ", ".join(missing)))
@@ -85,7 +91,10 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     dup = sorted("%s (%s)" % (sn, ", ".join(lns)) for sn, lns in shorts.items() if len(lns) > 1)
     if dup:
         sys.exit("%s: shortnames not unique in %s: %s" % (os.path.basename(path), src, "; ".join(dup)))
-    api = lambda ln: params[ln]["short"]
+    if POWER in shorts:
+        sys.exit("%s: a parameter in %s has the short name %r, which Live reserves"
+                 % (os.path.basename(path), src, POWER))
+    api = lambda ln: ln if ln == POWER else params[ln]["short"]
     pr["match"] = [api(n) for n in pr["match"]]
     exp = {}
     for sec in pr["sections"]:
@@ -97,7 +106,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
                     if it.get(k):
                         ln = it[k]
                         it[k] = api(ln)
-                        if k == "knob" and params[ln]["exp"] not in (None, 1, 1.0):
+                        if k == "knob" and ln != POWER and params[ln]["exp"] not in (None, 1, 1.0):
                             exp[it[k]] = params[ln]["exp"]
     pr["exp"] = exp
     profiles.append(pr)

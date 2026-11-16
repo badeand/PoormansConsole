@@ -23,6 +23,8 @@
 //
 // mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
 //        click a button = toggle
+//        while a device is off (its "Device On"), its controls are dimmed and ignore the mouse
+//        and the remote, except an ON button for "Device On" itself
 //        click a track header = select the track
 //        click a device title bar = fold the device to its title bar, or unfold it (and select
 //        the track)
@@ -72,12 +74,17 @@ var CAP = {
 };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
+// Every Live device, native or Max for Live, has this parameter (its on/off switch). It's
+// observed for every profile, whether the profile shows it as a button or not.
+var POWER = "Device On";
+
 // Precompute each profile's cell layout, relative to the top of its device block (a column
 // stacks one block per device on the track, in processing order).
 function layoutProfile(pr) {
 	var y = DEV_H + 2;
 	pr.cells = [];
 	pr.names = {};
+	pr.names[POWER] = 1;
 	for (var s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
 		sec.y = y;
@@ -586,6 +593,10 @@ function isOn(st, name) {
 	var p = st.p[name];
 	return !p || p.value >= 0.5;
 }
+// a cell takes input unless its device is off; the ON button itself always does
+function active(st, cell) {
+	return cell.param == POWER || isOn(st, POWER);
+}
 
 // ------------------------------------------------------------------ Mira remote
 // A mira.frame in the device's [p PoormansRemote] subpatcher (varname "miraremote", opened
@@ -747,7 +758,7 @@ function remoteTick() {
 
 	// meters at half the redraw rate (~15 fps): every value goes over the network to Mira
 	if (rem.frame++ & 1) return;
-	var gr = hasGR ? st.gr : 0;
+	var gr = hasGR && isOn(st, POWER) ? st.gr : 0;
 	rsend("mr_gr", "set", Math.round(Math.min(gr, 20) / 20 * R_RES));
 	rtext("mr_grv", hasGR ? (gr >= 0.05 ? "-" : "") + gr.toFixed(1) + " dB" : "");
 	rsend("mr_vu0", "set", tr && tr.meter ? Math.round(tr.mL * R_RES) : 0);
@@ -805,6 +816,8 @@ function remote(kind, slot, v) {
 	else {
 		s = st.prof.remote[kind] ? st.prof.remote[kind][slot] : null;
 		p = s ? st.p[s[0]] : null;
+		// the device is off: ignore it; the control snaps back once the touch is over
+		if (s && s[0] != POWER && !isOn(st, POWER)) return;
 	}
 	if (!p) return;
 	if (kind == "b") { setParam(p, v ? p.max : p.min); return; }
@@ -865,16 +878,16 @@ function drawKnob(cx, cy, d, n, cap, alpha) {
 	mgraphics.stroke();
 }
 
-function drawButton(x, y, w, h, on, label, led) {
-	var col = LED[led] || LED.red;
-	rgba(on ? col : C.btnOff);
+function drawButton(x, y, w, h, on, label, led, alpha) {
+	var col = LED[led] || LED.red, a = alpha === undefined ? 1 : alpha;
+	rgba(on ? col : C.btnOff, (on ? col : C.btnOff)[3] * a);
 	mgraphics.rectangle_rounded(x, y, w, h, 3, 3);
 	mgraphics.fill();
-	rgba(C.btnBorder);
+	rgba(C.btnBorder, C.btnBorder[3] * a);
 	mgraphics.set_line_width(1);
 	mgraphics.rectangle_rounded(x + 0.5, y + 0.5, w - 1, h - 1, 3, 3);
 	mgraphics.stroke();
-	textC(label, x + w / 2, y + h - 4, 7.5, on ? [0.07, 0.07, 0.07, 1] : C.dim);
+	textC(label, x + w / 2, y + h - 4, 7.5, on ? [0.07, 0.07, 0.07, a] : [C.dim[0], C.dim[1], C.dim[2], C.dim[3] * a]);
 }
 
 function drawMeter(x, y, w, gr, label) {
@@ -1068,7 +1081,8 @@ function drawStrip(st, x0, num) {
 
 	for (c = 0; c < pr.cells.length; c++) {
 		var cell = pr.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
-		var live = !cell.sec.enable || isOn(st, cell.sec.enable);
+		var act = active(st, cell);
+		var live = act && (!cell.sec.enable || isOn(st, cell.sec.enable));
 		if (cell.kind == "meter") {
 			drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label);
 			continue;
@@ -1081,7 +1095,7 @@ function drawStrip(st, x0, num) {
 		} else {
 			var on = p && p.value >= 0.5;
 			drawButton(x0 + cell.x + 3, cy + 3, cell.w - 6, 14, on,
-				(!on && cell.off) ? cell.off : cell.label, cell.led);
+				(!on && cell.off) ? cell.off : cell.label, cell.led, act ? 1 : 0.45);
 		}
 	}
 }
@@ -1151,6 +1165,7 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	var c = h.cell;
 	if (c.kind == "meter") return;
 	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.st.track, c.kind); return; }
+	if (c.kind != "fader" && !active(h.st, c)) return;      // the device is off
 	var p = c.kind == "fader" ? h.st.track.vol : h.st.p[c.param];
 	if (!p) return;
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
@@ -1188,6 +1203,7 @@ function ondblclick(x, y) {
 		return;
 	}
 	if (h.cell.kind != "knob" && h.cell.kind != "fader") return;
+	if (h.cell.kind == "knob" && !active(h.st, h.cell)) return;
 	var p = h.cell.kind == "fader" ? h.st.track.vol : h.st.p[h.cell.param];
 	drag = null;
 	if (p && p.def !== null) setParam(p, p.def);

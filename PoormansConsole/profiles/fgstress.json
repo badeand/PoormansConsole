@@ -6,6 +6,7 @@
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
    [{"knob": "Input", "label": "INPUT", "cap": "black"},
     {"knob": "Input Gain", "label": "IN dB", "cap": "grey"}]
   ]},

@@ -30,8 +30,9 @@ Propose the console layout: sections, rows, labels, and caps that follow the dev
 The README covers the format. These constraints come up most often:
 
 - **Mira remote budget.** Each row that has a knob takes one of 9 knob pairs. Every button in the profile goes into one row of 8. The console build fails if the profile has more.
+- **ON button, every profile:** add `{"button": "Device On", "label": "ON", "led": "red"}`, usually in the first section. It counts towards the 8 remote buttons. `Device On` is Live's on/off switch, which every device has, so strip profiles may name it although it isn't in the strip's patcher. While it's off, the console dims the device's controls and ignores input to them, so profiles don't need an `enable` for it.
 - **Strip profile:** `match` lists longnames that only this strip has, so the profile can't also match another strip. `source` points to the strip's generated `.maxpat`. Use a `{"meter": "gr"}` row only if the strip sends GR (VST3-STRIP.md step 1).
-- **Native profile:** use `"native": ["<class_name>"]`. Every section's `enable` is `"Device On"`. Add an ON button for `Device On`. Native profiles have no `meter` rows. Names are the ones the Live API reports, and the build can't check them, so step 6 confirms them.
+- **Native profile:** use `"native": ["<class_name>"]`. Native profiles have no `meter` rows. Names are the ones the Live API reports, and the build can't check them, so step 6 confirms them.
 
 ## 4. Rebuild the console
 
@@ -51,7 +52,7 @@ Done when it prints `profiles:` with the new id in the list. Each failure names 
 Live and Mira run on the user's machine, so the user runs this check. Give them this checklist, trimmed to the branch:
 
 - **Strip:** drag the `.amxd` onto an audio track. The status shows the plug-in's name. A panel knob changes the plug-in (**EDIT** opens its editor). A change in the editor moves the panel knob. The GR meter moves when the plug-in compresses. After saving and reopening the Set, settings changed only in the editor are still there.
-- **Console:** **OPEN CONSOLE** on the Master track shows a column with the right label. Its knobs move the device, and moving the device moves them. Double-clicking the device's title bar opens its editor (for a native device, it shows the device in Device View).
+- **Console:** **OPEN CONSOLE** on the Master track shows a column with the right label. Its knobs move the device, and moving the device moves them. Double-clicking the device's title bar opens its editor (for a native device, it shows the device in Device View). Switching the device off (its title-bar switch in Live, or **ON** in the console) dims the column's controls, and they ignore the mouse and the remote until it's back on.
 - **Max Console**, after a scan: no line saying that the device matched no profile, and no line listing missing parameter names. For a native device, ask the user to paste those lines. Fix the names in the profile, go back to step 4, and repeat until no names are missing.
 - **Mira:** select the device in Live. The remote shows its knobs and buttons with their labels and colours.
 
