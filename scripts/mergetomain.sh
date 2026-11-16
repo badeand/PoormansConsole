@@ -2,7 +2,7 @@
 # Merge the current branch into main, push, and stay on main.
 set -e
 
-cd /Users/badeand/dev/joue-pro-editor
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 TARGET=main
 BRANCH=$(git rev-parse --abbrev-ref HEAD)

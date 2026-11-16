@@ -2,7 +2,7 @@
 # Close the Gitea issue for the current branch (issue-<id>-...), then merge to main.
 set -e
 
-cd /Users/badeand/dev/joue-pro-editor
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 source ./scripts/addandcommit.sh 
 
@@ -19,4 +19,4 @@ tea comment "$ISSUE" "Fixed in branch \`$BRANCH\`."
 tea issues close "$ISSUE"
 echo "Closed issue #$ISSUE."
 
-"$(dirname "$0")/mergetomain.sh"
+./scripts/mergetomain.sh
