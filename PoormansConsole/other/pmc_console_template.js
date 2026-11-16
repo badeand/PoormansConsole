@@ -136,8 +136,7 @@ var cols = [];          // one per track: {track, strips (processing order), h}
 var byDev = {};         // device id -> strip
 var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
 var lastTitle = null;   // last title-bar click {dev, before (fold state), t}, for double-clicks
-var observers = [];
-var gen = 0;            // bumps on every rescan; stale callbacks check it
+var observers = [];     // the observer pool entries in use since the last rescan
 var selTrack = 0;
 var scanned = 0, ready = 0;
 var dirty = 1;
@@ -146,6 +145,11 @@ var drag = null;
 // device (ap), and when each remote control was last moved (touch, by object name)
 var rem = { st: null, dev: 0, ap: 0, touch: {}, txt: {}, frame: 0 };
 var rObjs = {}, rLast = {};
+// LiveAPI objects are never dropped. When the garbage collector finalises one, its destructor
+// messages Live, and Live can answer by calling a LiveAPI callback in the middle of the GC,
+// which crashes Live (issue #7). So cursors are cached by path and observers are pooled, and
+// both are reused for the whole session.
+//
 // A LiveAPI object on `path` ("live_set ...", or "id <n>"). goto() does NOT accept ids, so
 // every id gets its own object; if the constructor didn't take the id, set .id directly.
 function lapi(cb, path) {
@@ -156,7 +160,12 @@ function lapi(cb, path) {
 	}
 	return a;
 }
-function cursor(path) { return lapi(null, path); }
+var cursors = {};       // path -> LiveAPI without a callback, for get/set/call
+function cursor(path) {
+	var a = cursors[path];
+	if (!a) a = cursors[path] = lapi(null, path);
+	return a;
+}
 function strOf(v) {
 	if (v && typeof v == "object" && v.length !== undefined) v = Array.prototype.join.call(v, " ");
 	return String(v).replace(/^"|"$/g, "");
@@ -175,15 +184,24 @@ function ids(v) {
 	return out;
 }
 
+// observe `prop` on `path`. Observers come from a pool keyed by path and property: teardown()
+// detaches them (fn = null, property ""), and the next scan takes them up again.
+var obsPool = {};       // "path|prop" -> [{api, fn}]
 function obs(path, prop, fn) {
-	var g = gen;
-	var a = lapi(function (args) {
-		if (g != gen || !args || args[0] != prop) return;
-		fn(Array.prototype.slice.call(args, 1));
-	}, path);
-	a.property = prop;
-	observers.push(a);
-	return a;
+	var key = path + "|" + prop, list = obsPool[key] || (obsPool[key] = []), e = null;
+	for (var i = 0; i < list.length; i++) if (!list[i].fn) { e = list[i]; break; }
+	if (!e) {
+		e = { api: null, fn: null };
+		e.api = lapi(function (args) {
+			if (!e.fn || !args || args[0] != prop) return;
+			e.fn(Array.prototype.slice.call(args, 1));
+		}, path);
+		list.push(e);
+	}
+	e.fn = fn;
+	observers.push(e);
+	e.api.property = prop;
+	return e.api;
 }
 
 // structural change (tracks/devices added, removed, moved) -> debounced rescan
@@ -197,9 +215,9 @@ function watchStruct(path, prop) {
 }
 
 function teardown() {
-	gen++;
 	for (var i = 0; i < observers.length; i++) {
-		try { observers[i].property = ""; } catch (e) {}
+		observers[i].fn = null;
+		try { observers[i].api.property = ""; } catch (e) {}
 	}
 	observers = [];
 	strips = [];
@@ -1177,17 +1195,15 @@ function ondblclick(x, y) {
 
 function selectTrack(tid) {
 	try {
-		var v = new LiveAPI("live_set view");
-		v.set("selected_track", "id", tid);
+		cursor("live_set view").set("selected_track", "id", tid);
 	} catch (e) { post("PoormansConsole: select track: " + e + "\n"); }
 }
 
 function selectDevice(tid, did) {
 	try {
-		var v = new LiveAPI("live_set view");
+		var v = cursor("live_set view");
 		v.set("selected_track", "id", tid);
 		v.call("select_device", "id", did);
-		var app = new LiveAPI("live_app view");
-		app.call("show_view", "Detail/DeviceChain");
+		cursor("live_app view").call("show_view", "Detail/DeviceChain");
 	} catch (e) { post("PoormansConsole: select device: " + e + "\n"); }
 }

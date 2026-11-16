@@ -141,10 +141,13 @@ var devId = 0;          // this device's Live API id (session-only; re-read ever
 var idTask = null;
 var lastGr = 999, lastGrTime = 0;
 
+var thisDev = null;
 function refreshId() {
 	try {
-		var a = new LiveAPI("this_device");
-		var id = Number(a.id);
+		// one object for the session: a LiveAPI left to the garbage collector can crash Live (#7)
+		if (!thisDev) thisDev = new LiveAPI("this_device");
+		else thisDev.goto("this_device");
+		var id = Number(thisDev.id);
 		if (id > 0) devId = id;
 	} catch (e) {}
 }
