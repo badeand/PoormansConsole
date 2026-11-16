@@ -623,25 +623,28 @@ function rtext(name, s) {
 	if (s) rsend(name, "set", String(s));
 	else rsend(name, "set");
 }
-// show or hide a remote object. A hidden one also moves out of the mira.frame (R_HIDE_DX to
-// the right), so Mira drops it even if it doesn't follow "hidden"; its own rect comes back
-// when it's shown again.
-var R_HIDE_DX = 2000;
-var rHome = {}, rShown = {};
+// show or hide a remote object. The build places each one hidden, R_HIDE_DX to the right of
+// its place (outside the mira.frame), so Mira never sees one that wasn't shown; showing moves
+// it to its place, hiding moves it back out. The place comes from that offset, not from a
+// cached rect, so it's right even when this script restarts with objects already moved.
+var rShown = {};
 function rshow(name, on) {
 	on = !!on;
 	if (rShown[name] === on) return;
 	var o = rObj(name);
 	if (!o) return;
-	rShown[name] = on;
 	try {
-		if (!rHome[name]) rHome[name] = Array.prototype.slice.call(o.rect);
-		var h = rHome[name], dx = on ? 0 : R_HIDE_DX;
-		var r = [h[0] + dx, h[1], h[2] + dx, h[3]];          // Maxobj.rect: left top right bottom
-		o.rect = r;
-		o.setboxattr("presentation_rect", r[0], r[1], r[2] - r[0], r[3] - r[1]);
+		var r = Array.prototype.slice.call(o.rect);            // Maxobj.rect: left top right bottom
+		// placed objects lie inside the 1024 px frame, hidden ones from R_HIDE_DX on
+		var dx = (on ? 0 : R_HIDE_DX) - (r[0] >= R_HIDE_DX * 3 / 4 ? R_HIDE_DX : 0);
+		if (dx) {
+			r = [r[0] + dx, r[1], r[2] + dx, r[3]];
+			o.rect = r;
+			o.setboxattr("presentation_rect", r[0], r[1], r[2] - r[0], r[3] - r[1]);
+		}
 		o.hidden = on ? 0 : 1;
-	} catch (e) {}
+		rShown[name] = on;
+	} catch (e) { post("PoormansConsole: remote " + name + ": " + e + "\n"); }
 }
 // knob and button colours as in the console: the cap colour as the dial's face, with a dark
 // needle on light caps; the LED colour as the toggle's checked colour

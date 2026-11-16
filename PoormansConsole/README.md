@@ -65,6 +65,8 @@ strips, the remote keeps the last one.
   A lone knob leaves the pair's right slot empty.
 - Knobs and buttons with no parameter for the current device (an empty slot, or a profile
   name the device doesn't have) are hidden and moved out of the frame, so Mira drops them.
+  They're built that way (hidden, outside the frame) and only move in when shown, so Mira
+  never shows a stray control while the device loads or for a slot no profile uses.
 - MIX column: GR bar (strips that send GR), the track's output meter, the volume fader,
   SOLO and MUTE (not on the Master track).
 - **PREV** and **NEXT** (bottom right) step to the previous or next device on the same track,

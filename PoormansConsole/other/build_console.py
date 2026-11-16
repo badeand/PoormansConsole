@@ -110,6 +110,10 @@ if not profiles:
 # every row with knobs takes one pair (a lone knob leaves the pair's right slot empty), and
 # every button goes to the button row. A profile that doesn't fit fails the build.
 R_PAIR_COLS, R_PAIR_ROWS, R_BUTTONS = 3, 3, 8
+# A remote object the jsui shows and hides is built hidden, R_HIDE_DX to the right of its place
+# (outside the mira.frame), so Mira never sees one the jsui hasn't shown: not while the device
+# loads, and not a slot no profile fills. The jsui works out its place from that offset.
+R_HIDE_DX = 2000
 R_KNOBS = 2 * R_PAIR_COLS * R_PAIR_ROWS
 
 
@@ -135,7 +139,8 @@ for pr in profiles:
 tmpl = open(os.path.join(HERE, "pmc_console_template.js"), encoding="utf-8").read()
 os.makedirs(CODE, exist_ok=True)
 with open(os.path.join(CODE, "pmc_console.js"), "w", encoding="utf-8") as f:
-    f.write(tmpl.replace("/*PROFILES*/", "var PROFILES = " + json.dumps(profiles, ensure_ascii=False) + ";"))
+    f.write(tmpl.replace("/*PROFILES*/", "var PROFILES = " + json.dumps(profiles, ensure_ascii=False) + ";\n"
+                         + "var R_HIDE_DX = %d;" % R_HIDE_DX))
 
 
 # =============================================================== patcher helpers
@@ -302,8 +307,11 @@ BX0, BY0, BW = 16, KY0 + R_PAIR_ROWS * KH + 16, 84
 MX0 = KX0 + R_PAIR_COLS * (2 * KW + PAIR_GAP) + 12      # MIX column
 
 
-def rbox(maxclass, rect, **kw):
+def rbox(maxclass, rect, start_hidden=False, **kw):
     x, y, w, h = rect
+    if start_hidden:                  # the jsui shows it (see R_HIDE_DX)
+        x += R_HIDE_DX
+        kw["hidden"] = 1
     b = {"maxclass": maxclass, "patching_rect": [x, y, w, h],
          "presentation": 1, "presentation_rect": [x, y, w, h]}
     b.update(kw)
@@ -315,18 +323,18 @@ def rbox(maxclass, rect, **kw):
 R_BG, R_TEXT, R_DIM = rgba("#c0c0c0"), rgba("#1e2023"), rgba("#4a4f55")
 
 
-def rtext(name, rect, size=13.0, color=R_TEXT, text=" ", just=1):
-    return rbox("comment", rect, varname=name, text=text, numinlets=1, numoutlets=0,
+def rtext(name, rect, size=13.0, color=R_TEXT, text=" ", just=1, start_hidden=False):
+    return rbox("comment", rect, start_hidden, varname=name, text=text, numinlets=1, numoutlets=0,
                 fontsize=size, fontname="Arial Bold", textcolor=color, textjustification=just)
 
 
-def rcontrol(maxclass, name, rect, cmd, size=None, **kw):
+def rcontrol(maxclass, name, rect, cmd, size=None, start_hidden=False, **kw):
     attrs = {"varname": name, "numinlets": 1, "numoutlets": 1,
              "outlettype": ["int"] if maxclass == "toggle" else [""], "parameter_enable": 0}
     if size:
         attrs["size"] = float(size)
     attrs.update(kw)
-    c = rbox(maxclass, rect, **attrs)
+    c = rbox(maxclass, rect, start_hidden, **attrs)
     n = r_pre[0]                      # prepends in rows below the frame, out of Mira's view
     r_pre[0] += 1
     pre = R.obj("prepend remote " + cmd, 1, 1, 80 + (n % 8) * 120, R_H + 40 + (n // 8) * 30, w=110)
@@ -349,16 +357,17 @@ for pi in range(R_PAIR_COLS * R_PAIR_ROWS):
     py = KY0 + (pi % R_PAIR_ROWS) * KH
     for side in (0, 1):
         i, x = 2 * pi + side, px + side * KW
-        rtext("mr_kl%d" % i, [x, py + 6, KW, 20], size=13.0)
+        rtext("mr_kl%d" % i, [x, py + 6, KW, 20], size=13.0, start_hidden=True)
         rcontrol("dial", "mr_kd%d" % i, [x + (KW - 80) // 2, py + 28, 80, 80], "k %d" % i, size=1001,
-                 **knob_kw)
-        rtext("mr_kv%d" % i, [x, py + 116, KW, 20], size=12.0, color=R_DIM)
+                 start_hidden=True, **knob_kw)
+        rtext("mr_kv%d" % i, [x, py + 116, KW, 20], size=12.0, color=R_DIM, start_hidden=True)
 
 for i in range(R_BUTTONS):
     x = BX0 + i * BW
     rcontrol("toggle", "mr_bt%d" % i, [x + (BW - 44) // 2, BY0 + 12, 44, 44], "b %d" % i,
-             checkedcolor=rgba("#e8a81e"), uncheckedcolor=rgba("#3a3d41"), bgcolor=rgba("#111214"))
-    rtext("mr_bl%d" % i, [x, BY0 + 62, BW, 20], size=12.0)
+             checkedcolor=rgba("#e8a81e"), uncheckedcolor=rgba("#3a3d41"), bgcolor=rgba("#111214"),
+             start_hidden=True)
+    rtext("mr_bl%d" % i, [x, BY0 + 62, BW, 20], size=12.0, start_hidden=True)
 
 # MIX column: GR meter, the track's output meter, volume fader, SOLO, MUTE
 MW = R_W - MX0 - 16
@@ -388,16 +397,16 @@ for j, kind in enumerate(("prev", "next")):
     cx = MX0 + MW - 44 - (1 - j) * 96
     rcontrol("button", "mr_" + kind, [cx - 22, BY0 + 12, 44, 44], kind + " 0",
              outlettype=["bang"], bgcolor=rgba("#111214"), outlinecolor=rgba("#3a3d41"),
-             blinkcolor=rgba("#e8a81e"))
-    rtext("mr_%sl" % kind, [cx - 40, BY0 + 62, 80, 20], size=12.0)
+             blinkcolor=rgba("#e8a81e"), start_hidden=True)
+    rtext("mr_%sl" % kind, [cx - 40, BY0 + 62, 80, 20], size=12.0, start_hidden=True)
 # PREV TRK / NEXT TRK: step to the neighbouring track with a strip, in the header row right of
 # the track name, over the device buttons' columns; hidden with no track in that direction.
 for j, kind in enumerate(("tprev", "tnext")):
     cx = MX0 + MW - 44 - (1 - j) * 96
     rcontrol("button", "mr_" + kind, [cx - 20, 8, 40, 40], kind + " 0",
              outlettype=["bang"], bgcolor=rgba("#111214"), outlinecolor=rgba("#3a3d41"),
-             blinkcolor=rgba("#e8a81e"))
-    rtext("mr_%sl" % kind, [cx - 44, 50, 88, 20], size=12.0)
+             blinkcolor=rgba("#e8a81e"), start_hidden=True)
+    rtext("mr_%sl" % kind, [cx - 44, 50, 88, 20], size=12.0, start_hidden=True)
 
 remote_patcher = patcher_dict(R, [140, 100, 140 + R_W, 100 + R_H], presentation=False,
                               bgcolor=R_BG, editing_bgcolor=R_BG)
