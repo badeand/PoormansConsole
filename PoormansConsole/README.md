@@ -49,8 +49,9 @@ console knobs.
   1800 x 1200 px. Scroll if there are more columns, or taller stacks, than fit.
 
 ## Mira remote
-The device has a `mira.frame` (tab **Poormans Console**), so the [Mira](https://cycling74.com/products/mira)
-iPad app shows a remote for the **current strip**: the device selected in Live (the appointed
+The device has a `mira.frame` (tab **Poormans Console**) in its own window, which **MIRA**
+opens, so the [Mira](https://cycling74.com/products/mira) iPad app shows a remote for the
+**current strip**: the device selected in Live (the appointed
 device) when it's a supported strip; otherwise the strip already shown, if it's on the
 selected track; otherwise the selected track's first strip. When the selected track has no
 strips, the remote keeps the last one.
@@ -64,8 +65,9 @@ strips, the remote keeps the last one.
   SOLO and MUTE (not on the Master track).
 - Everything edits the same Live parameters as the console, so the console, the device and
   the remote stay in sync. Knob tapers match the console.
-- The remote's objects sit outside the device's visible width (and on the right in the
-  patcher), as plain Max UI objects (Mira can't mirror the console's jsui). The build fails if a
+- The remote is plain Max UI objects in the `[p PoormansRemote]` subpatcher (Mira can't
+  mirror the console's jsui). Placed outside the device's visible width in Live, Mira showed
+  the tab but no objects. The build fails if a
   profile has more knob rows or buttons than the remote has slots.
 
 ## Requirements

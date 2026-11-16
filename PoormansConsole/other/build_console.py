@@ -258,7 +258,8 @@ panel([4, 4, DEVICE_W - 8, DEVICE_H - 8], SECTION, BORDER, rounded=6)
 comment("POORMANS", [4, 14, DEVICE_W - 8, 16], size=12.0)
 comment("CONSOLE", [4, 30, DEVICE_W - 8, 16], size=12.0)
 openb = button("OPEN CONSOLE", [20, 62, DEVICE_W - 40, 26], 300)
-scanb = button("RESCAN", [45, 98, DEVICE_W - 90, 18], 340)
+scanb = button("RESCAN", [20, 98, 62, 18], 340)
+mirab = button("MIRA", [DEVICE_W - 82, 98, 62, 18], 500)
 status = comment("-", [4, 130, DEVICE_W - 8, 14], size=9.0, color=TEXT_DIM, bold=False, varname="status")
 
 # OPEN: open/bring the window to front, then size it to the strips
@@ -282,13 +283,19 @@ P.link(scan_m, 0, win, 0)
 P.link(win, 0, status, 0)      # "set <n> strips"
 
 # =============================================================== Mira remote
-# A mira.frame with plain Max UI objects, outside the device's visible width in presentation
-# (and far right in the patcher). The jsui fills them through their varnames ("set" only, so
-# nothing is output) and each control's output comes back to it as "remote <kind> <slot> <v>".
-# Continuous controls run 0..1000 and the jsui applies each parameter's taper.
+# A mira.frame with plain Max UI objects in its own subpatcher window [p PoormansRemote]
+# (MIRA opens it). In the device's own presentation, outside its visible width, Mira showed
+# the tab but none of the objects. The jsui fills them through their varnames ("set" only,
+# so nothing is output) and each control's output comes back to it, through the
+# subpatcher's outlet, as "remote <kind> <slot> <v>". Continuous controls run 0..1000 and
+# the jsui applies each parameter's taper.
+R = Patch()
+r_in = R.add({"maxclass": "inlet", "numinlets": 0, "numoutlets": 1, "outlettype": [""],
+              "patching_rect": [20, 820, 30, 30]})
+r_out = R.add({"maxclass": "outlet", "numinlets": 1, "numoutlets": 0,
+               "patching_rect": [20, 1000, 30, 30]})
+r_pre = [0]
 R_W, R_H = 1024, 768
-R_PRES = (DEVICE_W + 40, 0)          # frame origin in presentation
-R_PATCH = (1300, 40)                 # ... and in the patcher
 KW, KH, PAIR_GAP = 108, 160, 12
 KX0, KY0 = 16, 72
 BX0, BY0, BW = 16, KY0 + R_PAIR_ROWS * KH + 16, 84
@@ -297,11 +304,10 @@ MX0 = KX0 + R_PAIR_COLS * (2 * KW + PAIR_GAP) + 12      # MIX column
 
 def rbox(maxclass, rect, **kw):
     x, y, w, h = rect
-    b = {"maxclass": maxclass,
-         "patching_rect": [R_PATCH[0] + x, R_PATCH[1] + y, w, h],
-         "presentation": 1, "presentation_rect": [R_PRES[0] + x, R_PRES[1] + y, w, h]}
+    b = {"maxclass": maxclass, "patching_rect": [x, y, w, h],
+         "presentation": 1, "presentation_rect": [x, y, w, h]}
     b.update(kw)
-    return P.add(b)
+    return R.add(b)
 
 
 def rpanel(rect, color, rounded=8):
@@ -321,10 +327,11 @@ def rcontrol(maxclass, name, rect, cmd, size=None, **kw):
         attrs["size"] = float(size)
     attrs.update(kw)
     c = rbox(maxclass, rect, **attrs)
-    x, y = R_PATCH[0] + rect[0], R_PATCH[1] + rect[1] + rect[3] + 4
-    pre = P.obj("prepend remote " + cmd, 1, 1, x, y, w=110)
-    P.link(c, 0, pre, 0)
-    P.link(pre, 0, win, 0)
+    n = r_pre[0]                      # prepends in rows below the frame, out of Mira's view
+    r_pre[0] += 1
+    pre = R.obj("prepend remote " + cmd, 1, 1, 80 + (n % 8) * 120, R_H + 40 + (n // 8) * 30, w=110)
+    R.link(c, 0, pre, 0)
+    R.link(pre, 0, r_out, 0)
     return c
 
 
@@ -377,6 +384,22 @@ for j, kind in enumerate(("solo", "mute")):
              checkedcolor=rgba("#e8a81e" if kind == "solo" else "#e0362c"),
              uncheckedcolor=rgba("#3a3d41"), bgcolor=rgba("#111214"))
     rtext("mr_%sl" % kind, [MX0 + MW - 84, y + 60, 80, 20], size=12.0)
+
+remote_patcher = patcher_dict(R, [140, 100, 140 + R_W, 100 + R_H], presentation=False,
+                              bgcolor=rgba("#1e2023"), editing_bgcolor=rgba("#1e2023"))
+remotewin = P.add({"maxclass": "newobj", "text": "p PoormansRemote", "numinlets": 1, "numoutlets": 1,
+                   "outlettype": [""], "patching_rect": [X + 360, 500, 130, 22],
+                   "varname": "miraremote", "patcher": remote_patcher,
+                   "saved_object_attributes": {"description": "", "digest": "",
+                                               "globalpatchername": "", "tags": ""}})
+mira_t = P.obj("t b", 1, 1, X + 200, 500, w=40, outtype=["bang"])
+mira_m = P.msg("open", X + 200, 540)
+mira_pc = P.obj("pcontrol", 1, 1, X + 200, 580, w=70)
+P.link(mirab, 0, mira_t, 0)
+P.link(mira_t, 0, mira_m, 0)
+P.link(mira_m, 0, mira_pc, 0)
+P.link(mira_pc, 0, remotewin, 0)
+P.link(remotewin, 0, win, 0)       # "remote <kind> <slot> <v>" -> jsui
 
 EMBED = [("pmc_console.js", "TEXT")]
 main = {"patcher": patcher_dict(

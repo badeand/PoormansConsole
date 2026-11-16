@@ -569,7 +569,8 @@ function isOn(st, name) {
 }
 
 // ------------------------------------------------------------------ Mira remote
-// A mira.frame in the device patcher holds a fixed bank of plain Max UI objects (Mira can't
+// A mira.frame in the device's [p PoormansRemote] subpatcher (varname "miraremote", opened
+// with MIRA) holds a fixed bank of plain Max UI objects (Mira can't
 // mirror this jsui): 18 dials in pairs, 8 toggles, a GR bar, the track's meter, volume
 // fader, SOLO and MUTE. They show the current strip: Live's appointed device (the one
 // selected in Device View) when it's a strip, else the strip already shown when it's on the
@@ -601,7 +602,7 @@ function remoteRetarget() {
 function rObj(name) {
 	if (!(name in rObjs)) {
 		var o = null;
-		try { o = this.patcher.parentpatcher.getnamed(name); } catch (e) {}
+		try { o = this.patcher.parentpatcher.getnamed("miraremote").subpatcher().getnamed(name); } catch (e) {}
 		rObjs[name] = o || null;
 	}
 	return rObjs[name];
