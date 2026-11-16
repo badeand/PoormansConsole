@@ -15,6 +15,7 @@
 //
 // messages: init (from live.thisdevice) · scan · fit (size the open window to the strips)
 //           list <device id> <dB> (meter, from [r pmc_meter])
+//           remote <kind> <slot> <value> (from the Mira remote's controls, see "Mira remote")
 // outlet 0: "set <status text>" for the device panel
 //
 // layout: one column per track; a track with several devices stacks them top to bottom in
@@ -141,6 +142,10 @@ var selTrack = 0;
 var scanned = 0, ready = 0;
 var dirty = 1;
 var drag = null;
+// Mira remote: the strip it shows (st), its device id (kept across rescans), Live's appointed
+// device (ap), and when each remote control was last moved (touch, by object name)
+var rem = { st: null, dev: 0, ap: 0, touch: {}, txt: {}, frame: 0 };
+var rObjs = {}, rLast = {};
 // A LiveAPI object on `path` ("live_set ...", or "id <n>"). goto() does NOT accept ids, so
 // every id gets its own object; if the constructor didn't take the id, set .id directly.
 function lapi(cb, path) {
@@ -201,6 +206,7 @@ function teardown() {
 	cols = [];
 	byDev = {};
 	drag = null;
+	rem.st = null;
 }
 
 // ------------------------------------------------------------------ discovery
@@ -304,6 +310,12 @@ function scan() {
 		var s = ids(v);
 		selTrack = s.length ? s[0] : 0;
 		dirty = 1;
+		remoteRetarget();
+	});
+	obs("live_set", "appointed_device", function (v) {
+		var s = ids(v);
+		rem.ap = s.length ? s[0] : 0;
+		remoteRetarget();
 	});
 
 	for (var i = 0; i < found.length; i++) {
@@ -334,6 +346,7 @@ function scan() {
 		col.strips.push(s);
 	}
 	layout();
+	remoteRetarget();
 
 	scanned = 1;
 	post("PoormansConsole: " + tids.length + " tracks, " + strips.length + " strips\n");
@@ -436,9 +449,9 @@ function meterTick() {
 	}
 }
 
-function toggleTrack(tr, prop) {
+function toggleTrack(tr, prop) { setTrack(tr, prop, tr[prop] ? 0 : 1); }
+function setTrack(tr, prop, v) {
 	if (tr.master || !tr.api) return;
-	var v = tr[prop] ? 0 : 1;
 	tr[prop] = v;
 	try { tr.api.set(prop, v); } catch (e) { post("PoormansConsole: set " + prop + ": " + e + "\n"); }
 	dirty = 1;
@@ -473,6 +486,8 @@ function requestScan() {
 // ------------------------------------------------------------------ messages
 function init() {
 	ready = 1;
+	rObjs = {};
+	rLast = {};
 	scan();
 }
 
@@ -512,6 +527,7 @@ function anything() {}     // ignore pcontrol / unknown messages
 var redrawTask = new Task(function () {
 	meterTick();
 	if (dirty) { dirty = 0; mgraphics.redraw(); }
+	remoteTick();
 }, this);
 redrawTask.interval = 33;
 redrawTask.repeat();
@@ -550,6 +566,137 @@ function valueText(p, v) {
 function isOn(st, name) {
 	var p = st.p[name];
 	return !p || p.value >= 0.5;
+}
+
+// ------------------------------------------------------------------ Mira remote
+// A mira.frame in the device patcher holds a fixed bank of plain Max UI objects (Mira can't
+// mirror this jsui): 18 dials in pairs, 8 toggles, a GR bar, the track's meter, volume
+// fader, SOLO and MUTE. They show the current strip: Live's appointed device (the one
+// selected in Device View) when it's a strip, else the strip already shown when it's on the
+// selected track, else the selected track's first strip, else the last one shown. The slot
+// lists come from the build (profile.remote). Objects are addressed by varname and only get
+// "set", so they never echo; their output comes back as "remote <kind> <slot> <value>",
+// with dials and the fader on 0..1000.
+var R_TOUCH_MS = 300;       // after a remote control moves, don't "set" it back for this long
+var R_RES = 1000;
+
+function remoteRetarget() {
+	var st = byDev[rem.ap] || null;
+	if (!st && selTrack) {
+		var cur = byDev[rem.dev];
+		if (cur && cur.track.id == selTrack) st = cur;
+		else {
+			for (var i = 0; i < cols.length; i++)
+				if (cols[i].track.id == selTrack) { st = cols[i].strips[0]; break; }
+		}
+	}
+	if (!st) st = byDev[rem.dev] || null;
+	if (st !== rem.st) {
+		rem.st = st;
+		if (st) rem.dev = st.dev;
+		rem.txt = {};
+	}
+}
+
+function rObj(name) {
+	if (!(name in rObjs)) {
+		var o = null;
+		try { o = this.patcher.parentpatcher.getnamed(name); } catch (e) {}
+		rObjs[name] = o || null;
+	}
+	return rObjs[name];
+}
+// send a message to a remote object, only when it differs from the last one sent to it
+function rsend(name) {
+	var a = Array.prototype.slice.call(arguments, 1), key = a.join(" ");
+	if (rLast[name] === key) return;
+	var o = rObj(name);
+	if (!o) return;
+	rLast[name] = key;
+	try { o.message.apply(o, a); } catch (e) {}
+}
+function rtext(name, s) {
+	if (s) rsend(name, "set", String(s));
+	else rsend(name, "set");
+}
+function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
+function rpos(name, p) {
+	if (!rtouched(name)) rsend(name, "set", p ? Math.round(toPos(p, p.value) * R_RES) : 0);
+}
+// value text: str_for_value is a Live API call, so only when the value changed
+function rvalue(name, p) {
+	var v = p ? p.value : null;
+	if (rem.txt[name] === v) return;
+	rem.txt[name] = v;
+	rtext(name, p ? valueText(p, v) : "");
+}
+
+function remoteTick() {
+	if (!ready) return;
+	var st = rem.st, i, s, p, pr = st ? st.prof.remote : null;
+	if (!st) {
+		rtext("mr_title", "Poormans Console");
+		rtext("mr_dev", strips.length ? "select a track with a strip" : "no strips in this set");
+	} else {
+		var col = cols[st.col], n = col ? col.strips.length : 1, k = col ? col.strips.indexOf(st) : 0;
+		rtext("mr_title", st.track.name);
+		rtext("mr_dev", st.prof.label + (n > 1 ? "  (" + (k + 1) + " of " + n + ")" : ""));
+	}
+	var nk = PROFILES[0].remote.k.length, nb = PROFILES[0].remote.b.length;
+	for (i = 0; i < nk; i++) {
+		s = pr ? pr.k[i] : null;
+		p = s ? st.p[s[0]] : null;
+		rtext("mr_kl" + i, s ? s[1] : "");
+		rpos("mr_kd" + i, p);
+		rvalue("mr_kv" + i, p);
+	}
+	for (i = 0; i < nb; i++) {
+		s = pr ? pr.b[i] : null;
+		p = s ? st.p[s[0]] : null;
+		var on = !!(p && p.value >= 0.5);
+		if (!rtouched("mr_bt" + i)) rsend("mr_bt" + i, "set", on ? 1 : 0);
+		rtext("mr_bl" + i, !s ? "" : !on && s[2] ? s[2] : s[1]);
+	}
+
+	var tr = st ? st.track : null, hasGR = !!(st && st.prof.meter);
+	rtext("mr_grl", hasGR ? "GR" : "");
+	var mix = !!(tr && !tr.master);
+	rtext("mr_solol", mix ? "SOLO" : "");
+	rtext("mr_mutel", mix ? "MUTE" : "");
+	if (!rtouched("mr_solo")) rsend("mr_solo", "set", mix && tr.solo ? 1 : 0);
+	if (!rtouched("mr_mute")) rsend("mr_mute", "set", mix && tr.mute ? 1 : 0);
+	rpos("mr_vol", tr ? tr.vol : null);
+	rvalue("mr_volv", tr ? tr.vol : null);
+
+	// meters at half the redraw rate (~15 fps): every value goes over the network to Mira
+	if (rem.frame++ & 1) return;
+	var gr = hasGR ? st.gr : 0;
+	rsend("mr_gr", "set", Math.round(Math.min(gr, 20) / 20 * R_RES));
+	rtext("mr_grv", hasGR ? (gr >= 0.05 ? "-" : "") + gr.toFixed(1) + " dB" : "");
+	rsend("mr_vu0", "set", tr && tr.meter ? Math.round(tr.mL * R_RES) : 0);
+	rsend("mr_vu1", "set", tr && tr.meter ? Math.round(tr.mR * R_RES) : 0);
+}
+
+// "remote <kind> <slot> <value>" from a remote control
+function remote(kind, slot, v) {
+	var st = rem.st, name, s, p;
+	v = Number(v);
+	if (kind == "k") name = "mr_kd" + slot;
+	else if (kind == "b") name = "mr_bt" + slot;
+	else name = "mr_" + kind;
+	rem.touch[name] = Date.now();
+	delete rLast[name];                 // re-sync it once the touch is over
+	if (!st) return;
+	if (kind == "solo" || kind == "mute") { setTrack(st.track, kind, v ? 1 : 0); return; }
+	if (kind == "vol") p = st.track.vol;
+	else {
+		s = st.prof.remote[kind] ? st.prof.remote[kind][slot] : null;
+		p = s ? st.p[s[0]] : null;
+	}
+	if (!p) return;
+	if (kind == "b") { setParam(p, v ? p.max : p.min); return; }
+	var nv = fromPos(p, v / R_RES);
+	if (nv != p.value) setParam(p, nv);
 }
 
 // ------------------------------------------------------------------ drawing

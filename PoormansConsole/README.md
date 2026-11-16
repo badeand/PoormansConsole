@@ -48,6 +48,26 @@ console knobs.
 - The window sizes itself to the columns each time **OPEN CONSOLE** is pressed, up to
   1800 x 1200 px. Scroll if there are more columns, or taller stacks, than fit.
 
+## Mira remote
+The device has a `mira.frame` (tab **Poormans Console**), so the [Mira](https://cycling74.com/products/mira)
+iPad app shows a remote for the **current strip**: the device selected in Live (the appointed
+device) when it's a supported strip; otherwise the strip already shown, if it's on the
+selected track; otherwise the selected track's first strip. When the selected track has no
+strips, the remote keeps the last one.
+
+- The header shows the track name and the device (`(2 of 3)` on a track with several).
+- Up to 9 knob pairs, laid out like the console's two-wide rows (read top to bottom, then
+  left to right), with each knob's label and value. Each console row with knobs takes one
+  pair. Up to 8 buttons in a row below them (a button with an `off` label shows it when off).
+  A lone knob leaves the pair's right slot empty.
+- MIX column: GR bar (strips that send GR), the track's output meter, the volume fader,
+  SOLO and MUTE (not on the Master track).
+- Everything edits the same Live parameters as the console, so the console, the device and
+  the remote stay in sync. Knob tapers match the console.
+- The remote's objects sit outside the device's visible width (and on the right in the
+  patcher), as plain Max UI objects (Mira can't mirror the console's jsui). The build fails if a
+  profile has more knob rows or buttons than the remote has slots.
+
 ## Requirements
 - Live 12 with Max for Live.
 - Strips must be built with the PoormansConsole link (current `SSL4KGStrip.amxd`). Older
