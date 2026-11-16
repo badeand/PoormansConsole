@@ -1,7 +1,9 @@
 """
 Shared helpers for building frozen Max for Live devices (.amxd) from Python.
 
-Format (same as SSL4KGStrip/other/build_device.py, see ClassicStrip-design.md):
+Used by the console build and by the VST3 strips (shared/strip.py). See ClassicStrip-design.md.
+
+Format:
   'ampf' + LE u32 4 + device type, 'meta' + LE u32 4 + LE u32 7, 'ptch' + LE u32 len + mx@c payload.
   mx@c: BE u32 16, 0, offset of dlst; then files back to back (main patch JSON first, '\\n\\0'
   terminated); dlst holds one 'dire' per file (type, fnam, sz32, of32, vers, flag, mdat).

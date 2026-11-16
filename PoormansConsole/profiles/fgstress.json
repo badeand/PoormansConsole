@@ -1,0 +1,31 @@
+{
+ "id": "fgstress",
+ "label": "FG-Stress",
+ "match": ["Detector HP", "Detector Peak", "Audio HP", "Distortion"],
+ "source": "../FGStressStrip/patchers/FGStressStrip.maxpat",
+ "meter": "gr",
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"knob": "Input", "label": "INPUT", "cap": "black"},
+    {"knob": "Input Gain", "label": "IN dB", "cap": "grey"}]
+  ]},
+  {"name": "COMP", "rows": [
+   [{"knob": "Attack", "label": "ATTACK", "cap": "black"},
+    {"knob": "Release", "label": "RELEASE", "cap": "black"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "grey"},
+    {"knob": "Mix", "label": "MIX", "cap": "grey"}],
+   [{"button": "Detector HP", "label": "DET HP", "led": "green"},
+    {"button": "Detector Peak", "label": "PEAK", "led": "amber"}],
+   [{"button": "Stereo Link", "label": "LINK", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "AUDIO", "rows": [
+   [{"knob": "Distortion", "label": "DIST", "cap": "grey"},
+    {"button": "Audio HP", "label": "AUDIO HP", "led": "green"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output", "label": "OUTPUT", "cap": "black"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+  ]}
+ ]
+}
