@@ -4815,6 +4815,194 @@
          "textjustification": 1,
          "id": "obj-122"
         }
+       },
+       {
+        "box": {
+         "maxclass": "button",
+         "patching_rect": [
+          848,
+          8,
+          40,
+          40
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          848,
+          8,
+          40,
+          40
+         ],
+         "varname": "mr_tprev",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          "bang"
+         ],
+         "parameter_enable": 0,
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "outlinecolor": [
+          0.22745098039215686,
+          0.23921568627450981,
+          0.2549019607843137,
+          1.0
+         ],
+         "blinkcolor": [
+          0.9098039215686274,
+          0.6588235294117647,
+          0.11764705882352941,
+          1.0
+         ],
+         "id": "obj-123"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote tprev 0",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          920,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-124"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          824,
+          50,
+          88,
+          20
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          824,
+          50,
+          88,
+          20
+         ],
+         "varname": "mr_tprevl",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "id": "obj-125"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "button",
+         "patching_rect": [
+          944,
+          8,
+          40,
+          40
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          944,
+          8,
+          40,
+          40
+         ],
+         "varname": "mr_tnext",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          "bang"
+         ],
+         "parameter_enable": 0,
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "outlinecolor": [
+          0.22745098039215686,
+          0.23921568627450981,
+          0.2549019607843137,
+          1.0
+         ],
+         "blinkcolor": [
+          0.9098039215686274,
+          0.6588235294117647,
+          0.11764705882352941,
+          1.0
+         ],
+         "id": "obj-126"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote tnext 0",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          80,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-127"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          920,
+          50,
+          88,
+          20
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          920,
+          50,
+          88,
+          20
+         ],
+         "varname": "mr_tnextl",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "id": "obj-128"
+        }
        }
       ],
       "lines": [
@@ -5554,6 +5742,54 @@
         "patchline": {
          "source": [
           "obj-121",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-123",
+          0
+         ],
+         "destination": [
+          "obj-124",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-124",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-126",
+          0
+         ],
+         "destination": [
+          "obj-127",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-127",
           0
          ],
          "destination": [

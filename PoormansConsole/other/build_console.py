@@ -390,6 +390,14 @@ for j, kind in enumerate(("prev", "next")):
              outlettype=["bang"], bgcolor=rgba("#111214"), outlinecolor=rgba("#3a3d41"),
              blinkcolor=rgba("#e8a81e"))
     rtext("mr_%sl" % kind, [cx - 40, BY0 + 62, 80, 20], size=12.0)
+# PREV TRK / NEXT TRK: step to the neighbouring track with a strip, in the header row right of
+# the track name, over the device buttons' columns; hidden with no track in that direction.
+for j, kind in enumerate(("tprev", "tnext")):
+    cx = MX0 + MW - 44 - (1 - j) * 96
+    rcontrol("button", "mr_" + kind, [cx - 20, 8, 40, 40], kind + " 0",
+             outlettype=["bang"], bgcolor=rgba("#111214"), outlinecolor=rgba("#3a3d41"),
+             blinkcolor=rgba("#e8a81e"))
+    rtext("mr_%sl" % kind, [cx - 44, 50, 88, 20], size=12.0)
 
 remote_patcher = patcher_dict(R, [140, 100, 140 + R_W, 100 + R_H], presentation=False,
                               bgcolor=R_BG, editing_bgcolor=R_BG)

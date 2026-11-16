@@ -70,6 +70,10 @@ strips, the remote keeps the last one.
 - **PREV** and **NEXT** (bottom right) step to the previous or next device on the same track,
   in processing order, by selecting it in Live (Device View follows). Each shows only when
   there's a device in its direction, so neither shows on a track with one device.
+- **PREV TRK** and **NEXT TRK** (top right) step to the previous or next track that has a
+  strip (the console's columns, in track order), by selecting it in Live. The remote shows
+  the device Live selects on that track when it's a strip, else the track's first strip.
+  Each shows only when there's such a track in its direction.
 - Everything edits the same Live parameters as the console, so the console, the device and
   the remote stay in sync. Knob tapers match the console.
 - The remote is plain Max UI objects in the `[p PoormansRemote]` subpatcher (Mira can't

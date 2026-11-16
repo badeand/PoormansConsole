@@ -573,7 +573,8 @@ function isOn(st, name) {
 // A mira.frame in the device's [p PoormansRemote] subpatcher (varname "miraremote", opened
 // with MIRA) holds a fixed bank of plain Max UI objects (Mira can't
 // mirror this jsui): 18 dials in pairs, 8 toggles, a GR bar, the track's meter, volume
-// fader, SOLO and MUTE, and PREV/NEXT to step through the track's devices. They show the current strip: Live's appointed device (the one
+// fader, SOLO and MUTE, PREV/NEXT to step through the track's devices, and PREV TRK/NEXT TRK
+// to step through the tracks with strips. They show the current strip: Live's appointed device (the one
 // selected in Device View) when it's a strip, else the strip already shown when it's on the
 // selected track, else the selected track's first strip, else the last one shown. The slot
 // lists come from the build (profile.remote). Objects are addressed by varname and only get
@@ -713,6 +714,13 @@ function remoteTick() {
 	rshow("mr_nextl", nb2.next);
 	rtext("mr_prevl", nb2.prev ? "PREV" : "");
 	rtext("mr_nextl", nb2.next ? "NEXT" : "");
+	var nt = remoteTracks(st);
+	rshow("mr_tprev", nt.tprev);
+	rshow("mr_tprevl", nt.tprev);
+	rshow("mr_tnext", nt.tnext);
+	rshow("mr_tnextl", nt.tnext);
+	rtext("mr_tprevl", nt.tprev ? "PREV TRK" : "");
+	rtext("mr_tnextl", nt.tnext ? "NEXT TRK" : "");
 	rpos("mr_vol", tr ? tr.vol : null);
 	rvalue("mr_volv", tr ? tr.vol : null);
 
@@ -732,6 +740,13 @@ function remoteNeighbours(st) {
 	return { prev: col.strips[k - 1] || null, next: col.strips[k + 1] || null };
 }
 
+// the columns (tracks with strips, in track order) before and after `st`'s
+function remoteTracks(st) {
+	var k = st ? st.col : -1;
+	if (!(k >= 0 && k < cols.length)) return { tprev: null, tnext: null };
+	return { tprev: cols[k - 1] || null, tnext: cols[k + 1] || null };
+}
+
 // "remote <kind> <slot> <value>" from a remote control
 function remote(kind, slot, v) {
 	var st = rem.st, name, s, p;
@@ -742,6 +757,18 @@ function remote(kind, slot, v) {
 		if (!to) return;
 		selectDevice(to.track.id, to.dev);
 		rem.ap = to.dev;
+		remoteRetarget();
+		return;
+	}
+	if (kind == "tprev" || kind == "tnext") {
+		// select the track in Live; the remote shows its first strip at once, then whatever
+		// Live appoints on it (its selected device, when that's a strip)
+		var col = remoteTracks(st)[kind];
+		if (!col) return;
+		selectTrack(col.track.id);
+		selTrack = col.track.id;
+		rem.ap = 0;
+		dirty = 1;
 		remoteRetarget();
 		return;
 	}
