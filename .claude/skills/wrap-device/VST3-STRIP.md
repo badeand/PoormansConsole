@@ -1,0 +1,61 @@
+# Building a VST3 strip
+
+This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new strip goes in `<Name>Strip/` at the repo root. `SSL4KGStrip/` is the only strip so far, and it's the reference for every piece below. Read its README before you start.
+
+## 0. Copy or extract
+
+`SSL4KGStrip/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL strip still has its own copy of that code.
+
+Ask the user which route to take:
+
+- **Extract first (recommended).** This is the second strip, so the generic parts can move into `shared/`, and both strips would build on them. The extraction is done when rebuilding `SSL4KGStrip` produces an identical `code/ssl_map.js` and `patchers/SSL4KGStrip.maxpat` (`git diff` is clean). The `.amxd` embeds timestamps, so it will differ.
+- **Copy and adapt.** This is quicker, but it duplicates about 300 lines that will drift apart.
+
+## 1. Check that the plug-in can be hosted
+
+Run these checks before any panel work, because their results decide what the panel and the profile can contain.
+
+- **Parameters.** `tools/build_dump.sh` builds `vst3dump` and dumps every parameter with its display string at 201 normalized values. It takes `PLUGIN=<bundle path>`, but the output path `other/ssl4kg_params.json` is hard-coded. Point the new strip's copy at `other/<id>_params.json`. This step is done when the JSON has every parameter and the numeric parameters have numeric display strings.
+- **Gain reduction.** Adapt `tools/grtest.cpp` to the plug-in. Does it report GR through `IGainReductionInfo`, and on the controller or on the component? Also check the dump for read-only parameters, which some plug-ins use as GR meters. If the plug-in has no GR source, the strip has no GR meter and the profile has no `meter` row. Tell the user.
+- **Licence gating.** Some plug-ins (the SSL is one) pass audio through unprocessed until their licence check runs on the main run loop. A command-line test host has to spin `CFRunLoop` first, as `grtest.cpp` does. Silent GR in a test isn't proof that GR isn't supported.
+- **Latency.** `vst3host~` reports `latency <samples>`. Live doesn't compensate for latency inside a Max for Live device, so tell the user if the value isn't zero.
+
+## 2. Choose the panel
+
+From the dump, propose which parameters go on the panel, how they're laid out, and the longname of each one. Get the user's OK. Settings left off the panel stay reachable in the plug-in's editor and are saved through the `pattr` blob.
+
+Longnames are the console's contract, so they have to be:
+- automatable (not Stored Only or Hidden),
+- unique in their short names too, because the Live API reports short names,
+- final. Renaming a longname later breaks the profile.
+
+A dial whose range runs high to low (min > max) can't be a `live.dial`. Make it an enum, as the SSL threshold is, with `enumStart`, `enumStep` and `enumMax` in its SPEC entry.
+
+## 3. Create the strip
+
+Start from `SSL4KGStrip/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KGStrip` becomes `<Name>Strip`).
+
+Change these for the new plug-in:
+- In `other/build_device.py`: `PLUGIN_NAME`, the params JSON, the panel code, the `sslhost` and `sslstate` varnames, the `pattr` longname `SSL State` (keep `parameter_invisible`), the patcher `description`, and the output file names.
+- In `other/<id>_map_template.js`: the `status("SSL 4K G")` text. The SPEC name `DynIn` drives the GR meter's bottom LED through outlet 1. Point it at the plug-in's matching switch, or drop it.
+
+Keep these unchanged, because the console, the remote and saving in Live depend on them:
+- the `vst3host~` wiring, and `pattr` bound as a Blob for the full plug-in state,
+- the PoormansConsole link: `live.thisdevice` → `init`, `[r pmc_cmd]` → `editor`, and `msg_float` → `pmc_meter`,
+- the 300 ms feedback guard, and `pushAll` on `loaded`, so Live's stored values win over the blob.
+
+Copy `code/cs_knob.js`, `code/cs_grmeter.js`, `tools/` and `.gitignore`. Edit `other/<id>_map_template.js`. The build generates `code/<id>_map.js`.
+
+## 4. Build
+
+```
+python3 <Name>Strip/other/build_device.py
+```
+
+The build is done when it writes `<Name>Strip.amxd`, `code/<id>_map.js`, `patchers/<Name>Strip.maxpat` and `patchers/<Name>Strip_test.maxpat`, and every panel control has a SPEC entry (each `ssl_dial` or `ssl_button` call adds one).
+
+## 5. README
+
+Write `<Name>Strip/README.md` on the model of `SSL4KGStrip/README.md`: the signal-flow sketch, requirements (`vst3host~.mxo` installed, plug-in licensed), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
+
+Then go back to step 3 of [`SKILL.md`](SKILL.md).
