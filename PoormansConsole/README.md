@@ -67,7 +67,8 @@ strips, the remote keeps the last one.
   the remote stay in sync. Knob tapers match the console.
 - The remote is plain Max UI objects in the `[p PoormansRemote]` subpatcher (Mira can't
   mirror the console's jsui). Placed outside the device's visible width in Live, Mira showed
-  the tab but no objects. The build fails if a
+  the tab but no objects. It has no `panel` objects: Mira draws panels on top of
+  everything else in the frame and hides the controls. The build fails if a
   profile has more knob rows or buttons than the remote has slots.
 
 ## Requirements

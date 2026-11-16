@@ -310,12 +310,12 @@ def rbox(maxclass, rect, **kw):
     return R.add(b)
 
 
-def rpanel(rect, color, rounded=8):
-    return rbox("panel", rect, numinlets=1, numoutlets=0, background=1, bgcolor=color,
-                rounded=rounded, mode=0, ignoreclick=1, border=1, bordercolor=BORDER)
+# Mira draws every panel on top of the other objects (whatever the layer or order), so the
+# remote has none, and its text is dark for the light grey background Mira draws.
+R_BG, R_TEXT, R_DIM = rgba("#c0c0c0"), rgba("#1e2023"), rgba("#4a4f55")
 
 
-def rtext(name, rect, size=13.0, color=TEXT, text=" ", just=1):
+def rtext(name, rect, size=13.0, color=R_TEXT, text=" ", just=1):
     return rbox("comment", rect, varname=name, text=text, numinlets=1, numoutlets=0,
                 fontsize=size, fontname="Arial Bold", textcolor=color, textjustification=just)
 
@@ -339,24 +339,21 @@ def rcontrol(maxclass, name, rect, cmd, size=None, **kw):
 # Mira showed the tab but none of the objects in it.
 rbox("mira.frame", [0, 0, R_W, R_H], numinlets=0, numoutlets=0, background=1, ignoreclick=1,
      tabname="Poormans Console", taborder=0, draw_tab_name=1)
-rpanel([0, 0, R_W, R_H], rgba("#1e2023"), rounded=0)
 rtext("mr_title", [KX0, 8, 640, 30], size=22.0, just=0, text="Poormans Console")
-rtext("mr_dev", [KX0, 40, 640, 22], size=14.0, color=TEXT_DIM, just=0)
+rtext("mr_dev", [KX0, 40, 640, 22], size=14.0, color=R_DIM, just=0)
 
 knob_kw = dict(needlecolor=rgba("#f0eee6"), outlinecolor=rgba("#5a5f66"), bgcolor=rgba("#111214"),
                vtracking=1)
 for pi in range(R_PAIR_COLS * R_PAIR_ROWS):
     px = KX0 + (pi // R_PAIR_ROWS) * (2 * KW + PAIR_GAP)    # column-major, like the console's flow
     py = KY0 + (pi % R_PAIR_ROWS) * KH
-    rpanel([px, py, 2 * KW, KH - 8], SECTION)
     for side in (0, 1):
         i, x = 2 * pi + side, px + side * KW
         rtext("mr_kl%d" % i, [x, py + 6, KW, 20], size=13.0)
         rcontrol("dial", "mr_kd%d" % i, [x + (KW - 80) // 2, py + 28, 80, 80], "k %d" % i, size=1001,
                  **knob_kw)
-        rtext("mr_kv%d" % i, [x, py + 116, KW, 20], size=12.0, color=TEXT_DIM)
+        rtext("mr_kv%d" % i, [x, py + 116, KW, 20], size=12.0, color=R_DIM)
 
-rpanel([BX0, BY0, R_BUTTONS * BW, 96], SECTION)
 for i in range(R_BUTTONS):
     x = BX0 + i * BW
     rcontrol("toggle", "mr_bt%d" % i, [x + (BW - 44) // 2, BY0 + 12, 44, 44], "b %d" % i,
@@ -365,12 +362,11 @@ for i in range(R_BUTTONS):
 
 # MIX column: GR meter, the track's output meter, volume fader, SOLO, MUTE
 MW = R_W - MX0 - 16
-rpanel([MX0, KY0, MW, BY0 + 96 - KY0], SECTION)
 rtext("mr_grl", [MX0 + 8, KY0 + 6, 40, 20], just=0)
 rbox("slider", [MX0 + 8, KY0 + 30, MW - 16, 20], varname="mr_gr", numinlets=1, numoutlets=1,
      outlettype=[""], size=1001.0, ignoreclick=1, parameter_enable=0,
      knobcolor=rgba("#e8a81e"), elementcolor=rgba("#e8a81e"), bgcolor=rgba("#0d0e0f"))
-rtext("mr_grv", [MX0 + 48, KY0 + 6, MW - 56, 20], size=12.0, color=TEXT_DIM, just=2)
+rtext("mr_grv", [MX0 + 48, KY0 + 6, MW - 56, 20], size=12.0, color=R_DIM, just=2)
 rtext("mr_mix", [MX0 + 8, KY0 + 64, MW - 16, 20], text="MIX")
 FY, FH = KY0 + 92, BY0 + 96 - KY0 - 92 - 40
 for ch in (0, 1):
@@ -379,7 +375,7 @@ for ch in (0, 1):
          knobcolor=rgba("#3ccf5f"), elementcolor=rgba("#3ccf5f"), bgcolor=rgba("#0d0e0f"))
 rcontrol("slider", "mr_vol", [MX0 + 56, FY, 56, FH], "vol 0", size=1001,
          knobcolor=rgba("#d9d7cf"), bgcolor=rgba("#060607"))
-rtext("mr_volv", [MX0 + 36, FY + FH + 8, 96, 20], size=12.0, color=TEXT_DIM)
+rtext("mr_volv", [MX0 + 36, FY + FH + 8, 96, 20], size=12.0, color=R_DIM)
 for j, kind in enumerate(("solo", "mute")):
     y = FY + j * 100
     rcontrol("toggle", "mr_" + kind, [MX0 + MW - 72, y, 56, 56], kind + " 0",
@@ -388,7 +384,7 @@ for j, kind in enumerate(("solo", "mute")):
     rtext("mr_%sl" % kind, [MX0 + MW - 84, y + 60, 80, 20], size=12.0)
 
 remote_patcher = patcher_dict(R, [140, 100, 140 + R_W, 100 + R_H], presentation=False,
-                              bgcolor=rgba("#1e2023"), editing_bgcolor=rgba("#1e2023"))
+                              bgcolor=R_BG, editing_bgcolor=R_BG)
 remotewin = P.add({"maxclass": "newobj", "text": "p PoormansRemote", "numinlets": 1, "numoutlets": 1,
                    "outlettype": [""], "patching_rect": [X + 360, 500, 130, 22],
                    "varname": "miraremote", "patcher": remote_patcher,
