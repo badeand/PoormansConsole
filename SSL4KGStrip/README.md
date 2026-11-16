@@ -56,7 +56,7 @@ python3 other/build_device.py  # writes SSL4KGStrip.amxd, code/ssl_map.js, patch
 ```
 Edit `other/ssl_map_template.js`, not `code/ssl_map.js`. The generic strip builder
 (tapers, control factories, host wiring, `.amxd` writing) is `../shared/strip.py`, shared
-with `FGStressStrip`. `code/cs_knob.js` and
+with `FGStressStrip` and `FG2AStrip`. `code/cs_knob.js` and
 `code/cs_grmeter.js` come from `~/dev/ClassicStrip/code`. The meter only gained a
 `label` message.
 

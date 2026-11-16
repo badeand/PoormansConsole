@@ -1,0 +1,24 @@
+{
+ "id": "fg2a",
+ "label": "FG-2A",
+ "match": ["Peak Reduction", "High Frequency Filter"],
+ "source": "../FG2AStrip/patchers/FG2AStrip.maxpat",
+ "meter": "gr",
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"}]
+  ]},
+  {"name": "LEVELER", "rows": [
+   [{"knob": "Peak Reduction", "label": "PEAK RED", "cap": "black"},
+    {"knob": "Gain", "label": "GAIN", "cap": "black"}],
+   [{"knob": "High Frequency Filter", "label": "HF", "cap": "grey"},
+    {"knob": "Mix", "label": "MIX", "cap": "grey"}],
+   [{"button": "Mode", "label": "LIMIT", "led": "amber"},
+    {"button": "Stereo Link", "label": "LINK", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+  ]}
+ ]
+}
