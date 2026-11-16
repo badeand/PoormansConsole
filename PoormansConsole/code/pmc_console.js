@@ -488,6 +488,7 @@ function init() {
 	ready = 1;
 	rObjs = {};
 	rLast = {};
+	rShown = {};
 	scan();
 }
 
@@ -620,6 +621,26 @@ function rtext(name, s) {
 	if (s) rsend(name, "set", String(s));
 	else rsend(name, "set");
 }
+// show or hide a remote object. A hidden one also moves out of the mira.frame (R_HIDE_DX to
+// the right), so Mira drops it even if it doesn't follow "hidden"; its own rect comes back
+// when it's shown again.
+var R_HIDE_DX = 2000;
+var rHome = {}, rShown = {};
+function rshow(name, on) {
+	on = !!on;
+	if (rShown[name] === on) return;
+	var o = rObj(name);
+	if (!o) return;
+	rShown[name] = on;
+	try {
+		if (!rHome[name]) rHome[name] = Array.prototype.slice.call(o.rect);
+		var h = rHome[name], dx = on ? 0 : R_HIDE_DX;
+		var r = [h[0] + dx, h[1], h[2] + dx, h[3]];          // Maxobj.rect: left top right bottom
+		o.rect = r;
+		o.setboxattr("presentation_rect", r[0], r[1], r[2] - r[0], r[3] - r[1]);
+		o.hidden = on ? 0 : 1;
+	} catch (e) {}
+}
 function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
 function rpos(name, p) {
 	if (!rtouched(name)) rsend(name, "set", p ? Math.round(toPos(p, p.value) * R_RES) : 0);
@@ -647,6 +668,9 @@ function remoteTick() {
 	for (i = 0; i < nk; i++) {
 		s = pr ? pr.k[i] : null;
 		p = s ? st.p[s[0]] : null;
+		rshow("mr_kl" + i, p);
+		rshow("mr_kd" + i, p);
+		rshow("mr_kv" + i, p);
 		rtext("mr_kl" + i, s ? s[1] : "");
 		rpos("mr_kd" + i, p);
 		rvalue("mr_kv" + i, p);
@@ -654,6 +678,8 @@ function remoteTick() {
 	for (i = 0; i < nb; i++) {
 		s = pr ? pr.b[i] : null;
 		p = s ? st.p[s[0]] : null;
+		rshow("mr_bt" + i, p);
+		rshow("mr_bl" + i, p);
 		var on = !!(p && p.value >= 0.5);
 		if (!rtouched("mr_bt" + i)) rsend("mr_bt" + i, "set", on ? 1 : 0);
 		rtext("mr_bl" + i, !s ? "" : !on && s[2] ? s[2] : s[1]);

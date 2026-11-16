@@ -61,6 +61,8 @@ strips, the remote keeps the last one.
   left to right), with each knob's label and value. Each console row with knobs takes one
   pair. Up to 8 buttons in a row below them (a button with an `off` label shows it when off).
   A lone knob leaves the pair's right slot empty.
+- Knobs and buttons with no parameter for the current device (an empty slot, or a profile
+  name the device doesn't have) are hidden and moved out of the frame, so Mira drops them.
 - MIX column: GR bar (strips that send GR), the track's output meter, the volume fader,
   SOLO and MUTE (not on the Master track).
 - Everything edits the same Live parameters as the console, so the console, the device and
