@@ -1,0 +1,82 @@
+---
+name: fix-issue
+description: "Fix a Gitea issue by id on a new branch. Usage: /fix-issue <id>"
+disable-model-invocation: true
+---
+
+Fix the issue whose id the user passed. If no id was passed, ask for it.
+
+The issue tracker is Gitea at `http://srv-k16c-14.local:4343`, reached with the `tea` CLI (already logged in).
+
+## 1. Read the issue
+
+```sh
+tea issues <id> --comments --output json
+```
+
+State the issue's title. Read the body and every comment.
+
+Images in the body (`![...](/attachments/<uuid>)`) need auth to download. Fetch each into the scratchpad directory and view it with Read:
+
+```sh
+T=$(awk '/token:/{print $NF; exit}' "$HOME/Library/Application Support/tea/config.yml")
+curl -s -H "Authorization: token $T" -o <scratchpad>/<uuid>.png http://srv-k16c-14.local:4343/attachments/<uuid>
+```
+
+Done when you can state, in one or two sentences, the wrong behaviour and the expected behaviour. If the issue is too vague to state that, ask the user before going further.
+
+## 2. Create the branch
+
+The working tree must be clean; if it is not, stop and ask. Branch from `main`:
+
+```sh
+git fetch origin
+git switch --no-track -c issue-<id>-<slug> origin/main
+```
+
+Keep `--no-track`: without it the new branch tracks `origin/main`, and a later plain `git push` fails because the upstream name doesn't match the branch name.
+
+`<slug>` is the issue title in lowercase kebab-case, ASCII only, at most ~5 words (`ccmap: wrong position` → `issue-1-ccmap-wrong-position`).
+
+## 3. Fix
+
+Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the app, not by reading the diff.
+
+Commit to the issue branch with a message referencing the issue (`Fix #<id>: <title>`).
+
+## 4. Comment on the issue
+
+After the commit, add one comment to the issue so the tracker records the fix:
+
+```sh
+tea comment <id> "$(cat <<'EOF'
+<comment body>
+EOF
+)"
+```
+
+### How to comment bugs
+
+If the issue is labeled as bug, , body is short Markdown with:
+
+- **Branch:** `issue-<id>-<slug>` and the commit's short hash
+- **Cause:** what made the wrong behaviour happen, in one or two sentences
+- **Change:** what was changed, naming the main files
+- **Verified:** how the fix was shown to work (test name, script, or app run)
+
+Write for someone reading the issue later, not for the user in this session. Don't close the issue or change its labels.
+
+### How to comment enhachement
+
+If the issue is labeled as enhachement, , body is short Markdown with:
+
+- **Branch:** `issue-<id>-<slug>` and the commit's short hash
+- **Motivation:** what should be improved in one or two sentences
+- **Change:** what was changed, naming the main files
+- **Verified:** how the change was shown to work (test name, script, or app run)
+
+Write for someone reading the issue later, not for the user in this session. Don't close the issue or change its labels.
+
+## 5. Hand back
+
+Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment.
