@@ -37,6 +37,11 @@ console knobs.
 - Click a **track header** or a device's title bar to select that track in Live.
   **Double-click** a device's title bar to open its editor (or, on a track with only one
   device, the track header).
+- Click a device's **title bar** to fold it to just its title bar (the triangle points
+  right), and click it again to unfold it, like collapsing a device in Live. The MIX row
+  moves up or down to sit below the tallest column. Folds are kept through rescans but
+  not when the Live Set is reloaded. A double-click opens the editor and leaves the fold
+  as it was.
 - The console rescans automatically when tracks or devices are added, removed or moved.
   **RESCAN** forces a rescan. Strips inside racks are found up to 4 levels deep, but a
   change inside a rack chain needs RESCAN.

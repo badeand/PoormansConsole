@@ -22,9 +22,12 @@
 //
 // mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
 //        click a button = toggle
-//        click a track header or device title bar = select the track
+//        click a track header = select the track
+//        click a device title bar = fold the device to its title bar, or unfold it (and select
+//        the track)
 //        double-click a device title bar (or the track header, on a one-device track) = open
-//        the plug-in editor (native Live devices: show the device in Device View)
+//        the plug-in editor (native Live devices: show the device in Device View); the fold
+//        state stays as it was before the double-click
 
 inlets = 1;
 outlets = 1;
@@ -39,6 +42,8 @@ mgraphics.autofill = 0;
 // ------------------------------------------------------------------ layout & palette
 var STRIP_W = 84, COL_W = 42, PAD = 4, HEAD_H = 40, SEC_HEAD = 13;
 var DEV_H = 15;                      // device title bar at the top of each device block
+var FOLD_H = DEV_H + PAD;            // a folded device block: its title bar only
+var DBL_MS = 400;                    // a second title click this soon is part of a double-click
 var ROW_H = { knob: 46, button: 20, meter: 20 };
 var KNOB_D = 28;
 var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
@@ -125,9 +130,11 @@ var MIX_CELLS = [
 ];
 
 // ------------------------------------------------------------------ model
-var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y}
+var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y, h}
 var cols = [];          // one per track: {track, strips (processing order), h}
 var byDev = {};         // device id -> strip
+var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
+var lastTitle = null;   // last title-bar click {dev, before (fold state), t}, for double-clicks
 var observers = [];
 var gen = 0;            // bumps on every rescan; stale callbacks check it
 var selTrack = 0;
@@ -324,13 +331,9 @@ function scan() {
 			cols.push(col);
 		}
 		s.col = col.i;
-		s.y = col.h;
 		col.strips.push(s);
-		col.h += s.prof.height;
 	}
-	mixY = TOP_Y;
-	for (i = 0; i < cols.length; i++) mixY = Math.max(mixY, cols[i].h);
-	totalH = mixY + MIX_H + PAD;
+	layout();
 
 	scanned = 1;
 	post("PoormansConsole: " + tids.length + " tracks, " + strips.length + " strips\n");
@@ -338,6 +341,40 @@ function scan() {
 	outlet(0, "set", strips.length + (strips.length == 1 ? " strip" : " strips"));
 	fitBox();
 	dirty = 1;
+}
+
+// stack each column's device blocks (a folded one is its title bar only) and put MIX below
+// the tallest column
+function layout() {
+	mixY = TOP_Y;
+	for (var i = 0; i < cols.length; i++) {
+		var col = cols[i], y = TOP_Y;
+		for (var s = 0; s < col.strips.length; s++) {
+			var st = col.strips[s];
+			st.y = y;
+			st.h = folded[st.dev] ? FOLD_H : st.prof.height;
+			y += st.h;
+		}
+		col.h = y;
+		mixY = Math.max(mixY, y);
+	}
+	totalH = mixY + MIX_H + PAD;
+}
+
+function setFold(dev, on) {
+	if (on) folded[dev] = 1;
+	else delete folded[dev];
+	drag = null;
+	layout();
+	fitBox();
+}
+
+// a click on a device title bar folds or unfolds it, except the second click of a double-click
+function titleClick(st) {
+	var now = Date.now();
+	if (lastTitle && lastTitle.dev == st.dev && now - lastTitle.t < DBL_MS) return;
+	lastTitle = { dev: st.dev, before: !!folded[st.dev], t: now };
+	setFold(st.dev, !folded[st.dev]);
 }
 
 function watchTrack(tr) {
@@ -746,12 +783,23 @@ function drawColumn(i) {
 function drawStrip(st, x0, num) {
 	var pr = st.prof, oy = st.y, s, c;
 
-	// device title bar: chain position and device type
+	// device title bar: fold triangle (like Live's), chain position and device type
+	var fold = !!folded[st.dev];
 	rgba(C.head);
 	mgraphics.rectangle_rounded(x0 + 2, oy, STRIP_W - 4, DEV_H, 4, 4);
 	mgraphics.fill();
+	var tx = x0 + 9, ty = oy + DEV_H / 2;
+	rgba(C.dim);
+	if (fold) {            // pointing right: folded
+		mgraphics.move_to(tx - 2, ty - 3.5); mgraphics.line_to(tx + 2.5, ty); mgraphics.line_to(tx - 2, ty + 3.5);
+	} else {               // pointing down: unfolded
+		mgraphics.move_to(tx - 3.5, ty - 2); mgraphics.line_to(tx + 3.5, ty - 2); mgraphics.line_to(tx, ty + 2.5);
+	}
+	mgraphics.close_path();
+	mgraphics.fill();
 	var title = (num ? num + "  " : "") + pr.label;
-	textC(fitText(title, STRIP_W - 10, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
+	textC(fitText(title, STRIP_W - 26, 8), x0 + STRIP_W / 2 + 4, oy + DEV_H - 4, 8, C.dim);
+	if (fold) return;
 
 	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
@@ -824,8 +872,9 @@ function hit(x, y) {
 	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], i, mixY, lx, y - mixY);
 	for (var s = 0; s < col.strips.length; s++) {
 		var st = col.strips[s];
-		if (y < st.y || y >= st.y + st.prof.height) continue;
+		if (y < st.y || y >= st.y + st.h) continue;
 		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1 };
+		if (folded[st.dev]) return null;
 		return hitCells(st.prof.cells, st, i, st.y, lx, y - st.y);
 	}
 	return null;
@@ -834,7 +883,11 @@ function hit(x, y) {
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	var h = hit(x, y);
 	if (!h) return;
-	if (h.head) { selectTrack(h.st.track.id); return; }
+	if (h.head) {
+		if (h.dev) titleClick(h.st);
+		selectTrack(h.st.track.id);
+		return;
+	}
 	var c = h.cell;
 	if (c.kind == "meter") return;
 	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.st.track, c.kind); return; }
@@ -867,6 +920,9 @@ function ondblclick(x, y) {
 	if (h.head) {
 		// the track header opens the device only when it's the track's only one
 		if (!h.dev && cols[h.i].strips.length > 1) return;
+		// a double-click opens the device; undo the fold its first click did
+		if (h.dev && lastTitle && lastTitle.dev == h.st.dev) setFold(h.st.dev, lastTitle.before);
+		lastTitle = null;
 		if (h.st.prof.native) selectDevice(h.st.track.id, h.st.dev);   // no editor: show it in Device View
 		else messnamed("pmc_cmd", "editor", h.st.dev);
 		return;
