@@ -304,51 +304,69 @@ def load_devices():
 
 
 # =============================================================== pictures
-def render(devs):
+def draw(pictures):
+    """Renders [(job, png path), ...] with catalogue_render.js, then rsvg-convert. A job is
+    one of catalogue_render.js's jobs without its "out" (the SVG goes to a temp folder)."""
     for tool in ("node", "rsvg-convert"):
         if not shutil.which(tool):
             fail("%s not found (brew install node librsvg)" % tool)
     if not os.path.exists(CONSOLE_JS):
         fail("%s not found: run PoormansConsole/other/build_console.py first" % CONSOLE_JS)
-    tmp = tempfile.mkdtemp(prefix="pmc_catalogue_")
+    tmp = tempfile.mkdtemp(prefix="pmc_pictures_")
     try:
-        jobs, pngs = [], []
-
-        # one track per device, named after it; a device keeps its colour on every picture
-        def console_job(out, devices, first=0):
-            svg = os.path.join(tmp, "%d.svg" % len(jobs))
-            jobs.append({"kind": "console", "console_js": CONSOLE_JS, "out": svg, "tracks": [
-                {"name": d["meta"]["name"], "color": TRACK_COLORS[(first + i) % len(TRACK_COLORS)],
-                 "devices": [fake_device(d["profile"])]} for i, d in enumerate(devices)]})
-            pngs.append((svg, out))
-
-        for i, d in enumerate(devs):
-            pr = d["profile"]
-            console_job(os.path.join(d["dir"], "console.png"), [d], first=i)
-            if not pr.get("native"):
-                svg = os.path.join(tmp, "%d.svg" % len(jobs))
-                name = wrapper_name(pr)
-                src = os.path.normpath(os.path.join(CONSOLE_DIR, pr["source"]))
-                jobs.append({"kind": "strip", "maxpat": src, "title": name, "gr": GR_DB, "out": svg,
-                             "code_dir": os.path.join(os.path.dirname(os.path.dirname(src)), "code")})
-                pngs.append((svg, os.path.join(d["dir"], "live.png")))
-            else:
-                stale = os.path.join(d["dir"], "live.png")
-                if os.path.exists(stale):
-                    os.remove(stale)
-        console_job(os.path.join(OUT, "console.png"), devs)
-
+        jobs = []
+        for i, (job, _) in enumerate(pictures):
+            jobs.append(dict(job, out=os.path.join(tmp, "%d.svg" % i)))
         spec = os.path.join(tmp, "jobs.json")
         json.dump({"jobs": jobs}, open(spec, "w"))
         r = subprocess.run(["node", RENDER_JS, spec], capture_output=True, text=True)
         if r.returncode:
             fail("rendering failed:\n" + r.stderr)
-        for svg, png in pngs:
-            r = subprocess.run(["rsvg-convert", "-z", str(SCALE), "-o", png, svg], capture_output=True, text=True)
+        for job, (_, png) in zip(jobs, pictures):
+            r = subprocess.run(["rsvg-convert", "-z", str(SCALE), "-o", png, job["out"]],
+                               capture_output=True, text=True)
             if r.returncode:
-                fail("rsvg-convert %s: %s" % (svg, r.stderr))
+                fail("rsvg-convert %s: %s" % (png, r.stderr))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def console_job(tracks):
+    """A console picture of [(track name, track colour, [fake_device(...), ...]), ...]."""
+    return {"kind": "console", "console_js": CONSOLE_JS, "tracks": [
+        {"name": n, "color": c, "devices": ds} for n, c, ds in tracks]}
+
+
+def strip_job(maxpat, title, texts=None):
+    """A Live-panel picture of a device's generated .maxpat."""
+    return {"kind": "strip", "maxpat": maxpat, "title": title, "gr": GR_DB, "texts": texts or {},
+            "code_dir": os.path.join(os.path.dirname(os.path.dirname(maxpat)), "code")}
+
+
+def profile_source(pr):
+    return os.path.normpath(os.path.join(CONSOLE_DIR, pr["source"]))
+
+
+def render(devs):
+    pictures = []
+
+    # one track per device, named after it; a device keeps its colour on every picture
+    def column(d, i):
+        return (d["meta"]["name"], TRACK_COLORS[i % len(TRACK_COLORS)], [fake_device(d["profile"])])
+
+    for i, d in enumerate(devs):
+        pr = d["profile"]
+        pictures.append((console_job([column(d, i)]), os.path.join(d["dir"], "console.png")))
+        if not pr.get("native"):
+            pictures.append((strip_job(profile_source(pr), wrapper_name(pr)),
+                             os.path.join(d["dir"], "live.png")))
+        else:
+            stale = os.path.join(d["dir"], "live.png")
+            if os.path.exists(stale):
+                os.remove(stale)
+    pictures.append((console_job([column(d, i) for i, d in enumerate(devs)]),
+                     os.path.join(OUT, "console.png")))
+    draw(pictures)
 
 
 # =============================================================== markdown
@@ -419,8 +437,9 @@ def index_page(devs):
            "and the native Live devices the console shows. Each page has the device as Live shows it, "
            "its column in PoormansConsole, and what the column's controls edit.", "",
            "All built devices are in `dist/PoormansConsole/`. Add that folder to Live's browser "
-           "(**Places → Add Folder…**). See [PoormansConsole](../../PoormansConsole/README.md) for the "
-           "console itself.", ""]
+           "(**Places → Add Folder…**). See the [user manual](../manual/README.md) for installing and "
+           "using the console and the wrappers, and [PoormansConsole](../../PoormansConsole/README.md) "
+           "for how the console works.", ""]
     for typ, title in (("wrapper", "VST3 wrappers"), ("native", "Native Live devices")):
         group = [d for d in devs if d["meta"]["type"] == typ]
         if not group:

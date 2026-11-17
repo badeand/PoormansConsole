@@ -4,7 +4,7 @@
 
 Every device PoormansConsole supports: the VST3 plug-ins wrapped as Max for Live strips, and the native Live devices the console shows. Each page has the device as Live shows it, its column in PoormansConsole, and what the column's controls edit.
 
-All built devices are in `dist/PoormansConsole/`. Add that folder to Live's browser (**Places → Add Folder…**). See [PoormansConsole](../../PoormansConsole/README.md) for the console itself.
+All built devices are in `dist/PoormansConsole/`. Add that folder to Live's browser (**Places → Add Folder…**). See the [user manual](../manual/README.md) for installing and using the console and the wrappers, and [PoormansConsole](../../PoormansConsole/README.md) for how the console works.
 
 ## VST3 wrappers
 

@@ -7,6 +7,9 @@ bottom in processing order (device chain order; devices inside racks depth-first
 output meter, INPUT/MIC, filters, the 4-band EQ, the compressor with its GR meter, OUTPUT,
 and a MIX section with Live's own SOLO, MUTE and track volume fader. The gate is left out.
 
+For how to install and use the console, the Mira remote and the wrappers, see the
+[user manual](../docs/manual/README.md).
+
 ```
 PoormansConsole.amxd (Master)
  ├─ live.thisdevice → init ─┐
@@ -149,6 +152,8 @@ The device catalogue, [`docs/devices/`](../docs/devices/README.md), has a page f
 profile, with pictures of the device and its console column rendered from these sources.
 Rebuild it after the console with `python3 scripts/build_catalogue.py` (needs `node` and
 `rsvg-convert`). Each device's metadata is `docs/devices/<profile id>/device.yaml`.
+The [user manual](../docs/manual/README.md) is written by hand; rebuild its pictures with
+`python3 scripts/build_manual.py`.
 
 ## Notes
 - Live API ids are only valid for the current session. The console never saves them and

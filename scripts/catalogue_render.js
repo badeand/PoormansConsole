@@ -1,5 +1,6 @@
-// Renders the device catalogue's pictures (docs/devices) as SVG, without Live.
-// Called by scripts/build_catalogue.py with a JSON job file:
+// Renders the device catalogue's pictures (docs/devices) and the user manual's (docs/manual)
+// as SVG, without Live. Called by scripts/build_catalogue.py and scripts/build_manual.py
+// with a JSON job file:
 //
 //   node scripts/catalogue_render.js <job.json>
 //
@@ -7,12 +8,14 @@
 //
 // console: runs the generated PoormansConsole/code/pmc_console.js as it is, against a mock
 //          Live API holding a fake Live Set ({"tracks": [{"name", "color", "devices": [{
-//          "class_name", "name", "gr", "params": [{"name", "min", "max", "quant", "value",
-//          "def"}]}]}]}), calls init() and paint(), and writes what it draws.
+//          "class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max", "quant",
+//          "value", "def"}]}]}]}), calls init() and paint(), and writes what it draws. A device
+//          with "fold": true is folded to its title bar, as a click on it would.
 // strip:   draws a wrapper's panel as Live shows it: the presentation view of its generated
 //          .maxpat (panels, comments, live.text, live.meter~), with the dials painted by its
 //          own cs_knob.js and the GR meter by its own cs_grmeter.js, inside a Live-style
-//          device frame.
+//          device frame. "texts": {"<varname>": "<text>"} replaces those comments' text
+//          (e.g. the status line a running device would show).
 //
 // Both draw through MG below: the subset of Max's mgraphics API these scripts use, written
 // out as SVG paths and text. Text is measured with Helvetica's metrics, which Arial shares.
@@ -150,7 +153,7 @@ function fakeLive(set) {
 	const objs = {};
 	let next = 1;
 	function add(o) { const id = next++; objs[id] = o; return id; }
-	const trackIds = [], grOf = {};
+	const trackIds = [], grOf = {}, foldIds = [];
 	for (const t of set.tracks) {
 		const devIds = [];
 		for (const d of t.devices) {
@@ -160,6 +163,7 @@ function fakeLive(set) {
 			}));
 			const did = add({ class_name: d.class_name, name: d.name, can_have_chains: 0, parameters: pids });
 			if (d.gr) grOf[did] = d.gr;
+			if (d.fold) foldIds.push(did);
 			devIds.push(did);
 		}
 		const vol = add({ name: "Track Volume", min: 0, max: 1, is_quantized: 0, value: 0.85, default_value: 0.85, _str: "0.0 dB" });
@@ -209,7 +213,7 @@ function fakeLive(set) {
 		for (const o of observers)
 			if (o._cb && o.id === trackIds[t] && o._prop === prop) o._cb([prop, v]);
 	}
-	return { LiveAPI, fire, grOf };
+	return { LiveAPI, fire, grOf, foldIds };
 }
 
 function renderConsole(job) {
@@ -233,6 +237,8 @@ function renderConsole(job) {
 		}
 	});
 	for (const st of strips) if (live.grOf[st.dev]) ctx.list(st.dev, live.grOf[st.dev]);
+	// devices marked "fold" are folded to their title bar, as a click on it would
+	for (const dev of live.foldIds) ctx.setFold(dev, 1);
 	const w = vm.runInContext("cols.length * STRIP_W + 2 * PAD", ctx);
 	const h = vm.runInContext("totalH", ctx);
 	mg.size = [w, h];
@@ -326,10 +332,11 @@ function renderStrip(job) {
 		}
 		case "comment": {
 			const size = attr(b, "fontsize", 9);
+			const text = (job.texts || {})[b.varname] !== undefined ? job.texts[b.varname] : b.text;
 			g.select_font_face(attr(b, "fontname", "Arial")); g.set_font_size(size);
 			g.set_source_rgba(...attr(b, "textcolor", [0.9, 0.9, 0.9, 1]));
-			g.move_to(textAt(g, b.text, 0, w, attr(b, "textjustification", 0), size), size + 1);
-			g.show_text(b.text);
+			g.move_to(textAt(g, text, 0, w, attr(b, "textjustification", 0), size), size + 1);
+			g.show_text(text);
 			break;
 		}
 		case "live.text": {
