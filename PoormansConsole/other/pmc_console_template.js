@@ -1121,7 +1121,7 @@ function paint() {
 	mgraphics.fill();
 	if (!strips.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
-		if (scanned) textC("Add a supported device (SSL4KGStrip, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
+		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
 	for (var i = 0; i < cols.length; i++) drawColumn(i);

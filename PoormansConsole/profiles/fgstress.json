@@ -2,7 +2,7 @@
  "id": "fgstress",
  "label": "FG-Stress",
  "match": ["Detector HP", "Detector Peak", "Audio HP", "Distortion"],
- "source": "../FGStressStrip/patchers/FGStressStrip.maxpat",
+ "source": "../FGStress/patchers/FGStress.maxpat",
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [

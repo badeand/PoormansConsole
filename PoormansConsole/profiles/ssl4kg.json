@@ -2,7 +2,7 @@
  "id": "ssl4kg",
  "label": "SSL 4K G",
  "match": ["Input Trim", "Mic Gain", "Comp Threshold", "Dynamics In", "Analogue VCA", "EQ Type"],
- "source": "../SSL4KGStrip/patchers/SSL4KGStrip.maxpat",
+ "source": "../SSL4KG/patchers/SSL4KG.maxpat",
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [
