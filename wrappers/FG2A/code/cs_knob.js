@@ -1,5 +1,5 @@
 // ClassicStrip – console-style knob painter for live.dial (@jspainterfile cs_knob.js)
-// Cap colour comes from the dial's activedialcolor attribute.
+// Cap colour comes from the dial's activedialcolor attribute, scale ticks from its tricolor.
 // jspainter files must NOT call mgraphics.init(); the host object owns the context.
 // If anything here fails, we fall back to the stock live.dial drawing so a knob never disappears.
 
@@ -30,6 +30,13 @@ function norm() {
 	n = Math.max(0, Math.min(1, n));
 	if (e != 1) n = Math.pow(n, 1 / e);
 	return n;
+}
+
+function tickcolour() {
+	var c = null;
+	try { c = box.getattr("tricolor"); } catch (err) {}
+	if (!c || c.length < 3) return [0.88, 0.88, 0.86, 0.85];
+	return [Number(c[0]), Number(c[1]), Number(c[2]), c.length > 3 ? Number(c[3]) : 1];
 }
 
 function capcolour() {
@@ -69,7 +76,8 @@ function drawknob() {
 
 	// scale ticks (7:30 -> 4:30, 270 degrees)
 	mgraphics.set_line_width(1);
-	mgraphics.set_source_rgba(0.88, 0.88, 0.86, 0.85);
+	var tc = tickcolour();
+	mgraphics.set_source_rgba(tc[0], tc[1], tc[2], tc[3]);
 	for (i = 0; i <= 10; i++) {
 		a = (135 + i * 27) * deg;
 		r0 = (i == 0 || i == 5 || i == 10) ? R - 3.5 : R - 2;

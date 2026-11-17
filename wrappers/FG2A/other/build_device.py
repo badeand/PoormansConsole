@@ -24,7 +24,15 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
-from strip import Strip, load_params, BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM  # noqa: E402
+from strip import Strip, load_params, rgba  # noqa: E402
+
+# FG-2A faceplate: light grey-green (issue #21), so dark ink instead of the ClassicStrip palette.
+BG = rgba("#c0c5c2")
+SECTION = rgba("#b5bbb7")
+SECTION_BORDER = rgba("#8e9591")
+TEXT = rgba("#1c1e1f")
+TEXT_DIM = rgba("#454a47")
+TICK = rgba("#2b2d2e", 0.85)
 
 # The bundle sits in a vendor subfolder, so vst3host~ gets the full path.
 PLUGIN_NAME = "/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3"
@@ -43,7 +51,7 @@ for i, title in EXPECT.items():
 
 DEVICE_W, DEVICE_H = 299, 169
 
-s = Strip(PARAMS)
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_ink=TEXT)
 comment = s.comment
 
 # =============================================================== DSP (patching view)

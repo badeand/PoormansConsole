@@ -31,6 +31,7 @@ SECTION = rgba("#35393d")
 SECTION_BORDER = rgba("#4a4f55")
 TEXT = rgba("#e8e6df")
 TEXT_DIM = rgba("#a9a8a2")
+TICK = rgba("#e0e0db", 0.85)   # knob scale ticks (cs_knob.js reads the dial's tricolor)
 CAP = {
     "red": rgba("#c42a2a"), "green": rgba("#2e8a45"), "blue": rgba("#2c5fb0"),
     "black": rgba("#1d1d1f"), "brown": rgba("#6b4a32"), "grey": rgba("#9a9c9e"),
@@ -132,8 +133,12 @@ def fit_exponent(t, mn, mx):
 
 # =============================================================== the patcher
 class Strip:
-    def __init__(self, params):
+    def __init__(self, params, text_dim=TEXT_DIM, tick=TICK, meter_ink=None):
+        """text_dim: default knob-label colour; tick: knob scale ticks; meter_ink: colour of the
+        GR meter's numbers and captions (None keeps cs_grmeter.js's light default). A strip on a
+        light panel passes dark ones."""
         self.params = params
+        self.text_dim, self.tick, self.meter_ink = text_dim, tick, meter_ink
         self.boxes, self.lines = [], []
         self.spec = []          # goes into <id>_map.js
         self.controls = []      # (box id, varname) of every control that drives the plug-in
@@ -197,6 +202,7 @@ class Strip:
             "showname": 0, "shownumber": 0, "valuepopup": 1, "valuepopuplabel": 3,
             "jspainterfile": "cs_knob.js",
             "activedialcolor": CAP[cap], "dialcolor": rgba("#202224"), "needlecolor": TEXT,
+            "tricolor": self.tick,
             "saved_attribute_attributes": {"valueof": {
                 "parameter_longname": longname, "parameter_shortname": short,
                 "parameter_type": 0, "parameter_mmin": mn, "parameter_mmax": mx,
@@ -254,7 +260,7 @@ class Strip:
         return self.params[index]["default"]
 
     def plugin_dial(self, label, x, ylbl, yk, size, key, index, longname, short, unit, cap,
-                    scale=1.0, inf=None, rng=None, out=None, units=None, lblcol=TEXT_DIM, bold=False,
+                    scale=1.0, inf=None, rng=None, out=None, units=None, lblcol=None, bold=False,
                     tol=0.002):
         """A live.dial in physical units mapped onto plug-in parameter `index`.
         rng=(min,max) overrides the table range; out='low'/'high' = that end of the dial is OUT.
@@ -276,12 +282,12 @@ class Strip:
         else:
             init = min(mx, max(mn, norm_to_phys(t, dn)))
         exp = fit_exponent([p for p in t if mn <= p[1] <= mx] or t, mn, mx)
-        self.comment(label, [x - 8, ylbl, size + 16, 11], size=7.5, color=lblcol, bold=bold)
+        self.comment(label, [x - 8, ylbl, size + 16, 11], size=7.5, color=lblcol or self.text_dim, bold=bold)
         return self.dial(key, longname, short, [x, yk, size, size], mn, mx, round(init, 3),
                          unit=unit, exp=exp, cap=cap, units=units)
 
     def plugin_enum(self, label, x, ylbl, yk, size, key, index, longname, short, cap, labels=None,
-                    lblcol=TEXT_DIM, bold=False):
+                    lblcol=None, bold=False):
         """A stepped dial for a list parameter (stepCount > 0): enum index i <-> norm i/steps.
         labels default to the plug-in's own display strings."""
         p = self.params[index]
@@ -290,7 +296,7 @@ class Strip:
         if len(labels) != steps + 1:
             raise SystemExit("%s: %d labels for %d steps" % (longname, len(labels), steps + 1))
         self.spec_for(key, index, steps=steps)
-        self.comment(label, [x - 8, ylbl, size + 16, 11], size=7.5, color=lblcol, bold=bold)
+        self.comment(label, [x - 8, ylbl, size + 16, 11], size=7.5, color=lblcol or self.text_dim, bold=bold)
         bid = self.dial(key, longname, short, [x, yk, size, size], 0, steps, 0, cap=cap)
         self.make_enum(bid, labels, int(round(self.default_norm(index) * steps)))
         return bid
@@ -367,6 +373,9 @@ class Strip:
         lb = self.obj("loadbang", 1, 1, ["bang"], x=1200, y=640)
         lbl = self.msg("label %s" % meter_label, 1200, 670)
         self.link(lb, 0, lbl, 0); self.link(lbl, 0, grm, 0)
+        if self.meter_ink:
+            ink = self.msg("ink %s" % " ".join("%.4f" % c for c in self.meter_ink[:3]), 1300, 670)
+            self.link(lb, 0, ink, 0); self.link(ink, 0, grm, 0)
 
         for k, (cid, name) in enumerate(self.controls):
             p = self.obj("prepend %s" % name, 1, 1, [""], x=1100 + 170 * (k % 4), y=720 + 30 * (k // 4), w=150)
