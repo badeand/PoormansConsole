@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
-# Builds tools/grtest and runs it on VM FG-Stress: Input 9.5 (1=0.95), Ratio 20:1 (5=0.857143),
-# Mix 100 % (11=1). Expect "IGainReductionInfo on controller", "latency 0 samples", GR around
-# -30 dB while the sine plays, recovering in the silence.
-#   tools/grtest.sh                     # FG-Stress, settings above
-#   PLUGIN=... tools/grtest.sh 1=0.5    # other plug-in / settings
+# Builds tools/vst3dump and writes other/fgstress_params.json.
+#   tools/build_dump.sh            # build + dump VM FG-Stress
+#   VST3_SDK=... PLUGIN=... tools/build_dump.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
-SDK="${VST3_SDK:-$(dirname "$ROOT")/vst3sdk}"
-PSL="$(dirname "$ROOT")/vst3host~/third_party/pslextensions"
+SDK="${VST3_SDK:-$(dirname "$(dirname "$ROOT")")/vst3sdk}"
 PLUGIN="${PLUGIN:-/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3}"
 OUT="$HERE/build"
 mkdir -p "$OUT"
 
 SRC=(
-	"$HERE/grtest.cpp"
+	"$HERE/vst3dump.cpp"
 	"$SDK"/pluginterfaces/base/*.cpp
 	"$SDK"/base/source/*.cpp
 	"$SDK"/base/thread/source/*.cpp
@@ -23,8 +20,6 @@ SRC=(
 	"$SDK/public.sdk/source/vst/hosting/connectionproxy.cpp"
 	"$SDK/public.sdk/source/vst/hosting/hostclasses.cpp"
 	"$SDK/public.sdk/source/vst/hosting/pluginterfacesupport.cpp"
-	"$SDK/public.sdk/source/vst/hosting/processdata.cpp"
-	"$SDK/public.sdk/source/vst/hosting/parameterchanges.cpp"
 	"$SDK/public.sdk/source/vst/vstinitiids.cpp"
 	"$SDK/public.sdk/source/common/commoniids.cpp"
 	"$SDK/public.sdk/source/common/memorystream.cpp"
@@ -33,10 +28,10 @@ SRC=(
 [[ -f "$SDK/public.sdk/source/common/commonstringconvert.cpp" ]] && SRC+=("$SDK/public.sdk/source/common/commonstringconvert.cpp")
 MM=("$SDK/public.sdk/source/vst/hosting/module_mac.mm" "$SDK/public.sdk/source/common/threadchecker_mac.mm")
 
-if [[ ! -x "$OUT/grtest" || "$HERE/grtest.cpp" -nt "$OUT/grtest" ]]; then
-	echo "building grtest"
-	clang++ -std=c++17 -O1 -DRELEASE=1 -I"$SDK" -I"$PSL" -w "${SRC[@]}" -fobjc-arc -x objective-c++ "${MM[@]}" \
-		-framework Cocoa -framework CoreFoundation -o "$OUT/grtest"
+if [[ ! -x "$OUT/vst3dump" || "$HERE/vst3dump.cpp" -nt "$OUT/vst3dump" ]]; then
+	echo "building vst3dump"
+	clang++ -std=c++17 -O1 -DRELEASE=1 -I"$SDK" -w "${SRC[@]}" -fobjc-arc -x objective-c++ "${MM[@]}" \
+		-framework Cocoa -framework CoreFoundation -o "$OUT/vst3dump"
 fi
-if [[ $# -eq 0 ]]; then set -- 1=0.95 5=0.857143 11=1; fi
-"$OUT/grtest" "$PLUGIN" "$@"
+"$OUT/vst3dump" "$PLUGIN" 200 > "$ROOT/other/fgstress_params.json"
+echo "wrote $ROOT/other/fgstress_params.json"

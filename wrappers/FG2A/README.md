@@ -52,11 +52,11 @@ bypassed in its editor.
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an FG-2A update: re-dumps other/fg2a_params.json
-python3 other/build_device.py  # writes ../dist/PoormansConsole/FG2A.amxd, code/fg2a_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../../dist/PoormansConsole/FG2A.amxd, code/fg2a_map.js, patchers/*.maxpat
 ```
 Edit `other/fg2a_map_template.js`, not `code/fg2a_map.js`. The build checks the parameter
 indices against the dump's titles and fails if an update moved them. The generic strip
-builder is `../shared/strip.py`, shared with `SSL4KG` and `FGStress`.
+builder is `../../shared/strip.py`, shared with `SSL4KG` and `FGStress`.
 `code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KG`'s.
 
 To test in standalone Max, open `patchers/FG2A_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device in

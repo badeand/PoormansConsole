@@ -7,8 +7,8 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
-SDK="${VST3_SDK:-$(dirname "$ROOT")/vst3sdk}"
-PSL="$(dirname "$ROOT")/vst3host~/third_party/pslextensions"
+SDK="${VST3_SDK:-$(dirname "$(dirname "$ROOT")")/vst3sdk}"
+PSL="$(dirname "$(dirname "$ROOT")")/vst3host~/third_party/pslextensions"
 PLUGIN="${PLUGIN:-/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3}"
 OUT="$HERE/build"
 mkdir -p "$OUT"

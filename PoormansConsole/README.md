@@ -111,7 +111,7 @@ Caps: red, green, blue, black, brown, grey, white, gate, orange. LEDs: red, gree
 
 To make a new device send meters, send `<its Live device id> <value>` to the global
 `pmc_meter` receive. To let it open its editor, handle `editor <id>` from `[r pmc_cmd]`.
-See `init`, `msg_float` and `editor` in `SSL4KG/other/ssl_map_template.js`.
+See `init`, `msg_float` and `editor` in `wrappers/SSL4KG/other/ssl_map_template.js`.
 
 ## Native Live devices
 Live's own devices get a column too, each with the track's meter and MIX section:
@@ -137,9 +137,9 @@ native device's title bar to select it and show it in Device View.
 
 ## Rebuilding
 ```
-python3 SSL4KG/other/build_device.py       # first, if a strip changed (profile source)
-python3 FGStress/other/build_device.py
-python3 FG2A/other/build_device.py
+python3 wrappers/SSL4KG/other/build_device.py       # first, if a strip changed (profile source)
+python3 wrappers/FGStress/other/build_device.py
+python3 wrappers/FG2A/other/build_device.py
 python3 PoormansConsole/other/build_console.py  # writes dist/PoormansConsole/PoormansConsole.amxd, code/pmc_console.js, patchers/
 ```
 Edit `other/pmc_console_template.js`, not `code/pmc_console.js`. The `.amxd` writer is

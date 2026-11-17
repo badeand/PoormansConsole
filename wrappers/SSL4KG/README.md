@@ -52,10 +52,10 @@ travel roughly follows the SSL knob. The bottom LED of the GR meter shows DYN IN
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an SSL update: re-dumps other/ssl4kg_params.json
-python3 other/build_device.py  # writes ../dist/PoormansConsole/SSL4KG.amxd, code/ssl_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../../dist/PoormansConsole/SSL4KG.amxd, code/ssl_map.js, patchers/*.maxpat
 ```
 Edit `other/ssl_map_template.js`, not `code/ssl_map.js`. The generic strip builder
-(tapers, control factories, host wiring, `.amxd` writing) is `../shared/strip.py`, shared
+(tapers, control factories, host wiring, `.amxd` writing) is `../../shared/strip.py`, shared
 with `FGStress` and `FG2A`. `code/cs_knob.js` and
 `code/cs_grmeter.js` come from `~/dev/ClassicStrip/code`. The meter only gained a
 `label` message.

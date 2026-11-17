@@ -5,7 +5,7 @@ description: Wrap a new device so PoormansConsole and its Mira remote show it, e
 
 A device is **wrapped** when PoormansConsole recognises it through a **profile** (`PoormansConsole/profiles/<id>.json`) and shows it as a column and on the Mira remote. There are two branches:
 
-- **VST3 plug-in**: first build a **strip**, a Max for Live device that hosts the plug-in in `vst3host~` behind its own panel (`SSL4KG/` is the reference). Then write its profile.
+- **VST3 plug-in**: first build a **strip**, a Max for Live device that hosts the plug-in in `vst3host~` behind its own panel (`wrappers/SSL4KG/` is the reference). Then write its profile.
 - **Native Live device** (Compressor, Echo, …): write a native profile. No strip is needed.
 
 Every built `.amxd`, the console and each strip, goes in `dist/PoormansConsole/`, the one folder the user adds to Live. Write it there with `m4l.write_amxd(m4l.dist_path(<name>), …)` (`shared/m4l.py`), never next to the sources.
@@ -33,7 +33,7 @@ The README covers the format. These constraints come up most often:
 
 - **Mira remote budget.** Each row that has a knob takes one of 9 knob pairs. Every button in the profile goes into one row of 8. The console build fails if the profile has more.
 - **ON button, every profile:** add `{"button": "Device On", "label": "ON", "led": "red"}`, usually in the first section. It counts towards the 8 remote buttons. `Device On` is Live's on/off switch, which every device has, so strip profiles may name it although it isn't in the strip's patcher. While it's off, the console dims the device's controls and ignores input to them, so profiles don't need an `enable` for it.
-- **Strip profile:** `match` lists longnames that only this strip has, so the profile can't also match another strip. `source` points to the strip's generated `.maxpat`. Use a `{"meter": "gr"}` row only if the strip sends GR (VST3-STRIP.md step 1).
+- **Strip profile:** `match` lists longnames that only this strip has, so the profile can't also match another strip. `source` points to the strip's generated `.maxpat` (`../wrappers/<Name>/patchers/<Name>.maxpat`). Use a `{"meter": "gr"}` row only if the strip sends GR (VST3-STRIP.md step 1).
 - **Native profile:** use `"native": ["<class_name>"]`. Native profiles have no `meter` rows. Names are the ones the Live API reports, and the build can't check them, so step 6 confirms them.
 
 ## 4. Rebuild the console

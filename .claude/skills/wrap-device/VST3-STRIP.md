@@ -1,10 +1,10 @@
 # Building a VST3 strip
 
-This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new strip goes in `<Name>/` at the repo root. `SSL4KG/` is the only strip so far, and it's the reference for every piece below. Read its README before you start.
+This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new strip goes in `wrappers/<Name>/`. `wrappers/SSL4KG/` is the first strip, and it's the reference for every piece below. Read its README before you start.
 
 ## 0. Copy or extract
 
-`SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL strip still has its own copy of that code.
+`wrappers/SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL strip still has its own copy of that code.
 
 Ask the user which route to take:
 
@@ -35,7 +35,7 @@ A dial whose range runs high to low (min > max) can't be a `live.dial`. Make it 
 
 ## 3. Create the strip
 
-Start from `SSL4KG/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KG` becomes `<Name>`).
+Start from `wrappers/SSL4KG/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KG` becomes `<Name>`).
 
 Change these for the new plug-in:
 - In `other/build_device.py`: `PLUGIN_NAME`, the params JSON, the panel code, the `sslhost` and `sslstate` varnames, the `pattr` longname `SSL State` (keep `parameter_invisible`), the patcher `description`, and the output file names.
@@ -52,13 +52,13 @@ Copy `code/cs_knob.js`, `code/cs_grmeter.js`, `tools/` and `.gitignore`. Edit `o
 ## 4. Build
 
 ```
-python3 <Name>/other/build_device.py
+python3 wrappers/<Name>/other/build_device.py
 ```
 
 The build is done when it writes `dist/PoormansConsole/<Name>.amxd` (`shared/strip.py` puts it there through `m4l.dist_path`; never write a device anywhere else), `code/<id>_map.js`, `patchers/<Name>.maxpat` and `patchers/<Name>_test.maxpat`, and every panel control has a SPEC entry (each `ssl_dial` or `ssl_button` call adds one).
 
 ## 5. README
 
-Write `<Name>/README.md` on the model of `SSL4KG/README.md`: the signal-flow sketch, requirements (`vst3host~.mxo` installed, plug-in licensed), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
+Write `wrappers/<Name>/README.md` on the model of `wrappers/SSL4KG/README.md`: the signal-flow sketch, requirements (`vst3host~.mxo` installed, plug-in licensed), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
 
 Then go back to step 3 of [`SKILL.md`](SKILL.md).

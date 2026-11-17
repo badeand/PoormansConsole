@@ -42,12 +42,12 @@ Keep `--no-track`: without it the new branch tracks `origin/main`, and a later p
 
 Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the device, not by reading the diff.
 
-The devices are generated. Edit the sources: the generators and templates (`*/other/*.py`, `*/other/*_template.js`), `PoormansConsole/profiles/*.json`, the shared strip builder `shared/strip.py`, and the hand-written `*Strip/code/cs_knob.js` and `cs_grmeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `SSL4KG/code/ssl_map.js`, `FGStress/code/fgstress_map.js`, `FG2A/code/fg2a_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strips come first when they changed, because the console reads them:
+The devices are generated. Edit the sources: the generators and templates (`wrappers/*/other/*.py`, `wrappers/*/other/*_template.js`, `PoormansConsole/other/*`), `PoormansConsole/profiles/*.json`, the shared strip builder `shared/strip.py`, and the hand-written `wrappers/*/code/cs_knob.js` and `cs_grmeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `wrappers/SSL4KG/code/ssl_map.js`, `wrappers/FGStress/code/fgstress_map.js`, `wrappers/FG2A/code/fg2a_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strips come first when they changed, because the console reads them:
 
 ```sh
-python3 SSL4KG/other/build_device.py
-python3 FGStress/other/build_device.py
-python3 FG2A/other/build_device.py
+python3 wrappers/SSL4KG/other/build_device.py
+python3 wrappers/FGStress/other/build_device.py
+python3 wrappers/FG2A/other/build_device.py
 python3 PoormansConsole/other/build_console.py
 ```
 

@@ -12,7 +12,7 @@ leveler), hosted by the vst3host~ external:
   pattr (Blob) bound to vst3host~ -> full plug-in state stored in the Live Set
 
 The generic strip builder (tapers, control factories, host wiring, .amxd writing) is
-../shared/strip.py. Each parameter's taper comes from other/fg2a_params.json
+../../shared/strip.py. Each parameter's taper comes from other/fg2a_params.json
 (tools/build_dump.sh).
 
 Usage: python3 other/build_device.py
@@ -23,7 +23,7 @@ import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "shared"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
 from strip import Strip, load_params, BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM  # noqa: E402
 
 # The bundle sits in a vendor subfolder, so vst3host~ gets the full path.

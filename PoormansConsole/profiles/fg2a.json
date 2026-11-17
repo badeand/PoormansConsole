@@ -2,7 +2,7 @@
  "id": "fg2a",
  "label": "FG-2A",
  "match": ["Peak Reduction", "High Frequency Filter"],
- "source": "../FG2A/patchers/FG2A.maxpat",
+ "source": "../wrappers/FG2A/patchers/FG2A.maxpat",
  "meter": "gr",
  "sections": [
   {"name": "INPUT", "rows": [

@@ -11,7 +11,7 @@ A ClassicStrip-style panel on top of the real SSL 4K G VST3, hosted by the vst3h
   pattr (Blob) bound to vst3host~ -> full plug-in state stored in the Live Set
 
 Layout, palette, knob painter and GR meter are taken from ~/dev/ClassicStrip. The generic
-strip builder (tapers, control factories, host wiring, .amxd writing) is ../shared/strip.py.
+strip builder (tapers, control factories, host wiring, .amxd writing) is ../../shared/strip.py.
 Each SSL parameter's taper comes from other/ssl4kg_params.json (tools/build_dump.sh).
 
 Usage: python3 other/build_device.py
@@ -22,7 +22,7 @@ import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "shared"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
 from strip import (Strip, load_params, raw_table, simplify, norm_to_phys, rgba,  # noqa: E402
                    BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM)
 
