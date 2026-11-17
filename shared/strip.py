@@ -376,7 +376,7 @@ class Strip:
     # ----------------------------------------------------------- output
     def write(self, root, name, map_template, map_js, device_w, device_h, description):
         """Writes code/<map_js> (SPEC into the template), patchers/<name>.maxpat,
-        the frozen <name>.amxd and patchers/<name>_test.maxpat."""
+        the frozen dist/PoormansConsole/<name>.amxd and patchers/<name>_test.maxpat."""
         code = os.path.join(root, "code")
         tmpl = open(map_template, encoding="utf-8").read()
         spec_js = "var SPEC = " + json.dumps(self.spec, separators=(",", ":")) + ";"
@@ -407,7 +407,7 @@ class Strip:
             }
         }
         m4l.write_maxpat(os.path.join(root, "patchers", name + ".maxpat"), patcher)
-        m4l.write_amxd(os.path.join(root, name + ".amxd"), patcher, embed, code)
+        m4l.write_amxd(m4l.dist_path(name), patcher, embed, code)
         m4l.write_maxpat(os.path.join(root, "patchers", name + "_test.maxpat"), test_host(name, device_w))
 
 

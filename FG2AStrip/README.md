@@ -28,7 +28,7 @@ fails if they don't match.
   subfolder, so the strip passes `vst3host~` the full path.
 
 ## Install
-Drag `FG2AStrip.amxd` onto an audio track. It is frozen with `cs_knob.js`, `cs_grmeter.js`
+Drag `FG2AStrip.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`, `cs_grmeter.js`
 and `fg2a_map.js` embedded. The `.mxo` is **not** embedded, so it must be installed as
 described above.
 
@@ -52,14 +52,14 @@ bypassed in its editor.
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an FG-2A update: re-dumps other/fg2a_params.json
-python3 other/build_device.py  # writes FG2AStrip.amxd, code/fg2a_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../dist/PoormansConsole/FG2AStrip.amxd, code/fg2a_map.js, patchers/*.maxpat
 ```
 Edit `other/fg2a_map_template.js`, not `code/fg2a_map.js`. The build checks the parameter
 indices against the dump's titles and fails if an update moved them. The generic strip
 builder is `../shared/strip.py`, shared with `SSL4KGStrip` and `FGStressStrip`.
 `code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KGStrip`'s.
 
-To test in standalone Max, open `patchers/FG2AStrip_test.maxpat`. It hosts the device in
+To test in standalone Max, open `patchers/FG2AStrip_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device in
 `amxd~`, because `plugin~`/`plugout~` are silent outside Live.
 
 ## Tools

@@ -52,7 +52,7 @@ Copy `code/cs_knob.js`, `code/cs_grmeter.js`, `tools/` and `.gitignore`. Edit `o
 python3 <Name>Strip/other/build_device.py
 ```
 
-The build is done when it writes `<Name>Strip.amxd`, `code/<id>_map.js`, `patchers/<Name>Strip.maxpat` and `patchers/<Name>Strip_test.maxpat`, and every panel control has a SPEC entry (each `ssl_dial` or `ssl_button` call adds one).
+The build is done when it writes `dist/PoormansConsole/<Name>Strip.amxd` (`shared/strip.py` puts it there through `m4l.dist_path`; never write a device anywhere else), `code/<id>_map.js`, `patchers/<Name>Strip.maxpat` and `patchers/<Name>Strip_test.maxpat`, and every panel control has a SPEC entry (each `ssl_dial` or `ssl_button` call adds one).
 
 ## 5. README
 

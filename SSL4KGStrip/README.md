@@ -26,7 +26,7 @@ names, so **don't rename parameter longnames** without updating
 - SSL 4K G VST3 installed and licensed (`/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3`).
 
 ## Install
-Drag `SSL4KGStrip.amxd` onto an audio track. It is frozen with `cs_knob.js`,
+Drag `SSL4KGStrip.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`,
 `cs_grmeter.js` and `ssl_map.js` embedded. The `.mxo` is **not** embedded, so it must
 be installed as described above.
 
@@ -52,7 +52,7 @@ travel roughly follows the SSL knob. The bottom LED of the GR meter shows DYN IN
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an SSL update: re-dumps other/ssl4kg_params.json
-python3 other/build_device.py  # writes SSL4KGStrip.amxd, code/ssl_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../dist/PoormansConsole/SSL4KGStrip.amxd, code/ssl_map.js, patchers/*.maxpat
 ```
 Edit `other/ssl_map_template.js`, not `code/ssl_map.js`. The generic strip builder
 (tapers, control factories, host wiring, `.amxd` writing) is `../shared/strip.py`, shared
@@ -60,7 +60,7 @@ with `FGStressStrip` and `FG2AStrip`. `code/cs_knob.js` and
 `code/cs_grmeter.js` come from `~/dev/ClassicStrip/code`. The meter only gained a
 `label` message.
 
-To test in standalone Max, open `patchers/SSL4KGStrip_test.maxpat`. It hosts the device
+To test in standalone Max, open `patchers/SSL4KGStrip_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device
 in `amxd~`, because `plugin~`/`plugout~` are silent outside Live.
 
 ## Tools

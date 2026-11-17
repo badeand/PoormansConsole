@@ -86,6 +86,8 @@ strips, the remote keeps the last one.
 
 ## Requirements
 - Live 12 with Max for Live.
+- Every built device, this one and the strips, is written to `dist/PoormansConsole/` at the
+  repo root. Add that folder to Live's browser (**Places → Add Folder…**).
 - Strips must be built with the PoormansConsole link (current `SSL4KGStrip.amxd`,
   `FGStressStrip.amxd` or `FG2AStrip.amxd`). Older
   strip builds still appear and can be edited from the console, but they don't send GR
@@ -138,7 +140,7 @@ native device's title bar to select it and show it in Device View.
 python3 SSL4KGStrip/other/build_device.py       # first, if a strip changed (profile source)
 python3 FGStressStrip/other/build_device.py
 python3 FG2AStrip/other/build_device.py
-python3 PoormansConsole/other/build_console.py  # writes PoormansConsole.amxd, code/pmc_console.js, patchers/
+python3 PoormansConsole/other/build_console.py  # writes dist/PoormansConsole/PoormansConsole.amxd, code/pmc_console.js, patchers/
 ```
 Edit `other/pmc_console_template.js`, not `code/pmc_console.js`. The `.amxd` writer is
 shared in `shared/m4l.py`, and the VST3 strips' builder in `shared/strip.py`.

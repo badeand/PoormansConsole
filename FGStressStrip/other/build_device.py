@@ -16,7 +16,7 @@ The generic strip builder (tapers, control factories, host wiring, .amxd writing
 (tools/build_dump.sh).
 
 Usage: python3 other/build_device.py
-  writes FGStressStrip.amxd (project root, frozen), code/fgstress_map.js,
+  writes dist/PoormansConsole/FGStressStrip.amxd (frozen), code/fgstress_map.js,
   patchers/FGStressStrip.maxpat and patchers/FGStressStrip_test.maxpat
 """
 import os, sys

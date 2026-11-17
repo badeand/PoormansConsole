@@ -8,6 +8,8 @@ A device is **wrapped** when PoormansConsole recognises it through a **profile**
 - **VST3 plug-in**: first build a **strip**, a Max for Live device that hosts the plug-in in `vst3host~` behind its own panel (`SSL4KGStrip/` is the reference). Then write its profile.
 - **Native Live device** (Compressor, Echo, …): write a native profile. No strip is needed.
 
+Every built `.amxd`, the console and each strip, goes in `dist/PoormansConsole/`, the one folder the user adds to Live. Write it there with `m4l.write_amxd(m4l.dist_path(<name>), …)` (`shared/m4l.py`), never next to the sources.
+
 `PoormansConsole/README.md` ("Adding a strip type", "Native Live devices", "Mira remote") is the source of truth for the profile format, caps, LEDs and remote limits. Read it before writing a profile.
 
 ## 1. Identify the device
@@ -51,7 +53,7 @@ Done when it prints `profiles:` with the new id in the list. Each failure names 
 
 Live and Mira run on the user's machine, so the user runs this check. Give them this checklist, trimmed to the branch:
 
-- **Strip:** drag the `.amxd` onto an audio track. The status shows the plug-in's name. A panel knob changes the plug-in (**EDIT** opens its editor). A change in the editor moves the panel knob. The GR meter moves when the plug-in compresses. After saving and reopening the Set, settings changed only in the editor are still there.
+- **Strip:** drag the `.amxd` from `dist/PoormansConsole/` onto an audio track. The status shows the plug-in's name. A panel knob changes the plug-in (**EDIT** opens its editor). A change in the editor moves the panel knob. The GR meter moves when the plug-in compresses. After saving and reopening the Set, settings changed only in the editor are still there.
 - **Console:** **OPEN CONSOLE** on the Master track shows a column with the right label. Its knobs move the device, and moving the device moves them. Double-clicking the device's title bar opens its editor (for a native device, it shows the device in Device View). Switching the device off (its title-bar switch in Live, or **ON** in the console) dims the column's controls, and they ignore the mouse and the remote until it's back on.
 - **Max Console**, after a scan: no line saying that the device matched no profile, and no line listing missing parameter names. For a native device, ask the user to paste those lines. Fix the names in the profile, go back to step 4, and repeat until no names are missing.
 - **Mira:** select the device in Live. The remote shows its knobs and buttons with their labels and colours.

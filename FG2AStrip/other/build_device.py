@@ -16,7 +16,7 @@ The generic strip builder (tapers, control factories, host wiring, .amxd writing
 (tools/build_dump.sh).
 
 Usage: python3 other/build_device.py
-  writes FG2AStrip.amxd (project root, frozen), code/fg2a_map.js,
+  writes dist/PoormansConsole/FG2AStrip.amxd (frozen), code/fg2a_map.js,
   patchers/FG2AStrip.maxpat and patchers/FG2AStrip_test.maxpat
 """
 import os, sys

@@ -28,7 +28,7 @@ build fails if they don't match.
   vendor subfolder, so the strip passes `vst3host~` the full path.
 
 ## Install
-Drag `FGStressStrip.amxd` onto an audio track. It is frozen with `cs_knob.js`,
+Drag `FGStressStrip.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`,
 `cs_grmeter.js` and `fgstress_map.js` embedded. The `.mxo` is **not** embedded, so it must
 be installed as described above.
 
@@ -54,14 +54,14 @@ its editor.
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an FG-Stress update: re-dumps other/fgstress_params.json
-python3 other/build_device.py  # writes FGStressStrip.amxd, code/fgstress_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../dist/PoormansConsole/FGStressStrip.amxd, code/fgstress_map.js, patchers/*.maxpat
 ```
 Edit `other/fgstress_map_template.js`, not `code/fgstress_map.js`. The build checks the
 parameter indices against the dump's titles and fails if an update moved them. The generic
 strip builder is `../shared/strip.py`, shared with `SSL4KGStrip`. `code/cs_knob.js` and
 `code/cs_grmeter.js` are copies of `SSL4KGStrip`'s.
 
-To test in standalone Max, open `patchers/FGStressStrip_test.maxpat`. It hosts the device
+To test in standalone Max, open `patchers/FGStressStrip_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device
 in `amxd~`, because `plugin~`/`plugout~` are silent outside Live.
 
 ## Tools

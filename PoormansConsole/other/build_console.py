@@ -16,7 +16,7 @@ translates the names to the SHORTnames the Live API reports, so a renamed parame
 here instead of silently disappearing from the console.
 
 Usage: python3 other/build_console.py
-  writes PoormansConsole.amxd (frozen), code/pmc_console.js, patchers/PoormansConsole.maxpat
+  writes dist/PoormansConsole/PoormansConsole.amxd (frozen), code/pmc_console.js, patchers/PoormansConsole.maxpat
 """
 import glob, json, os, sys
 
@@ -442,5 +442,5 @@ main = {"patcher": patcher_dict(
     autosave=0)}
 
 m4l.write_maxpat(os.path.join(ROOT, "patchers", "PoormansConsole.maxpat"), main)
-m4l.write_amxd(os.path.join(ROOT, "PoormansConsole.amxd"), main, EMBED, CODE)
+m4l.write_amxd(m4l.dist_path("PoormansConsole"), main, EMBED, CODE)
 print("profiles:", ", ".join(p["id"] for p in profiles), "| boxes:", len(P.boxes))

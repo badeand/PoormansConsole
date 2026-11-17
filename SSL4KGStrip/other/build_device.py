@@ -15,7 +15,7 @@ strip builder (tapers, control factories, host wiring, .amxd writing) is ../shar
 Each SSL parameter's taper comes from other/ssl4kg_params.json (tools/build_dump.sh).
 
 Usage: python3 other/build_device.py
-  writes SSL4KGStrip.amxd (project root, frozen), code/ssl_map.js,
+  writes dist/PoormansConsole/SSL4KGStrip.amxd (frozen), code/ssl_map.js,
   patchers/SSL4KGStrip.maxpat and patchers/SSL4KGStrip_test.maxpat
 """
 import os, sys

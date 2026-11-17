@@ -10,6 +10,9 @@ Format:
 """
 import json, os, struct, time
 
+# Every built device goes here: the one folder to add to Live's browser (Places).
+DIST = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dist", "PoormansConsole")
+
 AUDIO_EFFECT = b"aaaa"
 AMXD_TYPES = {AUDIO_EFFECT: 1633771873}
 
@@ -41,9 +44,16 @@ def write_maxpat(path, patcher):
         json.dump(patcher, f, indent=1)
 
 
+def dist_path(name):
+    """Path of the built device <name>.amxd in DIST."""
+    return os.path.join(DIST, name + ".amxd")
+
+
 def write_amxd(path, patcher, embed, code_dir, devtype=AUDIO_EFFECT):
     """patcher: {"patcher": {...}} dict. embed: [(filename, maxtype)] files in code_dir
-    (maxtype 'TEXT' for .js, 'JSON' for patchers, 'svg ' ...). Writes a frozen device."""
+    (maxtype 'TEXT' for .js, 'JSON' for patchers, 'svg ' ...). Writes a frozen device.
+    path is normally dist_path(name)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     frozen = json.loads(json.dumps(patcher))
     p = frozen["patcher"]
     p["dependency_cache"] = [{"name": n, "bootpath": code_dir, "type": t, "implicit": 1}
