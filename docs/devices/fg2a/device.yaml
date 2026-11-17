@@ -1,0 +1,27 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: FG2A
+type: wrapper
+summary: Slate Digital's LA-2A-style VM FG-2A optical leveler in a light ClassicStrip panel.
+category: Compressor
+plugin: VM FG-2A
+vendor: Slate Digital
+description: >
+  A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital's
+  LA-2A-style optical leveler, inside the vst3host~ external, with a panel in the
+  ClassicStrip style on a light faceplate. PoormansConsole draws its column in the same
+  colours. The GR meter shows the gain reduction the plug-in itself reports.
+features:
+  - "Peak reduction and gain, the two leveler controls"
+  - "HF (the plug-in's High Frequency Filter) and MIX"
+  - "COMP/LIMIT mode and Stereo Link switches"
+  - "Input and output gain in dB"
+  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the FG-2A editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "VM FG-2A VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: FG2A README (parameter map, rebuilding)
+    path: wrappers/FG2A/README.md

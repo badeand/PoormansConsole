@@ -48,6 +48,7 @@ Done when it prints `profiles:` with the new id in the list. Each failure names 
 
 - `PoormansConsole/README.md`: add a native device as a row in the "Native Live devices" table. For a strip, add it to "Requirements" next to `SSL4KG.amxd` and to the rebuild commands.
 - For a strip, write its own README (VST3-STRIP.md step 5).
+- Device catalogue: run `python3 scripts/build_catalogue.py`. For a new profile it writes a starter `docs/devices/<profile id>/device.yaml` and stops. Fill in every `TODO` (the other devices' `device.yaml` files are examples), then run it again. Done when it prints the new device count and `docs/devices/<profile id>/` has `README.md` and `console.png` (and `live.png` for a strip). Look at the pictures: a strip's `live.png` should match its panel in Live.
 
 ## 6. Hand over the check in Live
 

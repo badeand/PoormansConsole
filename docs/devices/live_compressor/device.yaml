@@ -1,0 +1,18 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Compressor
+type: native
+summary: Live's own Compressor, with its main controls in a console column.
+category: Compressor
+live_device: Compressor
+description: >
+  Live's built-in Compressor. PoormansConsole finds it on any track, inside racks too, and
+  shows its main controls in a console column. The rest (detection mode, lookahead,
+  sidechain) stays in Live's own device.
+features:
+  - Threshold, ratio, attack, release, knee and dry/wet
+  - Auto release and makeup switches, and the output gain
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

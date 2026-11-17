@@ -1,0 +1,17 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Channel EQ
+type: native
+summary: Live's console-style three-band EQ, in a console column.
+category: EQ
+live_device: Channel EQ
+description: >
+  Live's built-in Channel EQ, a simple three-band EQ in the style of a mixing console, with
+  a high-pass filter. PoormansConsole shows all of its controls in a console column.
+features:
+  - High and low gain, mid gain with a sweepable mid frequency
+  - High-pass filter switch (HPF) and output gain
+  - ON switches the device; the EQ section dims while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

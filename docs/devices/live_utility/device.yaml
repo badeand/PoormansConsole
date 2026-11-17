@@ -1,0 +1,17 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Utility
+type: native
+summary: Live's Utility (gain, width, pan, mono, phase) in a console column.
+category: Utility
+live_device: Utility
+description: >
+  Live's built-in Utility. PoormansConsole shows its gain, stereo width, balance, mono and
+  phase switches in a console column, so trims and phase flips sit next to the strips.
+features:
+  - Gain, stereo width and balance (PAN)
+  - MONO, and phase invert for the left and right channels (Ø L, Ø R)
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

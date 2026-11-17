@@ -1,0 +1,18 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Echo
+type: native
+summary: Live's Echo delay, with time, feedback, reverb and mix in a console column.
+category: Delay
+live_device: Echo
+description: >
+  Live's built-in Echo. PoormansConsole shows the left delay time (synced, in 16ths),
+  feedback, reverb level and dry/wet in a console column. Modulation, character and the
+  filter stay in Live's own device.
+features:
+  - Delay time (left channel, synced 16ths) and feedback
+  - Reverb level and dry/wet
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

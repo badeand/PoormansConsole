@@ -86,10 +86,11 @@ def write_amxd(path, patcher, embed, code_dir, devtype=AUDIO_EFFECT):
 
 
 def device_params(maxpat_path):
-    """{parameter_longname: {min, max, exp, enum, type, visible}} of every parameter in a device
-    patcher, so a console profile can follow the device's own knob tapers. visible = False for
-    'Stored Only'/'Hidden' parameters: the Live API doesn't list those. short = the
-    parameter_shortname, which is what the Live API reports as DeviceParameter 'name'."""
+    """{parameter_longname: {min, max, exp, enum, type, visible, short, initial}} of every
+    parameter in a device patcher, so a console profile can follow the device's own knob
+    tapers. visible = False for 'Stored Only'/'Hidden' parameters: the Live API doesn't list
+    those. short = the parameter_shortname, which is what the Live API reports as
+    DeviceParameter 'name'. initial = the value a new instance starts with."""
     d = json.load(open(maxpat_path, encoding="utf-8"))
     out = {}
     for b in d["patcher"]["boxes"]:
@@ -102,5 +103,6 @@ def device_params(maxpat_path):
             "exp": v.get("parameter_exponent", 1.0), "type": v.get("parameter_type", 0),
             "enum": v.get("parameter_enum"),
             "short": v.get("parameter_shortname") or v["parameter_longname"],
+            "initial": (v.get("parameter_initial") or [v.get("parameter_mmin", 0)])[0],
             "visible": not v.get("parameter_invisible", 0)}
     return out

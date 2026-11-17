@@ -145,6 +145,11 @@ python3 PoormansConsole/other/build_console.py  # writes dist/PoormansConsole/Po
 Edit `other/pmc_console_template.js`, not `code/pmc_console.js`. The `.amxd` writer is
 shared in `shared/m4l.py`, and the VST3 strips' builder in `shared/strip.py`.
 
+The device catalogue, [`docs/devices/`](../docs/devices/README.md), has a page for every
+profile, with pictures of the device and its console column rendered from these sources.
+Rebuild it after the console with `python3 scripts/build_catalogue.py` (needs `node` and
+`rsvg-convert`). Each device's metadata is `docs/devices/<profile id>/device.yaml`.
+
 ## Notes
 - Live API ids are only valid for the current session. The console never saves them and
   rescans on load. Each strip re-reads its own id every 2 s, so a strip that moves to

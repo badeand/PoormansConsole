@@ -1,0 +1,28 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: SSL4KG
+type: wrapper
+summary: The SSL 4K G channel strip in a ClassicStrip panel, with the plug-in's own GR meter.
+category: Channel strip
+plugin: SSL 4K G
+vendor: Solid State Logic
+description: >
+  A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst3host~
+  external, with a panel in the ClassicStrip style: input, filters, a 4-band EQ with E/G
+  colour, the compressor and gate, and output, all on one 802 px panel.
+  The dials use the plug-in's real units and tapers, and the GR meter shows the gain
+  reduction the plug-in itself reports (compressor and gate together).
+features:
+  - "Input trim, mic gain, polarity and PRE; HPF and LPF with FLT IN"
+  - "4-band EQ (LF, LMF and HMF with Q, HF), BELL switches, EQ IN, E/G-TYPE and DYN PRE"
+  - "Compressor (ratio, threshold, release, mix, fast attack, auto make-up) and gate/expander (range, threshold, release, EXP, fast attack)"
+  - "Output trim and the ANALOG (VCA) switch"
+  - "GR meter fed by the plug-in through IGainReductionInfo; the bottom LED shows DYN IN"
+  - "EDIT opens the SSL editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "SSL 4K G VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: SSL4KG README (parameter map, rebuilding)
+    path: wrappers/SSL4KG/README.md

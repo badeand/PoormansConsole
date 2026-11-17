@@ -1,0 +1,18 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Glue Compressor
+type: native
+summary: Live's bus compressor, with its main controls in a console column.
+category: Bus compressor
+live_device: Glue Compressor
+description: >
+  Live's built-in Glue Compressor, modelled on a classic console bus compressor.
+  PoormansConsole finds it on any track, inside racks too, and shows its main controls in
+  a console column. The rest (sidechain, oversampling) stays in Live's own device.
+features:
+  - Threshold, ratio, attack, release, range and dry/wet
+  - Soft clip switch (CLIP) and makeup gain
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

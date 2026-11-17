@@ -1,0 +1,18 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Saturator
+type: native
+summary: Live's Saturator, with drive, curve type, output and mix in a console column.
+category: Saturation
+live_device: Saturator
+description: >
+  Live's built-in Saturator. PoormansConsole shows drive, the saturation curve type,
+  output and dry/wet in a console column. The waveshaper settings and the colour filter
+  stay in Live's own device.
+features:
+  - Drive and saturation type
+  - Output and dry/wet
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

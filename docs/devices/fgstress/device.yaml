@@ -1,0 +1,27 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: FGStress
+type: wrapper
+summary: Slate Digital's Distressor-style VM FG-Stress compressor in a ClassicStrip panel.
+category: Compressor
+plugin: VM FG-Stress
+vendor: Slate Digital
+description: >
+  A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's
+  Distressor-style compressor, inside the vst3host~ external, with a panel in the
+  ClassicStrip style: the same knob painter and LED gain-reduction meter as SSL4KG.
+  The GR meter shows the gain reduction the plug-in itself reports.
+features:
+  - "INPUT and OUTPUT on the plug-in's 0-10.5 scale, plus input and output gain in dB"
+  - "Attack, release, mix and a stepped RATIO (1:1 to 20:1, 10:1 Opto and Nuke)"
+  - "Detector HP, Detector Peak and Stereo Link switches"
+  - "DIST (off, Dist 2, Dist 3) and AUDIO HP"
+  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the FG-Stress editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "VM FG-Stress VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: FGStress README (parameter map, rebuilding)
+    path: wrappers/FGStress/README.md
