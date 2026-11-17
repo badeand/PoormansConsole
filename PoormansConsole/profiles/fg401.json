@@ -1,0 +1,29 @@
+{
+ "id": "fg401",
+ "label": "FG-401",
+ "match": ["Transformer", "Circuit"],
+ "source": "../wrappers/FG401/patchers/FG401.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#d01e1e", "section": "#bc1a1a", "border": "#8e1212",
+            "text": "#f6ead2", "dim": "#f2cbb6", "tick": "#f6ead2"},
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
+   [{"knob": "Threshold", "label": "THRESH", "cap": "black"},
+    {"knob": "Input Gain", "label": "IN dB", "cap": "black"}]
+  ]},
+  {"name": "COMP", "rows": [
+   [{"knob": "Attack", "label": "ATTACK", "cap": "black"},
+    {"knob": "Release", "label": "RELEASE", "cap": "black"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "black"},
+    {"knob": "Mix", "label": "MIX", "cap": "black"}],
+   [{"button": "Transformer", "label": "XFMR", "led": "amber"},
+    {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Make-Up Gain", "label": "MAKEUP", "cap": "black"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "black"}]
+  ]}
+ ]
+}

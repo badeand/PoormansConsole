@@ -1,0 +1,28 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: FG401
+type: wrapper
+summary: Slate Digital's VM FG-401 VCA compressor in a red Live panel.
+category: Compressor
+plugin: VM FG-401
+vendor: Slate Digital
+description: >
+  A Max for Live audio effect that hosts the licensed VM FG-401 VST3, Slate Digital's
+  VCA compressor, inside the vst3host~ external, with a console-style panel on the
+  plug-in's red faceplate. PoormansConsole draws its column in the same colours. The GR
+  meter shows the gain reduction the plug-in itself reports.
+features:
+  - "Threshold, ratio (1:1 to 10:1) and make-up gain"
+  - "Attack and release in six steps each, fast to slow"
+  - "MIX for parallel compression"
+  - "Transformer and Circuit 1/2 switches"
+  - "Input and output gain in dB"
+  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the FG-401 editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "VM FG-401 VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: FG401 README (parameter map, rebuilding)
+    path: wrappers/FG401/README.md
