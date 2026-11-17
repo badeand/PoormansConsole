@@ -24,15 +24,19 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
+import json  # noqa: E402
 from strip import Strip, load_params, rgba  # noqa: E402
 
-# FG-2A faceplate: light grey-green (issue #21), so dark ink instead of the ClassicStrip palette.
-BG = rgba("#c0c5c2")
-SECTION = rgba("#b5bbb7")
-SECTION_BORDER = rgba("#8e9591")
-TEXT = rgba("#1c1e1f")
-TEXT_DIM = rgba("#454a47")
-TICK = rgba("#2b2d2e", 0.85)
+# FG-2A faceplate: light grey-green with dark ink (issue #21). The palette lives in the console
+# profile, so PoormansConsole draws this device's block in the same colours.
+PROFILE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "PoormansConsole", "profiles", "fg2a.json")
+COLORS = json.load(open(PROFILE, encoding="utf-8"))["colors"]
+BG = rgba(COLORS["bg"])
+SECTION = rgba(COLORS["section"])
+SECTION_BORDER = rgba(COLORS["border"])
+TEXT = rgba(COLORS["text"])
+TEXT_DIM = rgba(COLORS["dim"])
+TICK = rgba(COLORS["tick"], 0.85)
 
 # The bundle sits in a vendor subfolder, so vst3host~ gets the full path.
 PLUGIN_NAME = "/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3"

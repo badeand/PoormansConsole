@@ -4,6 +4,8 @@
  "match": ["Peak Reduction", "High Frequency Filter"],
  "source": "../wrappers/FG2A/patchers/FG2A.maxpat",
  "meter": "gr",
+ "colors": {"bg": "#c0c5c2", "section": "#b5bbb7", "border": "#8e9591",
+            "text": "#1c1e1f", "dim": "#454a47", "tick": "#2b2d2e"},
  "sections": [
   {"name": "INPUT", "rows": [
    [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"},

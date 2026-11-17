@@ -66,7 +66,8 @@ var C = {
 	text: hex("#e8e6df"), dim: hex("#a9a8a2"), head: hex("#2b2e31"), headSel: hex("#474d55"),
 	btnOff: hex("#1f2124"), btnBorder: hex("#5a5f66"), popup: hex("#111214", 0.92),
 	well: hex("#0d0e0f"), slot: hex("#060607"), thumb: hex("#d9d7cf"),
-	vuGreen: hex("#3ccf5f"), vuAmber: hex("#e8b51e"), vuRed: hex("#f0362c")
+	vuGreen: hex("#3ccf5f"), vuAmber: hex("#e8b51e"), vuRed: hex("#f0362c"),
+	tick: hex("#e0e0db", 0.7)
 };
 var CAP = {
 	red: hex("#c42a2a"), green: hex("#2e8a45"), blue: hex("#2c5fb0"), black: hex("#1d1d1f"),
@@ -119,6 +120,19 @@ function layoutProfile(pr) {
 	pr.height = y;
 }
 for (var _i = 0; _i < PROFILES.length; _i++) layoutProfile(PROFILES[_i]);
+
+// A device block's colours: the console palette, or the profile's own ("colors", hex), e.g.
+// FG2A's light faceplate. bg = null: no block background (the column shows through).
+function palette(cols) {
+	cols = cols || {};
+	function pick(k, dflt, a) { return cols[k] ? hex(cols[k], a) : dflt; }
+	return {
+		bg: pick("bg", null), section: pick("section", C.section), border: pick("border", C.border),
+		text: pick("text", C.text), dim: pick("dim", C.dim), tick: pick("tick", C.tick, 0.7)
+	};
+}
+var DEFAULT_PAL = palette(null);
+for (_i = 0; _i < PROFILES.length; _i++) PROFILES[_i].pal = palette(PROFILES[_i].colors);
 
 // native Live devices: class_name -> profile
 var NATIVE = {};
@@ -854,10 +868,11 @@ function fitText(s, maxw, size) {
 	return s + "..";
 }
 
-function drawKnob(cx, cy, d, n, cap, alpha) {
+function drawKnob(cx, cy, d, n, cap, alpha, tick) {
 	var R = d / 2, i, a, r0, deg = Math.PI / 180;
+	tick = tick || C.tick;
 	mgraphics.set_line_width(1);
-	mgraphics.set_source_rgba(0.88, 0.88, 0.86, 0.7 * alpha);
+	rgba(tick, tick[3] * alpha);
 	for (i = 0; i <= 10; i++) {
 		a = (135 + i * 27) * deg;
 		r0 = (i == 0 || i == 5 || i == 10) ? R - 3.5 : R - 2;
@@ -899,8 +914,8 @@ function drawButton(x, y, w, h, on, label, led, alpha) {
 	textC(label, x + w / 2, y + h - 4, 7.5, on ? [0.07, 0.07, 0.07, a] : [C.dim[0], C.dim[1], C.dim[2], C.dim[3] * a]);
 }
 
-function drawMeter(x, y, w, gr, label) {
-	textC(label, x + 11, y + 10, 7.5, C.text);
+function drawMeter(x, y, w, gr, label, ink) {
+	textC(label, x + 11, y + 10, 7.5, ink || C.text);
 	var lx = x + 22, n = GR_STEPS.length, pitch = (w - 28) / n;
 	for (var i = 0; i < n; i++) {
 		var on = gr >= GR_STEPS[i] - 0.25, red = GR_STEPS[i] >= 10;
@@ -1008,15 +1023,16 @@ function drawFader(x0, oy, cell, p) {
 	textC(p.txt, cx, oy + cell.y + cell.h + 11, 8, C.text);
 }
 
-function drawSection(x0, y, h, name) {
-	rgba(C.section);
+function drawSection(x0, y, h, name, pal) {
+	pal = pal || DEFAULT_PAL;
+	rgba(pal.section);
 	mgraphics.rectangle_rounded(x0 + 2, y, STRIP_W - 4, h, 6, 6);
 	mgraphics.fill();
-	rgba(C.border);
+	rgba(pal.border);
 	mgraphics.set_line_width(1);
 	mgraphics.rectangle_rounded(x0 + 2.5, y + 0.5, STRIP_W - 5, h - 1, 6, 6);
 	mgraphics.stroke();
-	textC(name, x0 + STRIP_W / 2, y + 10, 7.5, C.text);
+	textC(name, x0 + STRIP_W / 2, y + 10, 7.5, pal.text);
 }
 
 function drawMix(x0, tr) {
@@ -1063,10 +1079,17 @@ function drawColumn(i) {
 
 // one device block at st.y; num = its position in the chain (0 = only device on the track)
 function drawStrip(st, x0, num) {
-	var pr = st.prof, oy = st.y, s, c;
+	var pr = st.prof, oy = st.y, s, c, pal = pr.pal || DEFAULT_PAL;
+	var fold = !!folded[st.dev];
+
+	// the device's own background behind its title bar and sections (unfolded only)
+	if (pal.bg && !fold) {
+		rgba(pal.bg);
+		mgraphics.rectangle_rounded(x0 + 1, oy, STRIP_W - 2, pr.height - PAD + 2, 6, 6);
+		mgraphics.fill();
+	}
 
 	// device title bar: fold triangle (like Live's), chain position, device type, edit wrench
-	var fold = !!folded[st.dev];
 	rgba(C.head);
 	mgraphics.rectangle_rounded(x0 + 2, oy, STRIP_W - 4, DEV_H, 4, 4);
 	mgraphics.fill();
@@ -1086,7 +1109,7 @@ function drawStrip(st, x0, num) {
 
 	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
-		drawSection(x0, oy + sec.y, sec.h, sec.name);
+		drawSection(x0, oy + sec.y, sec.h, sec.name, pal);
 	}
 
 	for (c = 0; c < pr.cells.length; c++) {
@@ -1094,14 +1117,14 @@ function drawStrip(st, x0, num) {
 		var act = active(st, cell);
 		var live = act && (!cell.sec.enable || isOn(st, cell.sec.enable));
 		if (cell.kind == "meter") {
-			drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label);
+			drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label, pal.text);
 			continue;
 		}
 		var p = st.p[cell.param];
 		if (cell.kind == "knob") {
-			textC(cell.label, cx, cy + 9, 7, live ? C.dim : [C.dim[0], C.dim[1], C.dim[2], 0.5], false);
+			textC(cell.label, cx, cy + 9, 7, live ? pal.dim : [pal.dim[0], pal.dim[1], pal.dim[2], 0.5], false);
 			drawKnob(cx, cy + 12 + KNOB_D / 2, KNOB_D, p ? toPos(p, p.value) : 0,
-				CAP[cell.cap] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2);
+				CAP[cell.cap] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2, pal.tick);
 		} else {
 			var on = p && p.value >= 0.5;
 			drawButton(x0 + cell.x + 3, cy + 3, cell.w - 6, 14, on,

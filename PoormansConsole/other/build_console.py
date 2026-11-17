@@ -18,7 +18,7 @@ here instead of silently disappearing from the console.
 Usage: python3 other/build_console.py
   writes dist/PoormansConsole/PoormansConsole.amxd (frozen), code/pmc_console.js, patchers/PoormansConsole.maxpat
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -44,9 +44,17 @@ TEXT, TEXT_DIM = rgba("#e8e6df"), rgba("#a9a8a2")
 # console observes it for every device and deactivates the device's controls while it's off.
 POWER = "Device On"
 
+# A profile may give its device block its own colours ("colors"), e.g. the FG2A wrapper's
+# light faceplate. Any key left out keeps the console's dark palette.
+COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
+
 profiles = []
 for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     pr = json.load(open(path, encoding="utf-8"))
+    for k, v in pr.get("colors", {}).items():
+        if k not in COLOR_KEYS or not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+            sys.exit("%s: colors.%s = %r (keys %s, values #rrggbb)"
+                     % (os.path.basename(path), k, v, ", ".join(sorted(COLOR_KEYS))))
     if pr.get("native"):
         # Native Live device: matched by class_name, written with the names the Live API
         # reports. There's no patcher to check them against: the console posts the device's
