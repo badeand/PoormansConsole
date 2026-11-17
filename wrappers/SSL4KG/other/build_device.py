@@ -23,15 +23,26 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
-from strip import (Strip, load_params, raw_table, simplify, norm_to_phys, rgba,  # noqa: E402
-                   BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM)
+import json  # noqa: E402
+from strip import Strip, load_params, raw_table, simplify, norm_to_phys, rgba  # noqa: E402
+
+# SSL 4K G faceplate: mid grey (issue #22). The palette lives in the console profile, so
+# PoormansConsole draws this device's block in the same colours.
+PROFILE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "PoormansConsole", "profiles", "ssl4kg.json")
+COLORS = json.load(open(PROFILE, encoding="utf-8"))["colors"]
+BG = rgba(COLORS["bg"])
+SECTION = rgba(COLORS["section"])
+SECTION_BORDER = rgba(COLORS["border"])
+TEXT = rgba(COLORS["text"])
+TEXT_DIM = rgba(COLORS["dim"])
+TICK = rgba(COLORS["tick"], 0.85)
 
 PLUGIN_NAME = "SSL 4K G"
 PARAMS = load_params(os.path.join(HERE, "ssl4kg_params.json"))
 
 DEVICE_W, DEVICE_H = 668, 169
 
-s = Strip(PARAMS)
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK)
 panel, comment, dial = s.panel, s.comment, s.dial
 ssl_dial, ssl_button = s.plugin_dial, s.plugin_button
 

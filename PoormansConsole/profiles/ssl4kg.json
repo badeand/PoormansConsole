@@ -4,6 +4,8 @@
  "match": ["Input Trim", "Mic Gain", "Comp Threshold", "Dynamics In", "Analogue VCA", "EQ Type"],
  "source": "../wrappers/SSL4KG/patchers/SSL4KG.maxpat",
  "meter": "gr",
+ "colors": {"bg": "#575757", "section": "#626262", "border": "#7a7a7a",
+            "text": "#f0eee8", "dim": "#d0cec8", "tick": "#e0e0db"},
  "sections": [
   {"name": "INPUT", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
