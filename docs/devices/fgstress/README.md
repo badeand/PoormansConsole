@@ -2,7 +2,7 @@
 
 # FGStress
 
-Slate Digital's Distressor-style VM FG-Stress compressor in a ClassicStrip panel.
+Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel.
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@ Slate Digital's Distressor-style VM FG-Stress compressor in a ClassicStrip panel
 | Device file | [`dist/PoormansConsole/FGStress.amxd`](../../../dist/PoormansConsole/FGStress.amxd) |
 | Console profile | [`PoormansConsole/profiles/fgstress.json`](../../../PoormansConsole/profiles/fgstress.json) |
 
-A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's Distressor-style compressor, inside the vst3host~ external, with a panel in the ClassicStrip style: the same knob painter and LED gain-reduction meter as SSL4KG. The GR meter shows the gain reduction the plug-in itself reports.
+A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's Distressor-style compressor, inside the vst3host~ external, with a console-style panel: the same knobs and LED gain-reduction meter as SSL4KG. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
 

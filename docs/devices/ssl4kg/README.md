@@ -2,7 +2,7 @@
 
 # SSL4KG
 
-The SSL 4K G channel strip in a ClassicStrip panel, with the plug-in's own GR meter.
+The SSL 4K G channel strip in a Live panel, with the plug-in's own GR meter.
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@ The SSL 4K G channel strip in a ClassicStrip panel, with the plug-in's own GR me
 | Device file | [`dist/PoormansConsole/SSL4KG.amxd`](../../../dist/PoormansConsole/SSL4KG.amxd) |
 | Console profile | [`PoormansConsole/profiles/ssl4kg.json`](../../../PoormansConsole/profiles/ssl4kg.json) |
 
-A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst3host~ external, with a panel in the ClassicStrip style: input, filters, a 4-band EQ with E/G colour, the compressor and gate, and output, all on one 802 px panel. The dials use the plug-in's real units and tapers, and the GR meter shows the gain reduction the plug-in itself reports (compressor and gate together).
+A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst3host~ external, with a console-style panel: input, filters, a 4-band EQ with E/G colour, the compressor and gate, and output, all on one 802 px panel. The dials use the plug-in's real units and tapers, and the GR meter shows the gain reduction the plug-in itself reports (compressor and gate together).
 
 ## In Live
 

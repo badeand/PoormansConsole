@@ -1,14 +1,14 @@
 # Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
 name: FG2A
 type: wrapper
-summary: Slate Digital's LA-2A-style VM FG-2A optical leveler in a light ClassicStrip panel.
+summary: Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel.
 category: Compressor
 plugin: VM FG-2A
 vendor: Slate Digital
 description: >
   A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital's
-  LA-2A-style optical leveler, inside the vst3host~ external, with a panel in the
-  ClassicStrip style on a light faceplate. PoormansConsole draws its column in the same
+  LA-2A-style optical leveler, inside the vst3host~ external, with a console-style
+  panel on a light faceplate. PoormansConsole draws its column in the same
   colours. The GR meter shows the gain reduction the plug-in itself reports.
 features:
   - "Peak reduction and gain, the two leveler controls"

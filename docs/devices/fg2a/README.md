@@ -2,7 +2,7 @@
 
 # FG2A
 
-Slate Digital's LA-2A-style VM FG-2A optical leveler in a light ClassicStrip panel.
+Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel.
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@ Slate Digital's LA-2A-style VM FG-2A optical leveler in a light ClassicStrip pan
 | Device file | [`dist/PoormansConsole/FG2A.amxd`](../../../dist/PoormansConsole/FG2A.amxd) |
 | Console profile | [`PoormansConsole/profiles/fg2a.json`](../../../PoormansConsole/profiles/fg2a.json) |
 
-A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital's LA-2A-style optical leveler, inside the vst3host~ external, with a panel in the ClassicStrip style on a light faceplate. PoormansConsole draws its column in the same colours. The GR meter shows the gain reduction the plug-in itself reports.
+A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital's LA-2A-style optical leveler, inside the vst3host~ external, with a console-style panel on a light faceplate. PoormansConsole draws its column in the same colours. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
 

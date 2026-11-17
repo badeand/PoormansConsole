@@ -10,9 +10,9 @@ All built devices are in `dist/PoormansConsole/`. Add that folder to Live's brow
 
 | Device | Plug-in | Category | Summary |
 |---|---|---|---|
-| [FG2A](fg2a/README.md) | VM FG-2A (Slate Digital) | Compressor | Slate Digital's LA-2A-style VM FG-2A optical leveler in a light ClassicStrip panel. |
-| [FGStress](fgstress/README.md) | VM FG-Stress (Slate Digital) | Compressor | Slate Digital's Distressor-style VM FG-Stress compressor in a ClassicStrip panel. |
-| [SSL4KG](ssl4kg/README.md) | SSL 4K G (Solid State Logic) | Channel strip | The SSL 4K G channel strip in a ClassicStrip panel, with the plug-in's own GR meter. |
+| [FG2A](fg2a/README.md) | VM FG-2A (Slate Digital) | Compressor | Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel. |
+| [FGStress](fgstress/README.md) | VM FG-Stress (Slate Digital) | Compressor | Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel. |
+| [SSL4KG](ssl4kg/README.md) | SSL 4K G (Solid State Logic) | Channel strip | The SSL 4K G channel strip in a Live panel, with the plug-in's own GR meter. |
 
 ## Native Live devices
 
