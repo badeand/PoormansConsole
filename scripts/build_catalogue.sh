@@ -1,0 +1,2 @@
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+python3 scripts/build_catalogue.py
