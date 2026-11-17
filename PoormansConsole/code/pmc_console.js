@@ -27,10 +27,10 @@
 //        and the remote, except an ON button for "Device On" itself
 //        click a track header = select the track
 //        click a device title bar = fold the device to its title bar, or unfold it (and select
-//        the track)
-//        double-click a device title bar (or the track header, on a one-device track) = open
-//        the plug-in editor (native Live devices: show the device in Device View); the fold
-//        state stays as it was before the double-click
+//        the track); a double-click on it leaves the fold state as it was
+//        click the wrench at the right of a device title bar (or double-click the track header,
+//        on a one-device track) = open the plug-in editor (native Live devices: show the
+//        device in Device View)
 
 inlets = 1;
 outlets = 1;
@@ -48,6 +48,7 @@ var STRIP_W = 84, COL_W = 42, PAD = 4, HEAD_H = 40, SEC_HEAD = 13;
 var DEV_H = 15;                      // device title bar at the top of each device block
 var FOLD_H = DEV_H + PAD;            // a folded device block: its title bar only
 var DBL_MS = 400;                    // a second title click this soon is part of a double-click
+var WRENCH_W = 18;                   // the edit button at the right end of a device title bar
 var ROW_H = { knob: 46, button: 20, meter: 20 };
 var KNOB_D = 28;
 var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
@@ -143,7 +144,7 @@ var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y, 
 var cols = [];          // one per track: {track, strips (processing order), h}
 var byDev = {};         // device id -> strip
 var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
-var lastTitle = null;   // last title-bar click {dev, before (fold state), t}, for double-clicks
+var lastTitle = null;   // last title-bar click {dev, edit, before (fold state), t}, for double-clicks
 var observers = [];     // the observer pool entries in use since the last rescan
 var selTrack = 0;
 var scanned = 0, ready = 0;
@@ -408,12 +409,20 @@ function setFold(dev, on) {
 	fitBox();
 }
 
-// a click on a device title bar folds or unfolds it, except the second click of a double-click
-function titleClick(st) {
+// a click on a device title bar folds or unfolds it, or on its wrench opens the device's editor;
+// the second click of a double-click does neither
+function titleClick(st, edit) {
 	var now = Date.now();
-	if (lastTitle && lastTitle.dev == st.dev && now - lastTitle.t < DBL_MS) return;
-	lastTitle = { dev: st.dev, before: !!folded[st.dev], t: now };
-	setFold(st.dev, !folded[st.dev]);
+	if (lastTitle && lastTitle.dev == st.dev && lastTitle.edit == edit && now - lastTitle.t < DBL_MS) return;
+	lastTitle = { dev: st.dev, edit: edit, before: !!folded[st.dev], t: now };
+	if (edit) openEditor(st);
+	else setFold(st.dev, !folded[st.dev]);
+}
+
+// the plug-in's editor window; a native Live device has none, so show it in Device View
+function openEditor(st) {
+	if (st.prof.native) selectDevice(st.track.id, st.dev);
+	else messnamed("pmc_cmd", "editor", st.dev);
 }
 
 function watchTrack(tr) {
@@ -1057,7 +1066,7 @@ function drawColumn(i) {
 function drawStrip(st, x0, num) {
 	var pr = st.prof, oy = st.y, s, c;
 
-	// device title bar: fold triangle (like Live's), chain position and device type
+	// device title bar: fold triangle (like Live's), chain position, device type, edit wrench
 	var fold = !!folded[st.dev];
 	rgba(C.head);
 	mgraphics.rectangle_rounded(x0 + 2, oy, STRIP_W - 4, DEV_H, 4, 4);
@@ -1071,8 +1080,9 @@ function drawStrip(st, x0, num) {
 	}
 	mgraphics.close_path();
 	mgraphics.fill();
+	drawWrench(x0 + STRIP_W - 2 - WRENCH_W / 2, ty);
 	var title = (num ? num + "  " : "") + pr.label;
-	textC(fitText(title, STRIP_W - 26, 8), x0 + STRIP_W / 2 + 4, oy + DEV_H - 4, 8, C.dim);
+	textC(fitText(title, STRIP_W - 18 - WRENCH_W, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 	if (fold) return;
 
 	for (s = 0; s < pr.sections.length; s++) {
@@ -1099,6 +1109,20 @@ function drawStrip(st, x0, num) {
 				(!on && cell.off) ? cell.off : cell.label, cell.led, act ? 1 : 0.45);
 		}
 	}
+}
+
+// a wrench centred on (x, y): a diagonal handle and an open-ended head, top right
+function drawWrench(x, y) {
+	rgba(C.dim);
+	mgraphics.set_line_width(2);
+	mgraphics.move_to(x - 4, y + 4);
+	mgraphics.line_to(x + 1, y - 1);
+	mgraphics.stroke();
+	mgraphics.ellipse(x - 0.2, y - 5.8, 6, 6);
+	mgraphics.fill();
+	rgba(C.head);          // the jaw: cut the head open towards the top right
+	mgraphics.ellipse(x + 2.2, y - 6.4, 3.2, 3.2);
+	mgraphics.fill();
 }
 
 function drawPopup() {
@@ -1138,7 +1162,8 @@ function hitCells(cells, st, i, oy, lx, ly) {
 	return null;
 }
 
-// -> {st, i (column), head: 1, dev: 1 (a device title bar)} or {st, i, cell, oy (cell y offset)}
+// -> {st, i (column), head: 1, dev: 1 (a device title bar), edit: 1 (its wrench)}
+//    or {st, i, cell, oy (cell y offset)}
 function hit(x, y) {
 	var i = Math.floor((x - PAD) / STRIP_W);
 	if (i < 0 || i >= cols.length) return null;
@@ -1148,7 +1173,7 @@ function hit(x, y) {
 	for (var s = 0; s < col.strips.length; s++) {
 		var st = col.strips[s];
 		if (y < st.y || y >= st.y + st.h) continue;
-		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1 };
+		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
 		if (folded[st.dev]) return null;
 		return hitCells(st.prof.cells, st, i, st.y, lx, y - st.y);
 	}
@@ -1159,7 +1184,7 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
-		if (h.dev) titleClick(h.st);
+		if (h.dev) titleClick(h.st, h.edit);
 		selectTrack(h.st.track.id);
 		return;
 	}
@@ -1194,13 +1219,14 @@ function ondblclick(x, y) {
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
+		if (h.dev) {
+			// a double-click on the title bar does nothing: undo the fold its first click did
+			if (!h.edit && lastTitle && lastTitle.dev == h.st.dev && !lastTitle.edit)
+				setFold(h.st.dev, lastTitle.before);
+			return;
+		}
 		// the track header opens the device only when it's the track's only one
-		if (!h.dev && cols[h.i].strips.length > 1) return;
-		// a double-click opens the device; undo the fold its first click did
-		if (h.dev && lastTitle && lastTitle.dev == h.st.dev) setFold(h.st.dev, lastTitle.before);
-		lastTitle = null;
-		if (h.st.prof.native) selectDevice(h.st.track.id, h.st.dev);   // no editor: show it in Device View
-		else messnamed("pmc_cmd", "editor", h.st.dev);
+		if (cols[h.i].strips.length == 1) openEditor(h.st);
 		return;
 	}
 	if (h.cell.kind != "knob" && h.cell.kind != "fader") return;
