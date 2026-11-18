@@ -30,7 +30,7 @@ One console column: the track header and meter, the device, and the track's MIX 
 - Attack and release in the plug-in's steps, with AUTO release
 - Ratio from 1.5:1 to 20:1, plus the X setting
 - Sidechain high-pass filter, off or 20 to 185 Hz
-- MIX for parallel compression and an IN switch for the compressor
+- MIX for parallel compression
 - Needle GR meter from 0 to 20 dB, fed by the plug-in through IGainReductionInfo
 - EDIT opens the plug-in's editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
@@ -48,7 +48,6 @@ What the console column shows, from the profile. Parameters are the strip's para
 | Section | Control | Type | Parameter |
 |---|---|---|---|
 | COMP | ON | button | `Device On` |
-| COMP | IN | button | `Bus Comp In` |
 | COMP | THRESH | knob | `Threshold` |
 | COMP | MAKEUP | knob | `Makeup` |
 | COMP | ATTACK | knob | `Attack` |

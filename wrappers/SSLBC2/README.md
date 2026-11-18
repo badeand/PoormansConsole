@@ -40,9 +40,8 @@ embedded, so it must be installed as described above.
 | RATIO (Ratio) | 1.5:1, 2:1, 3:1, 4:1, 10:1, 20:1, X | 6 |
 | S/C HPF (Bus SC HPF) | off at the lowest position, then 20.8 to 185 Hz | 7 |
 | MIX (Mix) | 0 to 100 % | 8 |
-| IN (Bus Comp In) | on = Comp Bypass off | 10, inverted |
 
-**EDIT** opens the plug-in's editor. External S/C, Oversampling and Mix Lock are set there,
+**EDIT** opens the plug-in's editor. IN, External S/C, Oversampling and Mix Lock are set there,
 and are saved with the Live Set through the `pattr` blob. Changes made in the editor to
 panel parameters move the panel controls.
 
@@ -72,7 +71,7 @@ Turning it on in the editor puts this track that many samples behind the others.
 
 ## Notes
 - The needle covers 0 to 20 dB at 5 degrees per dB, as in the editor, and follows GR with a
-  70 ms lag. Its backlight dims while IN is off.
+  70 ms lag. Its backlight dims while IN is off in the editor.
 - GR is negative dB, polled every 30 ms (`@grinterval`). The meter ignores the sign.
 - `sslbc2_map.js` ignores the plug-in's echo of a parameter for 300 ms after the panel sends
   it, so knobs don't jump back while you drag.

@@ -83,10 +83,6 @@ s.plugin_dial("S/C HPF", CX[1], R2_LBL, R2_KNOB, K, "ScHpf", P_HPF, "Bus SC HPF"
 s.plugin_dial("MIX", CX[2], R2_LBL, R2_KNOB, K, "Mix", P_MIX, "Mix", "Mix", "custom", CAP,
               units="%0.0f %%", lblcol=TEXT, bold=True)
 
-# IN is the plug-in's Comp Bypass inverted
-s.spec_for("CompIn", P_BYPASS, invert=1)
-s.button("CompIn", "Bus Comp In", [146, 113, 42, 22], "IN", "IN", init=1, led="amber")
-
 grm = s.gr_meter(host, mapper, [199, 6, 138, 84])
 ed = s.editor_button([201, 100, 50, 16])
 comment("BUS COMP 2", [197, 121, 112, 11], size=8.0, color=TEXT, just=0, varname="status")

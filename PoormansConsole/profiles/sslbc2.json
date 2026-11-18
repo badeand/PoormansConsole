@@ -1,15 +1,14 @@
 {
  "id": "sslbc2",
  "label": "BUS COMP",
- "match": ["Bus SC HPF", "Bus Comp In"],
+ "match": ["Bus SC HPF", "Makeup"],
  "source": "../wrappers/SSLBC2/patchers/SSLBC2.maxpat",
  "meter": "gr",
  "colors": {"bg": "#1a1a1a", "section": "#3f3d3d", "border": "#544f4e",
             "text": "#e8e6df", "dim": "#c4c2bd", "tick": "#d8d6d0"},
  "sections": [
   {"name": "COMP", "rows": [
-   [{"button": "Device On", "label": "ON", "led": "red"},
-    {"button": "Bus Comp In", "label": "IN", "led": "amber"}],
+   [{"button": "Device On", "label": "ON", "led": "red"}],
    [{"knob": "Threshold", "label": "THRESH", "cap": "navy"},
     {"knob": "Makeup", "label": "MAKEUP", "cap": "navy"}],
    [{"knob": "Attack", "label": "ATTACK", "cap": "navy"},

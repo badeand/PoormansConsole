@@ -256,9 +256,9 @@ Push/Normal switches, and input and output trims in dB. This wrapper has no GR m
 ![SSLBC2 in Live](../devices/sslbc2/live.png)
 
 Solid State Logic's bus compressor in the colours of its editor: threshold, makeup, attack,
-release (with AUTO), ratio, sidechain high-pass filter, mix and an IN switch. An analog needle
+release (with AUTO), ratio, sidechain high-pass filter and mix. An analog needle
 shows the gain reduction from 0 to 20 dB, on the panel and in the console column, and its
-backlight dims while IN is off. Oversampling stays in the plug-in's editor, because it adds
+backlight dims while IN is off in the plug-in's editor. Oversampling stays in the plug-in's editor, because it adds
 latency that Live doesn't compensate inside a Max for Live device.
 [Every control and its console column →](../devices/sslbc2/README.md)
 
