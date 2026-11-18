@@ -339,6 +339,20 @@ function renderStrip(job) {
 			g.show_text(text);
 			break;
 		}
+		case "live.tab": {
+			const labels = vo.parameter_enum || [], cw = w / (labels.length || 1), size = attr(b, "fontsize", 8);
+			g.select_font_face(attr(b, "fontname", "Arial Bold")); g.set_font_size(size);
+			labels.forEach((s, i) => {
+				const on = i === init;
+				g.set_source_rgba(...attr(b, on ? "bgoncolor" : "bgcolor", [0.12, 0.12, 0.12, 1]));
+				g.rectangle(i * cw, 0, cw, h); g.fill();
+				g.set_source_rgba(...attr(b, "bordercolor", [0.35, 0.35, 0.35, 1])); g.set_line_width(1);
+				g.rectangle(i * cw + 0.5, 0.5, cw - 1, h - 1); g.stroke();
+				g.set_source_rgba(...attr(b, on ? "textoncolor" : "textcolor", [0.8, 0.8, 0.8, 1]));
+				g.move_to(textAt(g, s, i * cw, cw, 1, size), h / 2 + size * 0.36); g.show_text(s);
+			});
+			break;
+		}
 		case "live.text": {
 			const on = b.mode === 1 && init >= 0.5;
 			const size = attr(b, "fontsize", 8);

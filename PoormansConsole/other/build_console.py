@@ -47,15 +47,44 @@ POWER = "Device On"
 # A profile may give its device block its own colours ("colors"), e.g. the FG2A wrapper's
 # light faceplate. Any key left out keeps the console's dark palette.
 COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
+CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange"}
+
+
+def check_colors(path, cols):
+    for k, v in cols.items():
+        if k not in COLOR_KEYS or not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+            sys.exit("%s: colors.%s = %r (keys %s, values #rrggbb)"
+                     % (os.path.basename(path), k, v, ", ".join(sorted(COLOR_KEYS))))
+
+
+def resolve_variants(path, pr, params, used, api):
+    """A strip that hosts several plug-ins has "variants": the enum parameter that selects one
+    and, per enum entry, the label, colours and knob caps the console shows for it."""
+    v = pr["variants"]
+    name = os.path.basename(path)
+    if v["param"] not in used:
+        sys.exit("%s: variants.param %r is not a control in the profile" % (name, v["param"]))
+    labels = [it["label"] for it in v["items"]]
+    if labels != params[v["param"]]["enum"]:
+        sys.exit("%s: variant labels %s differ from %s's entries %s"
+                 % (name, labels, v["param"], params[v["param"]]["enum"]))
+    for it in v["items"]:
+        check_colors(path, it["colors"])
+        caps = it.get("caps", {})
+        bad = sorted(k for k, c in caps.items() if k not in used or c not in CAPS)
+        if bad:
+            sys.exit("%s: variant %s: bad caps for %s" % (name, it["label"], ", ".join(bad)))
+        it["caps"] = {api(k): c for k, c in caps.items()}
+    v["param"] = api(v["param"])
+
 
 profiles = []
 for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     pr = json.load(open(path, encoding="utf-8"))
-    for k, v in pr.get("colors", {}).items():
-        if k not in COLOR_KEYS or not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
-            sys.exit("%s: colors.%s = %r (keys %s, values #rrggbb)"
-                     % (os.path.basename(path), k, v, ", ".join(sorted(COLOR_KEYS))))
+    check_colors(path, pr.get("colors", {}))
     if pr.get("native"):
+        if "variants" in pr:
+            sys.exit("%s: a native profile has no variants" % os.path.basename(path))
         # Native Live device: matched by class_name, written with the names the Live API
         # reports. There's no patcher to check them against: the console posts the device's
         # real parameter names when a profile name isn't found.
@@ -104,6 +133,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
                  % (os.path.basename(path), src, POWER))
     api = lambda ln: ln if ln == POWER else params[ln]["short"]
     pr["match"] = [api(n) for n in pr["match"]]
+    if "variants" in pr:
+        resolve_variants(path, pr, params, used, api)
     exp = {}
     for sec in pr["sections"]:
         if sec.get("enable"):

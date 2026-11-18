@@ -1,0 +1,46 @@
+{
+ "id": "vtc",
+ "label": "Virtual Tube",
+ "match": ["Tube Model", "Saturation"],
+ "source": "../wrappers/VTC/patchers/VTC.maxpat",
+ "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f",
+            "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"},
+ "variants": {
+  "param": "Tube Model",
+  "items": [
+   {"label": "New York",
+    "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f",
+               "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"},
+    "caps": {"Tube Model": "grey", "Saturation": "red", "HP Freq": "green", "Output": "blue",
+             "Mix": "orange", "Input Gain": "grey", "Output Gain": "grey"}},
+   {"label": "London",
+    "colors": {"bg": "#b9b4a1", "section": "#aea996", "border": "#8f8a78",
+               "text": "#1d1b16", "dim": "#3a372e", "tick": "#1d1b16"},
+    "caps": {"Tube Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black",
+             "Mix": "black", "Input Gain": "black", "Output Gain": "black"}},
+   {"label": "Hollywood",
+    "colors": {"bg": "#c5c2bc", "section": "#b9b6b0", "border": "#94918b",
+               "text": "#1b1b1b", "dim": "#3a3a38", "tick": "#1b1b1b"},
+    "caps": {"Tube Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black",
+             "Mix": "black", "Input Gain": "black", "Output Gain": "black"}}
+  ]
+ },
+ "sections": [
+  {"name": "TUBE", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
+   [{"knob": "Tube Model", "label": "MODEL", "cap": "grey"},
+    {"knob": "Saturation", "label": "SAT", "cap": "red"}],
+   [{"button": "Preamp Mode", "label": "PREAMP", "off": "CONSOLE", "led": "amber"},
+    {"button": "Push", "label": "PUSH", "off": "NORMAL", "led": "red"}]
+  ]},
+  {"name": "FILTER", "rows": [
+   [{"knob": "HP Freq", "label": "HP FREQ", "cap": "green"},
+    {"knob": "Mix", "label": "MIX", "cap": "orange"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output", "label": "OUTPUT", "cap": "blue"}],
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+  ]}
+ ]
+}

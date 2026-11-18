@@ -132,7 +132,23 @@ function palette(cols) {
 	};
 }
 var DEFAULT_PAL = palette(null);
-for (_i = 0; _i < PROFILES.length; _i++) PROFILES[_i].pal = palette(PROFILES[_i].colors);
+for (_i = 0; _i < PROFILES.length; _i++) {
+	PROFILES[_i].pal = palette(PROFILES[_i].colors);
+	var _v = PROFILES[_i].variants;
+	for (var _j = 0; _v && _j < _v.items.length; _j++) _v.items[_j].pal = palette(_v.items[_j].colors);
+}
+
+// A strip hosting several plug-ins ("variants"): the entry its selector parameter is on now,
+// which gives the block its label, colours and knob caps. null for every other device.
+function variantOf(st) {
+	var v = st.prof.variants;
+	if (!v) return null;
+	var p = st.p[v.param], i = p ? Math.round(p.value) : 0;
+	return v.items[Math.max(0, Math.min(v.items.length - 1, i))];
+}
+function capOf(variant, param, dflt) {
+	return (variant && variant.caps[param]) || dflt;
+}
 
 // native Live devices: class_name -> profile
 var NATIVE = {};
@@ -723,14 +739,14 @@ function rvalue(name, p) {
 
 function remoteTick() {
 	if (!ready) return;
-	var st = rem.st, i, s, p, pr = st ? st.prof.remote : null;
+	var st = rem.st, i, s, p, pr = st ? st.prof.remote : null, vr = st ? variantOf(st) : null;
 	if (!st) {
 		rtext("mr_title", "Poormans Console");
 		rtext("mr_dev", strips.length ? "select a track with a strip" : "no strips in this set");
 	} else {
 		var col = cols[st.col], n = col ? col.strips.length : 1, k = col ? col.strips.indexOf(st) : 0;
 		rtext("mr_title", st.track.name);
-		rtext("mr_dev", st.prof.label + (n > 1 ? "  (" + (k + 1) + " of " + n + ")" : ""));
+		rtext("mr_dev", (vr ? vr.label : st.prof.label) + (n > 1 ? "  (" + (k + 1) + " of " + n + ")" : ""));
 	}
 	var nk = PROFILES[0].remote.k.length, nb = PROFILES[0].remote.b.length;
 	for (i = 0; i < nk; i++) {
@@ -739,7 +755,7 @@ function remoteTick() {
 		rshow("mr_kl" + i, p);
 		rshow("mr_kd" + i, p);
 		rshow("mr_kv" + i, p);
-		if (p) rknobColor(i, s[2]);
+		if (p) rknobColor(i, capOf(vr, s[0], s[2]));
 		rtext("mr_kl" + i, s ? s[1] : "");
 		rpos("mr_kd" + i, p);
 		rvalue("mr_kv" + i, p);
@@ -1079,7 +1095,7 @@ function drawColumn(i) {
 
 // one device block at st.y; num = its position in the chain (0 = only device on the track)
 function drawStrip(st, x0, num) {
-	var pr = st.prof, oy = st.y, s, c, pal = pr.pal || DEFAULT_PAL;
+	var pr = st.prof, oy = st.y, s, c, vr = variantOf(st), pal = (vr && vr.pal) || pr.pal || DEFAULT_PAL;
 	var fold = !!folded[st.dev];
 
 	// the device's own background behind its title bar and sections (unfolded only)
@@ -1103,7 +1119,7 @@ function drawStrip(st, x0, num) {
 	mgraphics.close_path();
 	mgraphics.fill();
 	drawWrench(x0 + STRIP_W - 2 - WRENCH_W / 2, ty);
-	var title = (num ? num + "  " : "") + pr.label;
+	var title = (num ? num + "  " : "") + (vr ? vr.label : pr.label);
 	textC(fitText(title, STRIP_W - 18 - WRENCH_W, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 	if (fold) return;
 
@@ -1124,7 +1140,7 @@ function drawStrip(st, x0, num) {
 		if (cell.kind == "knob") {
 			textC(cell.label, cx, cy + 9, 7, live ? pal.dim : [pal.dim[0], pal.dim[1], pal.dim[2], 0.5], false);
 			drawKnob(cx, cy + 12 + KNOB_D / 2, KNOB_D, p ? toPos(p, p.value) : 0,
-				CAP[cell.cap] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2, pal.tick);
+				CAP[capOf(vr, cell.param, cell.cap)] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2, pal.tick);
 		} else {
 			var on = p && p.value >= 0.5;
 			drawButton(x0 + cell.x + 3, cy + 3, cell.w - 6, 14, on,

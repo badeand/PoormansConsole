@@ -6,7 +6,7 @@ window. It has two parts:
 - **PoormansConsole**: a Max for Live device for the Master track. It opens the console
   window and a [Mira](https://cycling74.com/products/mira) remote for the iPad.
 - **The wrappers**: Max for Live devices that host a licensed VST3 plug-in (SSL 4K G,
-  VM FG-Stress, VM FG-2A, VM FG-401) behind a Live panel, with the plug-in's own gain-reduction
+  VM FG-Stress, VM FG-2A, VM FG-401, the Virtual Tube Collection) behind a Live panel, with the plug-in's own gain-reduction
   meter. Live's own Compressor, Glue Compressor, EQ Eight, Channel EQ, Utility, Echo and
   Saturator also appear in the console, with no wrapper needed.
 
@@ -45,6 +45,7 @@ track, EQ Eight is folded.*
   | FGStress | VM FG-Stress (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3` |
   | FG2A | VM FG-2A (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3` |
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
+  | VTC | VM New York, VM London and VM Hollywood (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM New York.vst3`, `VM London.vst3`, `VM Hollywood.vst3` |
 
 - For the wrappers, the **`vst3host~`** Max external (see [Installing](#installing)).
 - For the remote: an iPad with the **Mira** app, on the same network as the Mac.
@@ -67,14 +68,14 @@ devices alone.
 
 2. **Add the devices to Live's browser.** Every built device is in
    `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
-   `FGStress.amxd`, `FG2A.amxd` and `FG401.amxd`. In Live's browser, choose **Places → Add Folder…**
+   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd` and `VTC.amxd`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
 3. **Restart Live** if it was open when you installed `vst3host~`.
 
 ## Quick start
 
-1. Drag **SSL4KG**, **FGStress**, **FG2A** or **FG401** from the PoormansConsole folder in Live's
+1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401** or **VTC** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -143,7 +144,7 @@ Each step of a knob drag is a separate undo step in Live.
   tallest column. The console keeps folds when it rescans, but not when you reopen the Live
   Set.
 - **Double-click a title bar** (or the wrench) to open the device's editor:
-  - for a wrapper, the plug-in's own window (the SSL, FG-Stress, FG-2A or FG-401 editor);
+  - for a wrapper, the plug-in's own window (the SSL, FG-Stress, FG-2A, FG-401 or selected tube model's editor);
   - for a native Live device, Live selects the device and shows it in Device View.
 
   On a track with one device, double-clicking the track header does the same.
@@ -236,6 +237,18 @@ release (six steps each, fast to slow), mix, make-up gain, the transformer switc
 choice of circuit 1 or 2, with input and output trims in dB. The bottom light of the GR
 meter (IN) is lit unless the plug-in is bypassed in its editor.
 [Every control and its console column →](../devices/fg401/README.md)
+
+### VTC: Virtual Tube Collection
+
+![VTC in Live](../devices/vtc/live.png)
+
+Slate Digital's three tube saturators in one device. The tabs at the top choose **New York**,
+**London** or **Hollywood**, and the console and Mira have a MODEL knob for the same choice.
+Your settings carry over, and the panel and its console column change to that model's colours.
+The track plays dry for a moment while the new plug-in loads, and an open plug-in editor
+closes. The controls are saturation, high-pass frequency, output, mix, the Preamp/Console and
+Push/Normal switches, and input and output trims in dB. This wrapper has no GR meter.
+[Every control and its console column →](../devices/vtc/README.md)
 
 Not yet supported in any wrapper: external sidechain input. Leave the plug-in's sidechain
 setting on *Internal*.

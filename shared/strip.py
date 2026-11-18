@@ -48,8 +48,8 @@ def load_params(path):
 
 
 # =============================================================== plug-in parameter tapers
-# A display string is a number, optionally followed by a unit ("-24.0dB", "50%").
-NUM = re.compile(r"^([-+]?\d+(\.\d+)?)\s*(dB|%)?$")
+# A display string is a number, optionally followed by a unit ("-24.0dB", "50%", "100Hz").
+NUM = re.compile(r"^([-+]?\d+(\.\d+)?)\s*(dB|%|Hz)?$")
 
 
 def raw_table(params, index, scale=1.0, inf=None):
@@ -309,10 +309,12 @@ class Strip:
     # ----------------------------------------------------------- DSP + PoormansConsole link
     def host(self, plugin_name, host_var, state_var, state_longname, map_js, host_w=260):
         """plugin~ -> vst3host~ -> plugout~, the pattr state blob, the map script and the
-        PoormansConsole link. Returns (host, mapper) box ids."""
+        PoormansConsole link. Returns (host, mapper) box ids. plugin_name None: the host starts
+        empty, and the map script loads a plug-in with "plug <path>"."""
         X = 40
         plugin = self.obj("plugin~", 2, 2, ["signal", "signal"], x=X, y=20)
-        host = self.obj('vst3host~ "%s" @grinterval 30' % plugin_name, 4, 4,
+        host_text = 'vst3host~ "%s" @grinterval 30' % plugin_name if plugin_name else "vst3host~ @grinterval 30"
+        host = self.obj(host_text, 4, 4,
                         ["signal", "signal", "float", ""], x=X, y=80, w=host_w, varname=host_var)
         plugout = self.obj("plugout~", 2, 0, [], x=X, y=200)
         self.link(plugin, 0, host, 0); self.link(plugin, 1, host, 1)
@@ -365,17 +367,19 @@ class Strip:
         return self.button("Editor", "Editor", rect, "EDIT", "EDIT", led="white", param=False)
 
     def finish(self, host, mapper, editor, grm, meter_label):
-        """EDIT -> open, the meter's bottom-LED caption, and every control -> [prepend] -> map."""
+        """EDIT -> open, the meter's bottom-LED caption, and every control -> [prepend] -> map.
+        grm None: the strip has no GR meter."""
         ed_t = self.obj("t b", 1, 1, ["bang"], x=1100, y=640, w=40)
         ed_m = self.msg("open", 1100, 670)
         self.link(editor, 0, ed_t, 0); self.link(ed_t, 0, ed_m, 0); self.link(ed_m, 0, host, 0)
 
-        lb = self.obj("loadbang", 1, 1, ["bang"], x=1200, y=640)
-        lbl = self.msg("label %s" % meter_label, 1200, 670)
-        self.link(lb, 0, lbl, 0); self.link(lbl, 0, grm, 0)
-        if self.meter_ink:
-            ink = self.msg("ink %s" % " ".join("%.4f" % c for c in self.meter_ink[:3]), 1300, 670)
-            self.link(lb, 0, ink, 0); self.link(ink, 0, grm, 0)
+        if grm:
+            lb = self.obj("loadbang", 1, 1, ["bang"], x=1200, y=640)
+            lbl = self.msg("label %s" % meter_label, 1200, 670)
+            self.link(lb, 0, lbl, 0); self.link(lbl, 0, grm, 0)
+            if self.meter_ink:
+                ink = self.msg("ink %s" % " ".join("%.4f" % c for c in self.meter_ink[:3]), 1300, 670)
+                self.link(lb, 0, ink, 0); self.link(ink, 0, grm, 0)
 
         for k, (cid, name) in enumerate(self.controls):
             p = self.obj("prepend %s" % name, 1, 1, [""], x=1100 + 170 * (k % 4), y=720 + 30 * (k // 4), w=150)
@@ -383,12 +387,13 @@ class Strip:
             self.link(p, 0, mapper, 0)
 
     # ----------------------------------------------------------- output
-    def write(self, root, name, map_template, map_js, device_w, device_h, description):
+    def write(self, root, name, map_template, map_js, device_w, device_h, description, extra_js=""):
         """Writes code/<map_js> (SPEC into the template), patchers/<name>.maxpat,
-        the frozen dist/PoormansConsole/<name>.amxd and patchers/<name>_test.maxpat."""
+        the frozen dist/PoormansConsole/<name>.amxd and patchers/<name>_test.maxpat.
+        extra_js: more generated declarations, placed after the SPEC."""
         code = os.path.join(root, "code")
         tmpl = open(map_template, encoding="utf-8").read()
-        spec_js = "var SPEC = " + json.dumps(self.spec, separators=(",", ":")) + ";"
+        spec_js = "var SPEC = " + json.dumps(self.spec, separators=(",", ":")) + ";" + extra_js
         with open(os.path.join(code, map_js), "w", encoding="utf-8") as f:
             f.write(tmpl.replace("/*SPEC*/", spec_js))
 
