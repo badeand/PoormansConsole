@@ -46,6 +46,7 @@ track, EQ Eight is folded.*
   | FG2A | VM FG-2A (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3` |
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
   | VTC | VM New York, VM London and VM Hollywood (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM New York.vst3`, `VM London.vst3`, `VM Hollywood.vst3` |
+  | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3` |
 
 - For the wrappers, the **`vst3host~`** Max external (see [Installing](#installing)).
 - For the remote: an iPad with the **Mira** app, on the same network as the Mac.
@@ -68,14 +69,14 @@ devices alone.
 
 2. **Add the devices to Live's browser.** Every built device is in
    `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
-   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd` and `VTC.amxd`. In Live's browser, choose **Places → Add Folder…**
+   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd` and `SSLBC2.amxd`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
 3. **Restart Live** if it was open when you installed `vst3host~`.
 
 ## Quick start
 
-1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401** or **VTC** from the PoormansConsole folder in Live's
+1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC** or **SSLBC2** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -249,6 +250,17 @@ The track plays dry for a moment while the new plug-in loads, and an open plug-i
 closes. The controls are saturation, high-pass frequency, output, mix, the Preamp/Console and
 Push/Normal switches, and input and output trims in dB. This wrapper has no GR meter.
 [Every control and its console column →](../devices/vtc/README.md)
+
+### SSLBC2: SSL Native Bus Compressor 2
+
+![SSLBC2 in Live](../devices/sslbc2/live.png)
+
+Solid State Logic's bus compressor in the colours of its editor: threshold, makeup, attack,
+release (with AUTO), ratio, sidechain high-pass filter, mix and an IN switch. An analog needle
+shows the gain reduction from 0 to 20 dB, on the panel and in the console column, and its
+backlight dims while IN is off. Oversampling stays in the plug-in's editor, because it adds
+latency that Live doesn't compensate inside a Max for Live device.
+[Every control and its console column →](../devices/sslbc2/README.md)
 
 Not yet supported in any wrapper: external sidechain input. Leave the plug-in's sidechain
 setting on *Internal*.

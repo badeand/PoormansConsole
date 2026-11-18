@@ -1,0 +1,28 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: SSLBC2
+type: wrapper
+summary: Solid State Logic's Native Bus Compressor 2 with an analog needle meter.
+category: Compressor
+plugin: SSL Native Bus Compressor 2
+vendor: Solid State Logic
+description: >
+  A Max for Live audio effect that hosts the licensed SSL Native Bus Compressor 2 VST3
+  inside the vst3host~ external, on a panel in the colours of the plug-in's editor. An
+  analog needle meter, on the panel and in the PoormansConsole column, shows the gain
+  reduction the plug-in itself reports.
+features:
+  - "Threshold (-20 to +20 dB) and makeup gain (-5 to +15 dB)"
+  - "Attack and release in the plug-in's steps, with AUTO release"
+  - "Ratio from 1.5:1 to 20:1, plus the X setting"
+  - "Sidechain high-pass filter, off or 20 to 185 Hz"
+  - "MIX for parallel compression and an IN switch for the compressor"
+  - "Needle GR meter from 0 to 20 dB, fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the plug-in's editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "SSL Native Bus Compressor 2 VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: SSLBC2 README (parameter map, rebuilding)
+    path: wrappers/SSLBC2/README.md

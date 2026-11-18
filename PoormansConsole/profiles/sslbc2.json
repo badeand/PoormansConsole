@@ -1,0 +1,23 @@
+{
+ "id": "sslbc2",
+ "label": "BUS COMP",
+ "match": ["Bus SC HPF", "Bus Comp In"],
+ "source": "../wrappers/SSLBC2/patchers/SSLBC2.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#1a1a1a", "section": "#3f3d3d", "border": "#544f4e",
+            "text": "#e8e6df", "dim": "#c4c2bd", "tick": "#d8d6d0"},
+ "sections": [
+  {"name": "COMP", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"},
+    {"button": "Bus Comp In", "label": "IN", "led": "amber"}],
+   [{"knob": "Threshold", "label": "THRESH", "cap": "navy"},
+    {"knob": "Makeup", "label": "MAKEUP", "cap": "navy"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "navy"},
+    {"knob": "Release", "label": "RELEASE", "cap": "navy"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "navy"},
+    {"knob": "Bus SC HPF", "label": "S/C HPF", "cap": "navy"}],
+   [{"knob": "Mix", "label": "MIX", "cap": "navy"}],
+   [{"meter": "gr", "label": "COMPRESSION", "style": "needle"}]
+  ]}
+ ]
+}

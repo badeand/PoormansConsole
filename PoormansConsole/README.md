@@ -92,7 +92,7 @@ strips, the remote keeps the last one.
 - Every built device, this one and the strips, is written to `dist/PoormansConsole/` at the
   repo root. Add that folder to Live's browser (**Places → Add Folder…**).
 - Strips must be built with the PoormansConsole link (current `SSL4KG.amxd`,
-  `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd` or `VTC.amxd`). Older
+  `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd` or `SSLBC2.amxd`). Older
   strip builds still appear and can be edited from the console, but they don't send GR
   and can't open their editor from it.
 - This device only works inside Live. The Live API isn't available in standalone Max.
@@ -111,7 +111,7 @@ Every device type is a profile in `profiles/*.json`:
 | `variants` | For a strip that hosts several plug-ins: `{"param": <enum longname>, "items": [{"label", "colors", "caps": {longname: cap}}, ...]}`, one item per enum entry, in order. The block's title, colours and knob caps, and the remote's, follow the parameter. `param` must be a control in the profile |
 | row item | `{"knob": longname, "label", "cap"}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
 
-Caps: red, green, blue, black, brown, grey, white, gate, orange. LEDs: red, green, amber, white.
+Caps: red, green, blue, black, brown, grey, white, gate, orange, navy. LEDs: red, green, amber, white.
 
 To make a new device send meters, send `<its Live device id> <value>` to the global
 `pmc_meter` receive. To let it open its editor, handle `editor <id>` from `[r pmc_cmd]`.
@@ -146,6 +146,7 @@ python3 wrappers/FGStress/other/build_device.py
 python3 wrappers/FG2A/other/build_device.py
 python3 wrappers/FG401/other/build_device.py
 python3 wrappers/VTC/other/build_device.py
+python3 wrappers/SSLBC2/other/build_device.py
 python3 PoormansConsole/other/build_console.py  # writes dist/PoormansConsole/PoormansConsole.amxd, code/pmc_console.js, patchers/
 ```
 Edit `other/pmc_console_template.js`, not `code/pmc_console.js`. The `.amxd` writer is

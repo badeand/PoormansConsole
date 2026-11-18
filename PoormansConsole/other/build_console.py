@@ -47,7 +47,8 @@ POWER = "Device On"
 # A profile may give its device block its own colours ("colors"), e.g. the FG2A wrapper's
 # light faceplate. Any key left out keeps the console's dark palette.
 COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
-CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange"}
+CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange", "navy"}
+METER_STYLES = {"leds", "needle"}
 
 
 def check_colors(path, cols):
@@ -111,6 +112,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
             for it in row:
                 if it.get("knob") or it.get("button"):
                     used.add(it.get("knob") or it.get("button"))
+                if it.get("meter") and it.get("style", "leds") not in METER_STYLES:
+                    sys.exit("%s: unknown meter style %r" % (os.path.basename(path), it["style"]))
     used.discard(POWER)
     missing = sorted(n for n in used if n not in params)
     if missing:

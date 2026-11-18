@@ -48,13 +48,14 @@ var DEV_H = 15;                      // device title bar at the top of each devi
 var FOLD_H = DEV_H + PAD;            // a folded device block: its title bar only
 var DBL_MS = 400;                    // a second title click this soon is part of a double-click
 var WRENCH_W = 18;                   // the edit button at the right end of a device title bar
-var ROW_H = { knob: 46, button: 20, meter: 20 };
+var ROW_H = { knob: 46, button: 20, meter: 20, needle: 56 };
 var KNOB_D = 28;
 var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
 var VU_H = 66;                       // track meter band under the header
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var MIX_H = SEC_HEAD + 20 + FADER_H + 16 + 3;
+var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
 var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)
 
 function hex(h, a) {
@@ -72,7 +73,7 @@ var C = {
 var CAP = {
 	red: hex("#c42a2a"), green: hex("#2e8a45"), blue: hex("#2c5fb0"), black: hex("#1d1d1f"),
 	brown: hex("#6b4a32"), grey: hex("#9a9c9e"), white: hex("#e6e4dc"), gate: hex("#3f7d4f"),
-	orange: hex("#c8762a")
+	orange: hex("#c8762a"), navy: hex("#00558a")
 };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
@@ -97,7 +98,7 @@ function layoutProfile(pr) {
 			for (c = 0; c < row.length; c++) {
 				it = row[c];
 				kind = it.knob ? "knob" : it.button ? "button" : "meter";
-				h = Math.max(h, ROW_H[kind]);
+				h = Math.max(h, ROW_H[it.style == "needle" ? "needle" : kind]);
 			}
 			for (c = 0; c < row.length; c++) {
 				it = row[c];
@@ -106,9 +107,11 @@ function layoutProfile(pr) {
 				var cell = {
 					kind: kind, param: it.knob || it.button || null, meter: it.meter || null,
 					label: it.label || "", off: it.off || null, cap: it.cap || "grey", led: it.led || "red",
+					style: it.style || null,
 					x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
 				};
 				if (cell.param) pr.names[cell.param] = 1;
+				if (cell.style == "needle") pr.needle = cell;
 				pr.cells.push(cell);
 			}
 			y += h;
@@ -503,6 +506,19 @@ function meterIn(tr, ch, v) {
 }
 
 // peak hold: keep each peak PEAK_HOLD ms, then let it fall back to the level
+// needle meters follow their GR through a one-pole lag, like a moving-coil meter
+function needleTick() {
+	for (var i = 0; i < strips.length; i++) {
+		var st = strips[i], cell = st.prof.needle;
+		if (!cell) continue;
+		var to = active(st, cell) ? Math.min(st.gr, NEEDLE_MAX) : 0;
+		var at = st.needle === undefined ? to : st.needle;
+		var next = at + (to - at) * NEEDLE_LAG;
+		if (Math.abs(to - next) < 0.01) next = to;
+		if (next != st.needle) { st.needle = next; dirty = 1; }
+	}
+}
+
 function meterTick() {
 	var now = Date.now();
 	for (var i = 0; i < cols.length; i++) {
@@ -591,6 +607,7 @@ function anything() {}     // ignore pcontrol / unknown messages
 
 var redrawTask = new Task(function () {
 	meterTick();
+	needleTick();
 	if (dirty) { dirty = 0; mgraphics.redraw(); }
 	remoteTick();
 }, this);
@@ -946,6 +963,40 @@ function drawMeter(x, y, w, gr, label, ink) {
 	}
 }
 
+// analog GR meter: a needle over a backlit 0-20 dB scale, 5 degrees per dB
+function drawNeedle(x, y, w, h, gr, label) {
+	var i, cx = x + w / 2, cy = y + h * 1.15, R = Math.min(h * 0.92, w * 0.5), bottom = y + h - 2;
+	function rad(db) { return (-50 + db * 5) * Math.PI / 180; }
+	mgraphics.set_source_rgba(0.043, 0.047, 0.059, 1);
+	mgraphics.rectangle(x, y, w, h);
+	mgraphics.fill();
+	var BANDS = 10, bh = (h - 4) / BANDS;
+	for (i = 0; i < BANDS; i++) {
+		var t = i / (BANDS - 1);
+		mgraphics.set_source_rgba(0.106 + 0.094 * t, 0.11 + 0.14 * t, 0.125 + 0.265 * t, 1);
+		mgraphics.rectangle(x + 2, y + 2 + i * bh, w - 4, bh + 0.5);
+		mgraphics.fill();
+	}
+	var ink = [0.95, 0.95, 0.97, 1];
+	mgraphics.set_line_width(1);
+	for (i = 0; i <= 5; i++) {
+		var a = rad(i * 4), sn = Math.sin(a), cs = Math.cos(a);
+		rgba(ink, 0.85);
+		mgraphics.move_to(cx + (R - 5) * sn, cy - (R - 5) * cs);
+		mgraphics.line_to(cx + R * sn, cy - R * cs);
+		mgraphics.stroke();
+		textC("" + i * 4, cx + (R + 5) * sn, cy - (R + 5) * cs + 2, 6, ink, false);
+	}
+	textC("dB", cx, y + h * 0.62, 7, ink);
+	textC(label, cx, y + h * 0.77, 5.5, ink, false);
+	var na = rad(Math.min(gr, NEEDLE_MAX)), r0 = (cy - bottom) / Math.cos(na);
+	rgba(ink);
+	mgraphics.set_line_width(1.2);
+	mgraphics.move_to(cx + r0 * Math.sin(na), cy - r0 * Math.cos(na));
+	mgraphics.line_to(cx + (R - 1) * Math.sin(na), cy - (R - 1) * Math.cos(na));
+	mgraphics.stroke();
+}
+
 // vertical bar in Live's meter scale: green, amber from 0.8, red from 0.92 (the top)
 function drawBar(x, y, w, h, v, pk) {
 	rgba(C.slot);
@@ -1133,7 +1184,11 @@ function drawStrip(st, x0, num) {
 		var act = active(st, cell);
 		var live = act && (!cell.sec.enable || isOn(st, cell.sec.enable));
 		if (cell.kind == "meter") {
-			drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label, pal.text);
+			if (cell.style == "needle")
+				drawNeedle(x0 + cell.x + 4, cy + 2, cell.w - 8, cell.h - 4,
+					live ? (st.needle === undefined ? st.gr : st.needle) : 0, cell.label);
+			else
+				drawMeter(x0 + cell.x + 2, cy + 3, cell.w - 4, live ? st.gr : 0, cell.label, pal.text);
 			continue;
 		}
 		var p = st.p[cell.param];

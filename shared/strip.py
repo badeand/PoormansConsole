@@ -36,6 +36,7 @@ CAP = {
     "red": rgba("#c42a2a"), "green": rgba("#2e8a45"), "blue": rgba("#2c5fb0"),
     "black": rgba("#1d1d1f"), "brown": rgba("#6b4a32"), "grey": rgba("#9a9c9e"),
     "white": rgba("#e6e4dc"), "gate": rgba("#3f7d4f"), "orange": rgba("#c8762a"),
+    "navy": rgba("#00558a"),
 }
 LED = {"red": rgba("#e0362c"), "green": rgba("#35c25a"), "amber": rgba("#e8a81e"),
        "white": rgba("#f0eee6")}
@@ -133,11 +134,14 @@ def fit_exponent(t, mn, mx):
 
 # =============================================================== the patcher
 class Strip:
-    def __init__(self, params, text_dim=TEXT_DIM, tick=TICK, meter_ink=None):
+    def __init__(self, params, text_dim=TEXT_DIM, tick=TICK, meter_ink=None,
+                 meter_script="cs_grmeter.js"):
         """text_dim: default knob-label colour; tick: knob scale ticks; meter_ink: colour of the
         GR meter's numbers and captions (None keeps cs_grmeter.js's light default). A strip on a
-        light panel passes dark ones."""
+        light panel passes dark ones. meter_script: the jsui that draws the GR meter, in the
+        strip's code/ folder; it takes the same inlets and "label" message as cs_grmeter.js."""
         self.params = params
+        self.meter_script = meter_script
         self.text_dim, self.tick, self.meter_ink = text_dim, tick, meter_ink
         self.boxes, self.lines = [], []
         self.spec = []          # goes into <id>_map.js
@@ -344,8 +348,8 @@ class Strip:
         return host, mapper
 
     def gr_meter(self, host, mapper, rect):
-        """cs_grmeter.js LED meter: GR in dB from vst3host~, bottom LED from the map's outlet 1."""
-        grm = self.add({"maxclass": "jsui", "filename": "cs_grmeter.js", "numinlets": 2, "numoutlets": 0,
+        """The GR meter jsui: GR in dB from vst3host~, bottom LED from the map's outlet 1."""
+        grm = self.add({"maxclass": "jsui", "filename": self.meter_script, "numinlets": 2, "numoutlets": 0,
                         "parameter_enable": 0, "border": 0,
                         "patching_rect": [640, 430, 30, 140], "presentation": 1,
                         "presentation_rect": rect})
@@ -397,7 +401,7 @@ class Strip:
         with open(os.path.join(code, map_js), "w", encoding="utf-8") as f:
             f.write(tmpl.replace("/*SPEC*/", spec_js))
 
-        embed = [("cs_knob.js", "TEXT"), ("cs_grmeter.js", "TEXT"), (map_js, "TEXT")]
+        embed = [("cs_knob.js", "TEXT"), (self.meter_script, "TEXT"), (map_js, "TEXT")]
         patcher = {
             "patcher": {
                 "fileversion": 1,
