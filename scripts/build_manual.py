@@ -7,7 +7,7 @@ device catalogue (scripts/build_catalogue.py, docs/devices/).
   docs/manual/device.png    the PoormansConsole device on the Master track, as Live shows it
   docs/manual/session.png   the console window for an example Live Set: several devices
                             stacked on a track, a folded device, wrappers and native devices,
-                            two return tracks with sends to them, and the master track
+                            two return tracks with sends to them, and SSLBC2 on the master track
 
 Like the catalogue's, the pictures are rendered from the sources with
 scripts/catalogue_render.js, not captured in Live. Run after the device and console builds:
@@ -38,6 +38,7 @@ RETURNS = [
     ("A Reverb", 0x10A4EE, [("live_reverb", False)], (0, 0)),
     ("B Delay", 0xFFE34B, [("live_delay", False)], (0, 0)),
 ]
+MASTER = [("sslbc2", False)]   # the master track's devices: (profile id, folded?)
 
 
 def main():
@@ -52,11 +53,12 @@ def main():
         return name, colour, devices, sends
     tracks = [track(*t) for t in SESSION]
     returns = [track(*t) for t in RETURNS]
-    strips = sum(len(t[2]) for t in tracks + returns)
+    master = track("Master", 0, MASTER, ())[2]
+    strips = sum(len(t[2]) for t in tracks + returns) + len(master)
     cat.draw([
         (cat.strip_job(CONSOLE_MAXPAT, "PoormansConsole", {"status": "%d strips" % strips}),
          os.path.join(OUT, "device.png")),
-        (cat.console_job(tracks, returns=returns), os.path.join(OUT, "session.png")),
+        (cat.console_job(tracks, returns=returns, master=master), os.path.join(OUT, "session.png")),
     ])
     print("docs/manual: device.png, session.png (%d tracks, %d returns, %d devices)" % (
         len(tracks), len(returns), strips))

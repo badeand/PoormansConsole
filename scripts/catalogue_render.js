@@ -9,8 +9,8 @@
 // console: runs the generated PoormansConsole/code/pmc_console.js as it is, against a mock
 //          Live API holding a fake Live Set ({"tracks": [{"name", "color", "sends"?: [0..1, ...],
 //          "devices": [{"class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max",
-//          "quant", "value", "def"}]}]}], "returns"?: [same as tracks]}) and a master track,
-//          calls init() and paint(), and writes what it draws. Every track and return track
+//          "quant", "value", "def"}]}]}], "returns"?: [same as tracks], "master"?: {"devices"}})
+//          with a master track, calls init() and paint(), and writes what it draws. Every track and return track
 //          has one send per return track (at its "sends" level, else off); the master has
 //          none. A device with "fold": true is folded to its title bar, as a click on it would. With
 //          "crop": "device" the picture shows only the device block of a one-device set,
@@ -170,9 +170,9 @@ function fakeLive(set) {
 	function add(o) { const id = next++; objs[id] = o; return id; }
 	const trackIds = [], returnIds = [], grOf = {}, foldIds = [];
 	const nSends = (set.returns || []).length;
-	for (const t of set.tracks.concat(set.returns || [])) {
+	function devices(t) {
 		const devIds = [];
-		for (const d of t.devices) {
+		for (const d of t.devices || []) {
 			const pids = d.params.map(p => add({
 				name: p.name, min: p.min, max: p.max, is_quantized: p.quant ? 1 : 0,
 				value: p.value, default_value: p.def === undefined ? p.value : p.def
@@ -182,14 +182,18 @@ function fakeLive(set) {
 			if (d.fold) foldIds.push(did);
 			devIds.push(did);
 		}
+		return devIds;
+	}
+	for (const t of set.tracks.concat(set.returns || [])) {
+		const devIds = devices(t);
 		const sends = [];
 		for (let i = 0; i < nSends; i++)
 			sends.push(add({ name: "Send " + String.fromCharCode(65 + i), min: 0, max: 1, is_quantized: 0,
 				value: (t.sends || [])[i] || 0, default_value: 0 }));
 		(trackIds.length < set.tracks.length ? trackIds : returnIds).push(track(t.name, t.color, devIds, sends));
 	}
-	// the master track: no devices, a volume and a pan, no sends
-	const masterId = track("Master", 0x5D5D5D, [], []);
+	// the master track: its devices, a volume and a pan, no sends
+	const masterId = track("Master", 0x5D5D5D, devices(set.master || {}), []);
 	const allIds = trackIds.concat(returnIds, [masterId]);
 	function track(name, color, devIds, sends) {
 		const vol = add({ name: "Track Volume", min: 0, max: 1, is_quantized: 0, value: 0.85, default_value: 0.85, _str: "0.0 dB" });
@@ -263,7 +267,7 @@ function renderConsole(job) {
 	vm.runInContext(fs.readFileSync(job.console_js, "utf8"), ctx, { filename: job.console_js });
 	ctx.init();
 	const strips = vm.runInContext("strips", ctx);
-	const want = job.tracks.concat(job.returns || []).reduce((n, t) => n + t.devices.length, 0);
+	const want = job.tracks.concat(job.returns || [], [job.master || {}]).reduce((n, t) => n + (t.devices || []).length, 0);
 	if (strips.length !== want)
 		throw new Error("the console found " + strips.length + " of " + want + " devices:\n  " + log.join("\n  "));
 	// a signal on every track, return and the master (the peak a little above the level), and GR on the
