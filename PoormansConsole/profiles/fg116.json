@@ -1,0 +1,48 @@
+{
+ "id": "fg116",
+ "label": "FG-116",
+ "match": ["FET Model", "Sidechain HP"],
+ "source": "../wrappers/FG116/patchers/FG116.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#bdbbb8", "section": "#b1afac", "border": "#8b8986",
+            "text": "#1c1c1d", "dim": "#3e3e40", "tick": "#1c1c1d"},
+ "variants": {
+  "param": "FET Model",
+  "items": [
+   {"label": "Vintage",
+    "colors": {"bg": "#bdbbb8", "section": "#b1afac", "border": "#8b8986",
+               "text": "#1c1c1d", "dim": "#3e3e40", "tick": "#1c1c1d"},
+    "caps": {"FET Model": "white", "Input": "white", "Output": "white", "Ratio": "white",
+             "Attack": "white", "Release": "white", "Mix": "white",
+             "Input Gain": "white", "Output Gain": "white"}},
+   {"label": "Modern",
+    "colors": {"bg": "#3f74a0", "section": "#386993", "border": "#28557c",
+               "text": "#f2f5f8", "dim": "#cfdce8", "tick": "#f2f5f8"},
+    "caps": {"FET Model": "black", "Input": "black", "Output": "black", "Ratio": "black",
+             "Attack": "black", "Release": "black", "Mix": "black",
+             "Input Gain": "black", "Output Gain": "black"}}
+  ]
+ },
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
+   [{"knob": "FET Model", "label": "MODEL", "cap": "white"},
+    {"knob": "Input", "label": "INPUT", "cap": "white"}]
+  ]},
+  {"name": "COMP", "rows": [
+   [{"knob": "Attack", "label": "ATTACK", "cap": "white"},
+    {"knob": "Release", "label": "RELEASE", "cap": "white"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "white"},
+    {"knob": "Mix", "label": "MIX", "cap": "white"}],
+   [{"button": "Compression", "label": "COMP", "led": "amber"},
+    {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}],
+   [{"button": "Sidechain HP", "label": "SC HP", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output", "label": "OUTPUT", "cap": "white"}],
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "white"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "white"}]
+  ]}
+ ]
+}

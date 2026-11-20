@@ -2,6 +2,8 @@
 
 This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new wrapper goes in `wrappers/<Name>/`. `wrappers/SSL4KG/` is the first wrapper, and it's the reference for every piece below. Read its README before you start.
 
+When one wrapper hosts several plug-ins behind a model selector, read [MULTI-PLUGIN.md](MULTI-PLUGIN.md) first: it names the reference wrappers and what changes in each step below.
+
 ## 0. Copy or extract
 
 `wrappers/SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL wrapper still has its own copy of that code.

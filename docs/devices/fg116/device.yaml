@@ -1,0 +1,31 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: FG116
+type: wrapper
+summary: Slate Digital's FG-116 Blue Series FET compressors, Vintage and Modern in one switchable panel.
+category: Compressor
+plugin: VM FG-116 Vintage, VM FG-116 Modern
+vendor: Slate Digital
+description: >
+  A Max for Live audio effect that hosts one of the two licensed FG-116 Blue Series VST3s,
+  Slate Digital's FET compressors, inside the vst3host~ external and swaps between them from
+  a model selector. The plug-ins share the same parameters, so every setting carries over.
+  The panel and the PoormansConsole column take on the selected model's faceplate: silver
+  with white caps for Vintage, blue with black caps for Modern. The GR meter shows the gain
+  reduction the plug-in itself reports.
+features:
+  - "FET Model selector: Vintage or Modern, also on the console and Mira"
+  - "Settings carry over when the model changes, including Bypass set in the editor"
+  - "Background, text and knob caps follow the model on the panel and in the console"
+  - "Input and output (-60 to 0 dB), ratio 4, 8, 12 or 20:1, attack and release 1 to 7"
+  - "COMP on/off, Circuit 1/2 and sidechain high-pass switches"
+  - "MIX for parallel compression, and input and output gain in dB"
+  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the selected plug-in's editor; its full state is saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "VM FG-116 Vintage and VM FG-116 Modern VST3s, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: FG116 README (parameter map, rebuilding)
+    path: wrappers/FG116/README.md

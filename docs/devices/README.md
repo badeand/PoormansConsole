@@ -10,6 +10,7 @@ All built devices are in `dist/PoormansConsole/`. Add that folder to Live's brow
 
 | Device | Plug-in | Category | Summary |
 |---|---|---|---|
+| [FG116](fg116/README.md) | VM FG-116 Vintage, VM FG-116 Modern (Slate Digital) | Compressor | Slate Digital's FG-116 Blue Series FET compressors, Vintage and Modern in one switchable panel. |
 | [FG2A](fg2a/README.md) | VM FG-2A (Slate Digital) | Compressor | Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel. |
 | [FG401](fg401/README.md) | VM FG-401 (Slate Digital) | Compressor | Slate Digital's VM FG-401 VCA compressor in a red Live panel. |
 | [FGStress](fgstress/README.md) | VM FG-Stress (Slate Digital) | Compressor | Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel. |

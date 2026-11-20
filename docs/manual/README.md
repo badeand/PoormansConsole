@@ -46,6 +46,7 @@ track, EQ Eight is folded.*
   | FG2A | VM FG-2A (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3` |
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
   | VTC | VM New York, VM London and VM Hollywood (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM New York.vst3`, `VM London.vst3`, `VM Hollywood.vst3` |
+  | FG116 | VM FG-116 Vintage and VM FG-116 Modern (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-116 Vintage.vst3`, `VM FG-116 Modern.vst3` |
   | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3` |
 
 - For the wrappers, the **`vst3host~`** Max external (see [Installing](#installing)).
@@ -69,14 +70,14 @@ devices alone.
 
 2. **Add the devices to Live's browser.** Every built device is in
    `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
-   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd` and `SSLBC2.amxd`. In Live's browser, choose **Places → Add Folder…**
+   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd` and `SSLBC2.amxd`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
 3. **Restart Live** if it was open when you installed `vst3host~`.
 
 ## Quick start
 
-1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC** or **SSLBC2** from the PoormansConsole folder in Live's
+1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116** or **SSLBC2** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -250,6 +251,20 @@ The track plays dry for a moment while the new plug-in loads, and an open plug-i
 closes. The controls are saturation, high-pass frequency, output, mix, the Preamp/Console and
 Push/Normal switches, and input and output trims in dB. This wrapper has no GR meter.
 [Every control and its console column →](../devices/vtc/README.md)
+
+### FG116: FG-116 Blue Series FET compressor
+
+![FG116 in Live](../devices/fg116/live.png)
+
+Slate Digital's 1176-style FET compressor in its two finishes. The tabs at the top choose
+**Vintage** (silver) or **Modern** (blue), and the console and Mira have a MODEL knob for the
+same choice. Your settings carry over, and the panel and its console column change to that
+model's colours. The track plays dry for a moment while the new plug-in loads, and an open
+plug-in editor closes. The controls are input and output, ratio (4, 8, 12 or 20:1), attack and
+release (1 to 7), mix, the COMP switch (the editor's attack OFF), circuit 1 or 2, sidechain
+high-pass, and input and output trims in dB. The bottom light of the GR meter (IN) is lit
+unless the plug-in is bypassed in its editor.
+[Every control and its console column →](../devices/fg116/README.md)
 
 ### SSLBC2: SSL Native Bus Compressor 2
 

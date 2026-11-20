@@ -19,7 +19,9 @@ If the user didn't name the device, ask which one. Work out the branch:
 - VST3: find the bundle in `/Library/Audio/Plug-Ins/VST3/` or `~/Library/Audio/Plug-Ins/VST3/`. `vst3host~` hosts stereo audio effects (main in/out plus one sidechain bus). If the plug-in is mono-only or an instrument, tell the user before going further.
 - Native: find the Live API `class_name`. It often differs from the name in Live's UI (Compressor is `Compressor2`, Utility is `StereoGain`). The README's native table lists the known ones.
 
-Done when you can name the branch and the exact bundle path or `class_name`.
+When the user wants several plug-ins in one wrapper with a selector, find every bundle.
+
+Done when you can name the branch and the exact bundle paths or `class_name`.
 
 ## 2. Build the wrapper (VST3 only)
 
