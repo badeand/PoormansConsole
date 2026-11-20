@@ -1229,7 +1229,7 @@ function drawSection(x0, y, h, name, pal) {
 }
 
 function drawMix(x0, tr) {
-	drawSection(x0, mixY, MIX_SEC.h, MIX_SEC.name);
+	drawSection(x0, mixY, MIX_SEC.h, fitText(tr.name, STRIP_W - 12, 7.5));   // labelled with the track's name
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
 		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
@@ -1260,15 +1260,14 @@ function drawSend(x0, cell, p) {
 function drawColumn(i) {
 	var col = cols[i], tr = col.track, x0 = PAD + i * STRIP_W, n = col.strips.length;
 
-	// header: track colour, name, device count
+	// header: track colour, name
 	rgba(tr.id == selTrack ? C.headSel : C.head);
 	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, HEAD_H - 4, 5, 5);
 	mgraphics.fill();
 	rgba(trackRGB(tr.color));
 	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, 6, 3, 3);
 	mgraphics.fill();
-	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, n > 1 ? 21 : 25, 9, C.text);
-	if (n > 1) textC(n + " devices", x0 + STRIP_W / 2, 32, 7, C.dim, false);
+	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, 25, 9, C.text);
 	drawVU(x0, tr);
 	for (var s = 0; s < n; s++) drawStrip(col.strips[s], x0, n > 1 ? s + 1 : 0);
 	drawMix(x0, tr);
