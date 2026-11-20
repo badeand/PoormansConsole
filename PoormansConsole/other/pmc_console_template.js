@@ -63,11 +63,12 @@ var VU_H = 66;                       // track meter band under the header
 var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
-// The logo, poormansconsole-logo.png (embedded by the build at 324 x 102, so it stays sharp
-// scaled down), sits in the master column's MIX section, where the other columns have sends.
+// The frameless logo on a transparent background, poormansconsole-logo-bare.png (embedded by
+// the build at 304 px wide, so it stays sharp scaled down), sits in the master column's MIX
+// section, where the other columns have sends.
 var logo = null;
 try {
-	logo = new Image("poormansconsole-logo.png");
+	logo = new Image("poormansconsole-logo-bare.png");
 	if (!logo.size[0]) logo = null;
 } catch (e) { logo = null; }
 var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)

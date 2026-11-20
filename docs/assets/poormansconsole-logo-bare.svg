@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 40 396 86" width="396" height="86" role="img" aria-labelledby="t">
+  <title id="t">PoormansConsole</title>
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.45" stop-color="#e2e2de"/>
+      <stop offset="0.55" stop-color="#a8a8a4"/>
+      <stop offset="1" stop-color="#d6d6d2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Emblem: three fader slots with caps at different levels -->
+  <g transform="translate(70 44)">
+    <g fill="#6a6e74">
+      <rect x="0" y="0" width="5" height="74" rx="2.5"/>
+      <rect x="20" y="0" width="5" height="74" rx="2.5"/>
+      <rect x="40" y="0" width="5" height="74" rx="2.5"/>
+    </g>
+    <g fill="url(#chrome)" stroke="#000" stroke-width="0.8">
+      <rect x="-6" y="40" width="17" height="11" rx="1.5"/>
+      <rect x="14.5" y="14" width="17" height="11" rx="1.5"/>
+      <rect x="34" y="52" width="17" height="11" rx="1.5"/>
+    </g>
+    <g stroke="#555" stroke-width="1">
+      <line x1="-4" y1="45.5" x2="9" y2="45.5"/>
+      <line x1="16.5" y1="19.5" x2="29.5" y2="19.5"/>
+      <line x1="36" y1="57.5" x2="49" y2="57.5"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="url(#chrome)">
+    <text x="160" y="88" font-size="46" font-weight="800" letter-spacing="3">POORMANS</text>
+    <text x="161" y="122" font-size="23" font-weight="500" letter-spacing="27.5">CONSOLE</text>
+  </g>
+</svg>

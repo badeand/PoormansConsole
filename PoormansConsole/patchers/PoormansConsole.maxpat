@@ -8041,6 +8041,12 @@
     "bootpath": ".",
     "type": "PNG ",
     "implicit": 1
+   },
+   {
+    "name": "poormansconsole-logo-bare.png",
+    "bootpath": ".",
+    "type": "PNG ",
+    "implicit": 1
    }
   ],
   "autosave": 0
