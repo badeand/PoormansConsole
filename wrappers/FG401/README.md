@@ -22,16 +22,16 @@ fails if they don't match. The profile also holds the strip's colours (`colors`)
 console draws its block in the same red.
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - VM FG-401 VST3 installed and licensed (iLok):
   `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3`. The bundle sits in a vendor
   subfolder, so the strip passes `vst3host~` the full path.
 
 ## Install
 Drag `FG401.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with
-`cs_knob.js`, `cs_grmeter.js` and `fg401_map.js` embedded. The `.mxo` is **not** embedded,
-so it must be installed as described above.
+`cs_knob.js`, `cs_grmeter.js` and `fg401_map.js` embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → VM FG-401 parameters
 | Section | Control (longname) → parameter index |

@@ -3236,6 +3236,10 @@
     "bootpath": ".",
     "type": "TEXT",
     "implicit": 1
+   },
+   {
+    "name": "vst3host~.mxo",
+    "type": "iLaX"
    }
   ],
   "autosave": 0

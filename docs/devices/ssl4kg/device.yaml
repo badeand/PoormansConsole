@@ -22,7 +22,6 @@ features:
 requirements:
   - Live 12 with Max for Live
   - "SSL 4K G VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3)"
-  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
 links:
   - title: SSL4KG README (parameter map, rebuilding)
     path: wrappers/SSL4KG/README.md

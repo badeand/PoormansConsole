@@ -19,14 +19,15 @@ profile's `variants` hold each model's name, colours and caps. This strip's buil
 too, so the panel and the console always agree.
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - VM New York, VM London and VM Hollywood VST3s installed and licensed (iLok), in
   `/Library/Audio/Plug-Ins/VST3/Slate Digital/`.
 
 ## Install
 Drag `VTC.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with its
-scripts embedded. The `.mxo` is **not** embedded.
+scripts embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → plug-in parameters
 | Control (longname) | Range | Parameter index |

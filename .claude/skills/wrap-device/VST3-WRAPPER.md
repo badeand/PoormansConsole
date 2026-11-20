@@ -61,6 +61,6 @@ The build is done when it writes `dist/PoormansConsole/<Name>.amxd` (`shared/str
 
 ## 5. README
 
-Write `wrappers/<Name>/README.md` on the model of `wrappers/SSL4KG/README.md`: the signal-flow sketch, requirements (`vst3host~.mxo` installed, plug-in licensed), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
+Write `wrappers/<Name>/README.md` on the model of `wrappers/SSL4KG/README.md`: the signal-flow sketch, requirements (plug-in licensed; `vst3host~.mxo` is embedded by `shared/strip.py`), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
 
 Then go back to step 3 of [`SKILL.md`](SKILL.md).

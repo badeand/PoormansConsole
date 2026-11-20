@@ -21,14 +21,14 @@ names, so **don't rename parameter longnames** without updating
 `../PoormansConsole/profiles/ssl4kg.json`. The console build fails if they don't match.
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - SSL 4K G VST3 installed and licensed (`/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3`).
 
 ## Install
 Drag `SSL4KG.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`,
-`cs_grmeter.js` and `ssl_map.js` embedded. The `.mxo` is **not** embedded, so it must
-be installed as described above.
+`cs_grmeter.js` and `ssl_map.js` embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → SSL 4K G parameters
 | Section | Control → parameter index |

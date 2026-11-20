@@ -23,16 +23,16 @@ other strip has (`SSL4KG` shares several `Comp …`/`Gate …` names, but not th
 profile also holds the strip's colours (`colors`).
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - VM FG-Dynamics VST3 installed and licensed (iLok):
   `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3`. The bundle sits in a
   vendor subfolder, so the strip passes `vst3host~` the full path.
 
 ## Install
 Drag `FGDyn.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with
-`cs_knob.js`, `cs_grmeter.js` and `fgdyn_map.js` embedded. The `.mxo` is **not** embedded,
-so it must be installed as described above.
+`cs_knob.js`, `cs_grmeter.js` and `fgdyn_map.js` embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → VM FG-Dynamics parameters
 | Section | Control (longname) → parameter index |

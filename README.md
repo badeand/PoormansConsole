@@ -82,12 +82,12 @@ You also need:
 
 ## Getting started
 
-1. Build and install the `vst3host~` Max external, which the wrappers need: run
-   `vst3host~/build.sh`.
-2. In Live's browser, choose **Places → Add Folder…** and add `dist/PoormansConsole/`.
-3. Drop a wrapper or one of Live's devices on a track, and **PoormansConsole** on the
+1. In Live's browser, choose **Places → Add Folder…** and add `dist/PoormansConsole/`.
+   The wrappers carry the `vst3host~` Max external inside them, so there's nothing else
+   to install.
+2. Drop a wrapper or one of Live's devices on a track, and **PoormansConsole** on the
    Master track.
-4. Click **OPEN CONSOLE** and start mixing.
+3. Click **OPEN CONSOLE** and start mixing.
 
 The [user manual](docs/manual/README.md) covers each step in detail.
 

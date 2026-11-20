@@ -39,7 +39,6 @@ One console column: the track header and meter, the device, and the track's MIX 
 
 - Live 12 with Max for Live
 - VM FG-401 VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3)
-- vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)
 
 ## Console controls
 

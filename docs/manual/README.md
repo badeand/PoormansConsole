@@ -50,7 +50,6 @@ track, EQ Eight is folded.*
   | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3` |
   | FGDyn | VM FG-Dynamics (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3` |
 
-- For the wrappers, the **`vst3host~`** Max external (see [Installing](#installing)).
 - For the remote: an iPad with the **Mira** app, on the same network as the Mac.
 
 You only need the plug-ins for the wrappers you use. The console works with Live's own
@@ -58,23 +57,13 @@ devices alone.
 
 ## Installing
 
-1. **Build and install `vst3host~`** (wrappers only). In Terminal, from the repository:
-
-   ```
-   vst3host~/build.sh
-   ```
-
-   This needs Xcode (or the Command Line Tools), CMake and git. It downloads the Max and
-   VST3 SDKs, builds the external, and installs it into
-   `~/Documents/Max 9/Packages/vst3host/externals/vst3host~.mxo`. The wrappers don't
-   contain the external, so every Mac that runs them needs it installed.
-
-2. **Add the devices to Live's browser.** Every built device is in
+1. **Add the devices to Live's browser.** Every built device is in
    `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
    `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` and `FGDyn.amxd`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
-3. **Restart Live** if it was open when you installed `vst3host~`.
+The wrappers host their plug-ins in `vst3host~`, a Max external built for this project.
+Each wrapper carries it inside the device file, so you don't install it separately.
 
 ## Quick start
 
@@ -315,7 +304,7 @@ supported device, with a picture of its console column and a list of its control
 | Problem | What to do |
 |---|---|
 | The console window is empty, or a track is missing | The track has no supported device, or the device sits inside a rack chain that changed: press **RESCAN**. After each scan, the Max Console (open PoormansConsole in the Max editor, then **Window → Max Console**) lists each Max device that matched no profile, and the parameters it was missing. |
-| A wrapper is silent or shows no knobs moving | Check that `vst3host~.mxo` is in `~/Documents/Max 9/Packages/vst3host/externals` and that the plug-in is installed and licensed. Then reload the device. |
+| A wrapper is silent or shows no knobs moving | Check that the plug-in is installed and licensed. Then reload the device. |
 | The SSL passes audio unprocessed at first | The SSL 4K G does that until its licence check completes, which takes a moment after loading. |
 | A wrapper's column has no GR meter reading, or its editor won't open from the console | The device was built before the console link was added. Replace it with the one in `dist/PoormansConsole/`. |
 | A control in a column is dimmed | The device or section is switched off (ON, EQ IN, DYN IN…). For a native device, it can also mean this Live version doesn't have that parameter. |

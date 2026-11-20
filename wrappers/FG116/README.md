@@ -23,8 +23,8 @@ profile's `variants` hold each model's name, colours and caps. This wrapper's bu
 too, so the panel and the console always agree.
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - VM FG-116 Vintage and VM FG-116 Modern VST3s installed and licensed (iLok), in
   `/Library/Audio/Plug-Ins/VST3/Slate Digital/`. The older single `VM FG-116.vst3` in the
   same folder has different parameters (Noise Reduction, no Circuit or sidechain HP) and isn't
@@ -32,7 +32,8 @@ too, so the panel and the console always agree.
 
 ## Install
 Drag `FG116.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with
-`cs_knob.js`, `cs_grmeter.js` and `fg116_map.js` embedded. The `.mxo` is **not** embedded.
+`cs_knob.js`, `cs_grmeter.js` and `fg116_map.js` embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → plug-in parameters
 | Control (longname) | Range | Parameter index |

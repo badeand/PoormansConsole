@@ -393,7 +393,8 @@ class Strip:
     # ----------------------------------------------------------- output
     def write(self, root, name, map_template, map_js, device_w, device_h, description, extra_js=""):
         """Writes code/<map_js> (SPEC into the template), patchers/<name>.maxpat,
-        the frozen dist/PoormansConsole/<name>.amxd and patchers/<name>_test.maxpat.
+        the frozen dist/PoormansConsole/<name>.amxd (with vst3host~.mxo embedded) and
+        patchers/<name>_test.maxpat.
         extra_js: more generated declarations, placed after the SPEC."""
         code = os.path.join(root, "code")
         tmpl = open(map_template, encoding="utf-8").read()
@@ -402,6 +403,7 @@ class Strip:
             f.write(tmpl.replace("/*SPEC*/", spec_js))
 
         embed = [("cs_knob.js", "TEXT"), (self.meter_script, "TEXT"), (map_js, "TEXT")]
+        externals = [m4l.vst3host_mxo()]
         patcher = {
             "patcher": {
                 "fileversion": 1,
@@ -420,12 +422,13 @@ class Strip:
                 "digest": "", "tags": "", "style": "", "subpatcher_template": "",
                 "assistshowspatchername": 0,
                 "boxes": self.boxes, "lines": self.lines,
-                "dependency_cache": [{"name": n, "bootpath": ".", "type": t, "implicit": 1} for n, t in embed],
+                "dependency_cache": [{"name": n, "bootpath": ".", "type": t, "implicit": 1} for n, t in embed]
+                                    + [m4l.external_dependency(x) for x in externals],
                 "autosave": 0,
             }
         }
         m4l.write_maxpat(os.path.join(root, "patchers", name + ".maxpat"), patcher)
-        m4l.write_amxd(m4l.dist_path(name), patcher, embed, code)
+        m4l.write_amxd(m4l.dist_path(name), patcher, embed, code, externals=externals)
         m4l.write_maxpat(os.path.join(root, "patchers", name + "_test.maxpat"), test_host(name, device_w))
 
 

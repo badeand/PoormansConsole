@@ -20,15 +20,15 @@ longnames** without updating `../../PoormansConsole/profiles/sslbc2.json`. The c
 fails if they don't match. The profile also holds the strip's colours (`colors`).
 
 ## Requirements
-- `vst3host~.mxo` in `~/Documents/Max 9/Packages/vst3host/externals`. Build it with
-  `../../vst3host~/build.sh`.
+- To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
+  root. The build embeds it from `max-sdk/externals/`.
 - SSL Native Bus Compressor 2 VST3 installed and licensed:
   `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3`.
 
 ## Install
 Drag `SSLBC2.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with
-`cs_knob.js`, `cs_needlemeter.js` and `sslbc2_map.js` embedded. The `.mxo` is **not**
-embedded, so it must be installed as described above.
+`cs_knob.js`, `cs_needlemeter.js` and `sslbc2_map.js` embedded. `vst3host~.mxo` is
+embedded too, so it needn't be installed.
 
 ## Panel → plug-in parameters
 | Control (longname) | Range | Parameter index |
