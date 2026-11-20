@@ -403,64 +403,30 @@
    },
    {
     "box": {
-     "maxclass": "comment",
-     "text": "POORMANS",
+     "maxclass": "fpic",
+     "pic": "poormansconsole-logo.png",
+     "autofit": 1,
+     "forceaspect": 1,
+     "ignoreclick": 1,
      "numinlets": 1,
-     "numoutlets": 0,
+     "numoutlets": 1,
+     "outlettype": [
+      "jit_matrix"
+     ],
      "patching_rect": [
       604,
-      614,
+      607,
       162,
-      16
+      51
      ],
      "presentation": 1,
      "presentation_rect": [
       4,
-      14,
+      7,
       162,
-      16
+      51
      ],
-     "fontsize": 12.0,
-     "fontname": "Arial Bold",
-     "textcolor": [
-      0.9098039215686274,
-      0.9019607843137255,
-      0.8745098039215686,
-      1.0
-     ],
-     "textjustification": 1,
      "id": "obj-9"
-    }
-   },
-   {
-    "box": {
-     "maxclass": "comment",
-     "text": "CONSOLE",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "patching_rect": [
-      604,
-      630,
-      162,
-      16
-     ],
-     "presentation": 1,
-     "presentation_rect": [
-      4,
-      30,
-      162,
-      16
-     ],
-     "fontsize": 12.0,
-     "fontname": "Arial Bold",
-     "textcolor": [
-      0.9098039215686274,
-      0.9019607843137255,
-      0.8745098039215686,
-      1.0
-     ],
-     "textjustification": 1,
-     "id": "obj-10"
     }
    },
    {
@@ -552,7 +518,7 @@
       0.06666666666666667,
       1.0
      ],
-     "id": "obj-11"
+     "id": "obj-10"
     }
    },
    {
@@ -644,7 +610,7 @@
       0.06666666666666667,
       1.0
      ],
-     "id": "obj-12"
+     "id": "obj-11"
     }
    },
    {
@@ -736,7 +702,7 @@
       0.06666666666666667,
       1.0
      ],
-     "id": "obj-13"
+     "id": "obj-12"
     }
    },
    {
@@ -768,7 +734,7 @@
      ],
      "textjustification": 1,
      "varname": "status",
-     "id": "obj-14"
+     "id": "obj-13"
     }
    },
    {
@@ -787,7 +753,7 @@
       50,
       22
      ],
-     "id": "obj-15"
+     "id": "obj-14"
     }
    },
    {
@@ -805,7 +771,7 @@
       50,
       22
      ],
-     "id": "obj-16"
+     "id": "obj-15"
     }
    },
    {
@@ -823,7 +789,7 @@
       50,
       22
      ],
-     "id": "obj-17"
+     "id": "obj-16"
     }
    },
    {
@@ -841,7 +807,7 @@
       60,
       22
      ],
-     "id": "obj-18"
+     "id": "obj-17"
     }
    },
    {
@@ -859,7 +825,7 @@
       40,
       22
      ],
-     "id": "obj-19"
+     "id": "obj-18"
     }
    },
    {
@@ -877,7 +843,7 @@
       50,
       22
      ],
-     "id": "obj-20"
+     "id": "obj-19"
     }
    },
    {
@@ -7756,7 +7722,7 @@
       "globalpatchername": "",
       "tags": ""
      },
-     "id": "obj-21"
+     "id": "obj-20"
     }
    },
    {
@@ -7774,7 +7740,7 @@
       40,
       22
      ],
-     "id": "obj-22"
+     "id": "obj-21"
     }
    },
    {
@@ -7792,7 +7758,7 @@
       50,
       22
      ],
-     "id": "obj-23"
+     "id": "obj-22"
     }
    },
    {
@@ -7810,7 +7776,7 @@
       70,
       22
      ],
-     "id": "obj-24"
+     "id": "obj-23"
     }
    }
   ],
@@ -7878,115 +7844,7 @@
    {
     "patchline": {
      "source": [
-      "obj-11",
-      0
-     ],
-     "destination": [
-      "obj-15",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-15",
-      1
-     ],
-     "destination": [
-      "obj-16",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-15",
-      0
-     ],
-     "destination": [
-      "obj-17",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-16",
-      0
-     ],
-     "destination": [
-      "obj-4",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-17",
-      0
-     ],
-     "destination": [
-      "obj-18",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-18",
-      0
-     ],
-     "destination": [
-      "obj-3",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-12",
-      0
-     ],
-     "destination": [
-      "obj-19",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-19",
-      0
-     ],
-     "destination": [
-      "obj-20",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-20",
-      0
-     ],
-     "destination": [
-      "obj-3",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-3",
+      "obj-10",
       0
      ],
      "destination": [
@@ -7998,8 +7856,128 @@
    {
     "patchline": {
      "source": [
+      "obj-14",
+      1
+     ],
+     "destination": [
+      "obj-15",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-14",
+      0
+     ],
+     "destination": [
+      "obj-16",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-15",
+      0
+     ],
+     "destination": [
+      "obj-4",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-16",
+      0
+     ],
+     "destination": [
+      "obj-17",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-17",
+      0
+     ],
+     "destination": [
+      "obj-3",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-11",
+      0
+     ],
+     "destination": [
+      "obj-18",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-18",
+      0
+     ],
+     "destination": [
+      "obj-19",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-19",
+      0
+     ],
+     "destination": [
+      "obj-3",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-3",
+      0
+     ],
+     "destination": [
       "obj-13",
       0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-12",
+      0
+     ],
+     "destination": [
+      "obj-21",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-21",
+      0
      ],
      "destination": [
       "obj-22",
@@ -8026,7 +8004,7 @@
       0
      ],
      "destination": [
-      "obj-24",
+      "obj-20",
       0
      ]
     }
@@ -8034,19 +8012,7 @@
    {
     "patchline": {
      "source": [
-      "obj-24",
-      0
-     ],
-     "destination": [
-      "obj-21",
-      0
-     ]
-    }
-   },
-   {
-    "patchline": {
-     "source": [
-      "obj-21",
+      "obj-20",
       0
      ],
      "destination": [
@@ -8068,6 +8034,12 @@
     "name": "pmc_console.js",
     "bootpath": ".",
     "type": "TEXT",
+    "implicit": 1
+   },
+   {
+    "name": "poormansconsole-logo.png",
+    "bootpath": ".",
+    "type": "PNG ",
     "implicit": 1
    }
   ],

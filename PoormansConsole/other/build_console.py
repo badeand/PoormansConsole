@@ -18,7 +18,7 @@ here instead of silently disappearing from the console.
 Usage: python3 other/build_console.py
   writes dist/PoormansConsole/PoormansConsole.amxd (frozen), code/pmc_console.js, patchers/PoormansConsole.maxpat
 """
-import glob, json, os, re, sys
+import glob, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -195,6 +195,18 @@ def remote_slots(pr):
 for pr in profiles:
     pr["remote"] = remote_slots(pr)
 
+# =============================================================== logo
+# docs/assets/poormansconsole-logo.svg, rendered to a PNG at twice its size on the panel (sharp
+# on Retina screens). Max's own SVG renderer drops the logo's text, filters and patterns.
+LOGO_SVG = os.path.join(os.path.dirname(ROOT), "docs", "assets", "poormansconsole-logo.svg")
+LOGO_PNG = "poormansconsole-logo.png"
+LOGO_RECT = [4, 7, 162, 51]           # 540 x 170 logo scaled to the panel's inner width
+if not shutil.which("rsvg-convert"):
+    sys.exit("rsvg-convert not found (brew install librsvg): it renders the logo")
+os.makedirs(CODE, exist_ok=True)
+subprocess.run(["rsvg-convert", "-w", str(2 * LOGO_RECT[2]), "-h", str(2 * LOGO_RECT[3]),
+                "-o", os.path.join(CODE, LOGO_PNG), LOGO_SVG], check=True)
+
 tmpl = open(os.path.join(HERE, "pmc_console_template.js"), encoding="utf-8").read()
 os.makedirs(CODE, exist_ok=True)
 with open(os.path.join(CODE, "pmc_console.js"), "w", encoding="utf-8") as f:
@@ -319,8 +331,10 @@ def button(text, rect, y):
 
 panel([0, 0, DEVICE_W, DEVICE_H], BG)
 panel([4, 4, DEVICE_W - 8, DEVICE_H - 8], SECTION, BORDER, rounded=6)
-comment("POORMANS", [4, 14, DEVICE_W - 8, 16], size=12.0)
-comment("CONSOLE", [4, 30, DEVICE_W - 8, 16], size=12.0)
+P.add({"maxclass": "fpic", "pic": LOGO_PNG, "autofit": 1, "forceaspect": 1, "ignoreclick": 1,
+       "numinlets": 1, "numoutlets": 1, "outlettype": ["jit_matrix"],
+       "patching_rect": [LOGO_RECT[0] + 600, LOGO_RECT[1] + 600, LOGO_RECT[2], LOGO_RECT[3]],
+       "presentation": 1, "presentation_rect": LOGO_RECT})
 openb = button("OPEN CONSOLE", [20, 62, DEVICE_W - 40, 26], 300)
 scanb = button("RESCAN", [20, 98, 62, 18], 340)
 mirab = button("MIRA", [DEVICE_W - 82, 98, 62, 18], 500)
@@ -494,7 +508,7 @@ P.link(mira_m, 0, mira_pc, 0)
 P.link(mira_pc, 0, remotewin, 0)
 P.link(remotewin, 0, win, 0)       # "remote <kind> <slot> <v>" -> jsui
 
-EMBED = [("pmc_console.js", "TEXT")]
+EMBED = [("pmc_console.js", "TEXT"), (LOGO_PNG, "PNG ")]
 main = {"patcher": patcher_dict(
     P, [80, 80, 1200, 800], openrect=[0.0, 0.0, float(DEVICE_W), float(DEVICE_H)],
     devicewidth=float(DEVICE_W), toolbarvisible=1,
