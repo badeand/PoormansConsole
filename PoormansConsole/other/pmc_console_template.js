@@ -63,6 +63,15 @@ var VU_H = 66;                       // track meter band under the header
 var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
+// The logo band at the top of the window: poormansconsole-logo.png (embedded by the build at
+// twice LOGO_W x LOGO_H, so it's sharp on Retina screens). Everything else is drawn LOGO_BAND
+// lower, and the mouse handlers take LOGO_BAND off y, so the layout below keeps its own y.
+var LOGO_W = 162, LOGO_H = 51, LOGO_BAND = LOGO_H + 2 * PAD;
+var logo = null;
+try {
+	logo = new Image("poormansconsole-logo.png");
+	if (!logo.size[0]) logo = null;
+} catch (e) { logo = null; }
 var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)
 
 function hex(h, a) {
@@ -696,7 +705,7 @@ function list() {
 }
 
 function contentSize() {
-	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), cols.length ? totalH : MIN_H];
+	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), LOGO_BAND + (cols.length ? totalH : MIN_H)];
 }
 
 // the jsui box follows the strip count; the window itself is only sized on "fit", which the
@@ -1408,6 +1417,24 @@ function paint() {
 	rgba(C.bg);
 	mgraphics.rectangle(0, 0, sz[0], sz[1]);
 	mgraphics.fill();
+	drawLogo();
+	mgraphics.save();
+	mgraphics.translate(0, LOGO_BAND);
+	paintConsole([sz[0], sz[1] - LOGO_BAND]);
+	mgraphics.restore();
+}
+
+function drawLogo() {
+	if (!logo) return;
+	mgraphics.save();
+	mgraphics.translate(PAD, PAD);
+	mgraphics.scale(LOGO_W / logo.size[0], LOGO_H / logo.size[1]);
+	mgraphics.image_surface_draw(logo);
+	mgraphics.restore();
+}
+
+// everything under the logo band, in its own coordinates (y = 0 at the band's bottom edge)
+function paintConsole(sz) {
 	if (!cols.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
 		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
@@ -1451,6 +1478,7 @@ function hit(x, y) {
 }
 
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
+	y -= LOGO_BAND;
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
@@ -1477,6 +1505,7 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 }
 
 function ondrag(x, y, but, cmd, shift) {
+	y -= LOGO_BAND;
 	if (!drag) return;
 	if (!but) { drag = null; dirty = 1; return; }
 	var d = drag.horiz ? x - drag.x : drag.y - y;   // the pan slider moves sideways
@@ -1491,6 +1520,7 @@ function ondrag(x, y, but, cmd, shift) {
 }
 
 function ondblclick(x, y) {
+	y -= LOGO_BAND;
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
