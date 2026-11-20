@@ -90,8 +90,9 @@ The device only works on the Master track, and only inside Live.
 
 ## The console window
 
-Each **column** is one track. The columns are in the order of the tracks in Live, and only
-tracks with a supported device get one. A column has, from top to bottom:
+Each **column** is one track. The columns are in the order of the tracks in Live. A track
+gets one when it has a supported device; the return tracks and the Master track always get
+one, after the other tracks as in Live's mixer. A column has, from top to bottom:
 
 ![One column: SSL4KG on a track](../devices/ssl4kg/console.png)
 
@@ -103,8 +104,8 @@ tracks with a supported device get one. A column has, from top to bottom:
   through them (devices inside racks included). Each one has a title bar with its position
   in the chain, its name and a wrench, followed by its sections, e.g. INPUT, EQ, COMP and
   OUTPUT.
-- **MIX**: the track's **SOLO**, **MUTE** and **volume fader**. These control the Live
-  track, not a device.
+- **MIX**: the track's **sends**, **SOLO**, **MUTE** and **volume fader**. These control
+  the Live track, not a device.
 
 ### Knobs and buttons
 
@@ -126,7 +127,10 @@ Each step of a knob drag is a separate undo step in Live.
   solo is silencing this track.
 - The **fader** is the track volume. Drag it, hold Shift for fine control, and double-click
   it for 0 dB.
-- The Master track has no SOLO or MUTE.
+- The **send knobs** (A, B, ...) are the track's sends to the return tracks, two to a row,
+  each in its return track's colour. Drag them like any knob; double-click one to turn the
+  send off.
+- The Master track has no sends, SOLO or MUTE.
 
 ### Selecting, folding and opening editors
 
@@ -166,6 +170,7 @@ track's first strip. Select a track or device in Live, and the remote follows.
 | Knobs | Up to 18, in the console's layout and colours, each with its label and value. |
 | Buttons | Up to 8, in a row below the knobs. Each lights in its LED colour when on. |
 | MIX column | The GR bar (wrappers), the track meter, the volume fader, SOLO and MUTE. |
+| Sends (bottom row) | The track's send knobs A, B, ... (up to 12), in the return tracks' colours. |
 | **PREV** / **NEXT** (bottom right) | The previous or next device on the same track. |
 | **PREV TRK** / **NEXT TRK** (top right) | The previous or next track that has a strip. |
 

@@ -4191,6 +4191,1578 @@
         "box": {
          "maxclass": "comment",
          "patching_rect": [
+          2016,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2016,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl0",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-102"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2022,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2022,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd0",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-103"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 0",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          320,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-104"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2016,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2016,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv0",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-105"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2072,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2072,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl1",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-106"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2078,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2078,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd1",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-107"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 1",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          440,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-108"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2072,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2072,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv1",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-109"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2128,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2128,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl2",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-110"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2134,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2134,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd2",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-111"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 2",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          560,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-112"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2128,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2128,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv2",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-113"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2184,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2184,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl3",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-114"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2190,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2190,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd3",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-115"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 3",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          680,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-116"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2184,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2184,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv3",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-117"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2240,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2240,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl4",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-118"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2246,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2246,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd4",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-119"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 4",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          800,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-120"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2240,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2240,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv4",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-121"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2296,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2296,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl5",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-122"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2302,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2302,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd5",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-123"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 5",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          920,
+          898,
+          110,
+          22
+         ],
+         "id": "obj-124"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2296,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2296,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv5",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-125"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2352,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2352,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl6",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-126"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2358,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2358,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd6",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-127"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 6",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          80,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-128"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2352,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2352,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv6",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-129"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2408,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2408,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl7",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-130"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2414,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2414,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd7",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-131"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 7",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          200,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-132"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2408,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2408,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv7",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-133"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2464,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2464,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl8",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-134"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2470,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2470,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd8",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-135"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 8",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          320,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-136"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2464,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2464,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv8",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-137"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2520,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2520,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl9",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-138"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2526,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2526,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd9",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-139"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 9",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          440,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-140"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2520,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2520,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv9",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-141"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2576,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2576,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl10",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-142"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2582,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2582,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd10",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-143"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 10",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          560,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-144"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2576,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2576,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv10",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-145"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2632,
+          660,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2632,
+          660,
+          56,
+          18
+         ],
+         "varname": "mr_sl11",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 12.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.11764705882352941,
+          0.12549019607843137,
+          0.13725490196078433,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-146"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "dial",
+         "patching_rect": [
+          2638,
+          678,
+          44,
+          44
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2638,
+          678,
+          44,
+          44
+         ],
+         "varname": "mr_sd11",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "parameter_enable": 0,
+         "size": 1001.0,
+         "needlecolor": [
+          0.9411764705882353,
+          0.9333333333333333,
+          0.9019607843137255,
+          1.0
+         ],
+         "outlinecolor": [
+          0.35294117647058826,
+          0.37254901960784315,
+          0.4,
+          1.0
+         ],
+         "bgcolor": [
+          0.06666666666666667,
+          0.07058823529411765,
+          0.0784313725490196,
+          1.0
+         ],
+         "vtracking": 1,
+         "hidden": 1,
+         "id": "obj-147"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "newobj",
+         "text": "prepend remote send 11",
+         "numinlets": 1,
+         "numoutlets": 1,
+         "outlettype": [
+          ""
+         ],
+         "patching_rect": [
+          680,
+          928,
+          110,
+          22
+         ],
+         "id": "obj-148"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
+          2632,
+          722,
+          56,
+          18
+         ],
+         "presentation": 1,
+         "presentation_rect": [
+          2632,
+          722,
+          56,
+          18
+         ],
+         "varname": "mr_sv11",
+         "text": " ",
+         "numinlets": 1,
+         "numoutlets": 0,
+         "fontsize": 10.0,
+         "fontname": "Arial Bold",
+         "textcolor": [
+          0.2901960784313726,
+          0.30980392156862746,
+          0.3333333333333333,
+          1.0
+         ],
+         "textjustification": 1,
+         "hidden": 1,
+         "id": "obj-149"
+        }
+       },
+       {
+        "box": {
+         "maxclass": "comment",
+         "patching_rect": [
           720,
           78,
           40,
@@ -4216,7 +5788,7 @@
           1.0
          ],
          "textjustification": 0,
-         "id": "obj-102"
+         "id": "obj-150"
         }
        },
        {
@@ -4262,7 +5834,7 @@
           0.058823529411764705,
           1.0
          ],
-         "id": "obj-103"
+         "id": "obj-151"
         }
        },
        {
@@ -4294,7 +5866,7 @@
           1.0
          ],
          "textjustification": 2,
-         "id": "obj-104"
+         "id": "obj-152"
         }
        },
        {
@@ -4326,7 +5898,7 @@
           1.0
          ],
          "textjustification": 1,
-         "id": "obj-105"
+         "id": "obj-153"
         }
        },
        {
@@ -4372,7 +5944,7 @@
           0.058823529411764705,
           1.0
          ],
-         "id": "obj-106"
+         "id": "obj-154"
         }
        },
        {
@@ -4418,7 +5990,7 @@
           0.058823529411764705,
           1.0
          ],
-         "id": "obj-107"
+         "id": "obj-155"
         }
        },
        {
@@ -4457,7 +6029,7 @@
           0.027450980392156862,
           1.0
          ],
-         "id": "obj-108"
+         "id": "obj-156"
         }
        },
        {
@@ -4470,12 +6042,12 @@
           ""
          ],
          "patching_rect": [
-          320,
-          898,
+          800,
+          928,
           110,
           22
          ],
-         "id": "obj-109"
+         "id": "obj-157"
         }
        },
        {
@@ -4507,7 +6079,7 @@
           1.0
          ],
          "textjustification": 1,
-         "id": "obj-110"
+         "id": "obj-158"
         }
        },
        {
@@ -4551,7 +6123,7 @@
           0.0784313725490196,
           1.0
          ],
-         "id": "obj-111"
+         "id": "obj-159"
         }
        },
        {
@@ -4564,12 +6136,12 @@
           ""
          ],
          "patching_rect": [
-          440,
-          898,
+          920,
+          928,
           110,
           22
          ],
-         "id": "obj-112"
+         "id": "obj-160"
         }
        },
        {
@@ -4601,7 +6173,7 @@
           1.0
          ],
          "textjustification": 1,
-         "id": "obj-113"
+         "id": "obj-161"
         }
        },
        {
@@ -4645,7 +6217,7 @@
           0.0784313725490196,
           1.0
          ],
-         "id": "obj-114"
+         "id": "obj-162"
         }
        },
        {
@@ -4658,12 +6230,12 @@
           ""
          ],
          "patching_rect": [
-          560,
-          898,
+          80,
+          958,
           110,
           22
          ],
-         "id": "obj-115"
+         "id": "obj-163"
         }
        },
        {
@@ -4695,7 +6267,7 @@
           1.0
          ],
          "textjustification": 1,
-         "id": "obj-116"
+         "id": "obj-164"
         }
        },
        {
@@ -4740,7 +6312,7 @@
           1.0
          ],
          "hidden": 1,
-         "id": "obj-117"
+         "id": "obj-165"
         }
        },
        {
@@ -4753,12 +6325,12 @@
           ""
          ],
          "patching_rect": [
-          680,
-          898,
+          200,
+          958,
           110,
           22
          ],
-         "id": "obj-118"
+         "id": "obj-166"
         }
        },
        {
@@ -4791,7 +6363,7 @@
          ],
          "textjustification": 1,
          "hidden": 1,
-         "id": "obj-119"
+         "id": "obj-167"
         }
        },
        {
@@ -4836,7 +6408,7 @@
           1.0
          ],
          "hidden": 1,
-         "id": "obj-120"
+         "id": "obj-168"
         }
        },
        {
@@ -4849,12 +6421,12 @@
           ""
          ],
          "patching_rect": [
-          800,
-          898,
+          320,
+          958,
           110,
           22
          ],
-         "id": "obj-121"
+         "id": "obj-169"
         }
        },
        {
@@ -4887,7 +6459,7 @@
          ],
          "textjustification": 1,
          "hidden": 1,
-         "id": "obj-122"
+         "id": "obj-170"
         }
        },
        {
@@ -4932,7 +6504,7 @@
           1.0
          ],
          "hidden": 1,
-         "id": "obj-123"
+         "id": "obj-171"
         }
        },
        {
@@ -4945,12 +6517,12 @@
           ""
          ],
          "patching_rect": [
-          920,
-          898,
+          440,
+          958,
           110,
           22
          ],
-         "id": "obj-124"
+         "id": "obj-172"
         }
        },
        {
@@ -4983,7 +6555,7 @@
          ],
          "textjustification": 1,
          "hidden": 1,
-         "id": "obj-125"
+         "id": "obj-173"
         }
        },
        {
@@ -5028,7 +6600,7 @@
           1.0
          ],
          "hidden": 1,
-         "id": "obj-126"
+         "id": "obj-174"
         }
        },
        {
@@ -5041,12 +6613,12 @@
           ""
          ],
          "patching_rect": [
-          80,
-          928,
+          560,
+          958,
           110,
           22
          ],
-         "id": "obj-127"
+         "id": "obj-175"
         }
        },
        {
@@ -5079,7 +6651,7 @@
          ],
          "textjustification": 1,
          "hidden": 1,
-         "id": "obj-128"
+         "id": "obj-176"
         }
        }
       ],
@@ -5711,11 +7283,11 @@
        {
         "patchline": {
          "source": [
-          "obj-108",
+          "obj-103",
           0
          ],
          "destination": [
-          "obj-109",
+          "obj-104",
           0
          ]
         }
@@ -5723,7 +7295,31 @@
        {
         "patchline": {
          "source": [
-          "obj-109",
+          "obj-104",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-107",
+          0
+         ],
+         "destination": [
+          "obj-108",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-108",
           0
          ],
          "destination": [
@@ -5759,11 +7355,11 @@
        {
         "patchline": {
          "source": [
-          "obj-114",
+          "obj-115",
           0
          ],
          "destination": [
-          "obj-115",
+          "obj-116",
           0
          ]
         }
@@ -5771,7 +7367,7 @@
        {
         "patchline": {
          "source": [
-          "obj-115",
+          "obj-116",
           0
          ],
          "destination": [
@@ -5783,23 +7379,11 @@
        {
         "patchline": {
          "source": [
-          "obj-117",
+          "obj-119",
           0
          ],
          "destination": [
-          "obj-118",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "obj-118",
-          0
-         ],
-         "destination": [
-          "obj-2",
+          "obj-120",
           0
          ]
         }
@@ -5808,18 +7392,6 @@
         "patchline": {
          "source": [
           "obj-120",
-          0
-         ],
-         "destination": [
-          "obj-121",
-          0
-         ]
-        }
-       },
-       {
-        "patchline": {
-         "source": [
-          "obj-121",
           0
          ],
          "destination": [
@@ -5855,11 +7427,11 @@
        {
         "patchline": {
          "source": [
-          "obj-126",
+          "obj-127",
           0
          ],
          "destination": [
-          "obj-127",
+          "obj-128",
           0
          ]
         }
@@ -5867,7 +7439,295 @@
        {
         "patchline": {
          "source": [
-          "obj-127",
+          "obj-128",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-131",
+          0
+         ],
+         "destination": [
+          "obj-132",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-132",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-135",
+          0
+         ],
+         "destination": [
+          "obj-136",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-136",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-139",
+          0
+         ],
+         "destination": [
+          "obj-140",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-140",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-143",
+          0
+         ],
+         "destination": [
+          "obj-144",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-144",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-147",
+          0
+         ],
+         "destination": [
+          "obj-148",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-148",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-156",
+          0
+         ],
+         "destination": [
+          "obj-157",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-157",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-159",
+          0
+         ],
+         "destination": [
+          "obj-160",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-160",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-162",
+          0
+         ],
+         "destination": [
+          "obj-163",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-163",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-165",
+          0
+         ],
+         "destination": [
+          "obj-166",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-166",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-168",
+          0
+         ],
+         "destination": [
+          "obj-169",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-169",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-171",
+          0
+         ],
+         "destination": [
+          "obj-172",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-172",
+          0
+         ],
+         "destination": [
+          "obj-2",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-174",
+          0
+         ],
+         "destination": [
+          "obj-175",
+          0
+         ]
+        }
+       },
+       {
+        "patchline": {
+         "source": [
+          "obj-175",
           0
          ],
          "destination": [

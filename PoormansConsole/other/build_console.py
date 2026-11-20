@@ -173,6 +173,7 @@ R_PAIR_COLS, R_PAIR_ROWS, R_BUTTONS = 3, 3, 8
 # loads, and not a slot no profile fills. The jsui works out its place from that offset.
 R_HIDE_DX = 2000
 R_KNOBS = 2 * R_PAIR_COLS * R_PAIR_ROWS
+R_SENDS = 12                          # send dials, one per return track (Live allows 12)
 
 
 def remote_slots(pr):
@@ -198,7 +199,7 @@ tmpl = open(os.path.join(HERE, "pmc_console_template.js"), encoding="utf-8").rea
 os.makedirs(CODE, exist_ok=True)
 with open(os.path.join(CODE, "pmc_console.js"), "w", encoding="utf-8") as f:
     f.write(tmpl.replace("/*PROFILES*/", "var PROFILES = " + json.dumps(profiles, ensure_ascii=False) + ";\n"
-                         + "var R_HIDE_DX = %d;" % R_HIDE_DX))
+                         + "var R_HIDE_DX = %d, R_SENDS = %d;" % (R_HIDE_DX, R_SENDS)))
 
 
 # =============================================================== patcher helpers
@@ -426,6 +427,17 @@ for i in range(R_BUTTONS):
              checkedcolor=rgba("#e8a81e"), uncheckedcolor=rgba("#3a3d41"), bgcolor=rgba("#111214"),
              start_hidden=True)
     rtext("mr_bl%d" % i, [x, BY0 + 62, BW, 20], size=12.0, start_hidden=True)
+
+# SENDS: a row of small dials under the buttons, one per return track (A, B, ...); the jsui
+# shows those the current track has
+SX0, SY0, SW = KX0, BY0 + 92, 56
+for i in range(R_SENDS):
+    x = SX0 + i * SW
+    rtext("mr_sl%d" % i, [x, SY0, SW, 18], size=12.0, start_hidden=True)
+    rcontrol("dial", "mr_sd%d" % i, [x + (SW - 44) // 2, SY0 + 18, 44, 44], "send %d" % i, size=1001,
+             start_hidden=True, **knob_kw)
+    rtext("mr_sv%d" % i, [x, SY0 + 62, SW, 18], size=10.0, color=R_DIM, start_hidden=True)
+assert SX0 + R_SENDS * SW <= MX0 and SY0 + 80 <= R_H, "send row doesn't fit the remote"
 
 # MIX column: GR meter, the track's output meter, volume fader, SOLO, MUTE
 MW = R_W - MX0 - 16

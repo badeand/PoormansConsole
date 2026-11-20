@@ -10,8 +10,9 @@
 //
 // Every strip also shows its Live track's mixer: a stereo output meter under the header
 // (Track output_meter_left/right) and a MIX section at the bottom with SOLO, MUTE and the
-// track volume fader (Track solo/mute, mixer_device volume). Several strips on one track
-// share that track's mixer.
+// track volume fader (Track solo/mute, mixer_device volume), with a send knob per return
+// track (A, B, ...: mixer_device sends) above them. Several strips on one track share that
+// track's mixer.
 //
 // messages: init (from live.thisdevice) · scan · fit (size the open window to the strips)
 //           list <device id> <dB> (meter, from [r pmc_meter])
@@ -20,7 +21,8 @@
 //
 // layout: one column per track; a track with several devices stacks them top to bottom in
 //         processing order (chain order, racks depth-first) between its meter and MIX.
-//         The master track always has a column, last, even without a strip on it.
+//         The return tracks and the master track always have a column (after the other
+//         tracks, as in Live's mixer), even without a strip on them.
 //         A row whose item names "show" (EQ Eight's band switches) is hidden while that
 //         parameter is off, and its device block shrinks to fit.
 //
@@ -57,7 +59,6 @@ var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
 var VU_H = 66;                       // track meter band under the header
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
-var MIX_H = SEC_HEAD + 20 + FADER_H + 16 + 3;
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
 var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)
 
@@ -224,19 +225,33 @@ for (_i = 0; _i < PROFILES.length; _i++) {
 }
 
 // MIX section: below the tallest column (mixY, set by scan), so it lines up across every
-// column. Its cells are relative to the section top.
+// column. Its cells are relative to the section top: the send knobs, two to a row (one per
+// return track, so the same in every column), then SOLO and MUTE, then the fader.
 var TOP_Y = HEAD_H + VU_H + PAD;     // first device block
 var mixY = TOP_Y, totalH = MIN_H;
-var MIX_SEC = { name: "MIX", h: MIX_H };
-var MIX_CELLS = [
-	{ kind: "solo", label: "SOLO", led: "amber", x: 0, y: SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
-	{ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: SEC_HEAD, w: COL_W, h: 20, sec: MIX_SEC },
-	{ kind: "fader", label: "", x: 0, y: SEC_HEAD + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC }
-];
+var MIX_SEC = { name: "MIX", h: 0 };
+var MIX_CELLS = [];
+function mixLayout(nSends) {
+	var y = SEC_HEAD, cells = [];
+	for (var i = 0; i < nSends; i++) {
+		cells.push({ kind: "send", idx: i, label: sendName(i), x: (i % 2) * COL_W,
+			y: y + Math.floor(i / 2) * ROW_H.knob, w: COL_W, h: ROW_H.knob, sec: MIX_SEC });
+	}
+	y += Math.ceil(nSends / 2) * ROW_H.knob;
+	cells.push({ kind: "solo", label: "SOLO", led: "amber", x: 0, y: y, w: COL_W, h: 20, sec: MIX_SEC });
+	cells.push({ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: y, w: COL_W, h: 20, sec: MIX_SEC });
+	cells.push({ kind: "fader", label: "", x: 0, y: y + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC });
+	MIX_CELLS = cells;
+	MIX_SEC.h = y + 20 + FADER_H + 16 + 3;
+}
+// a send's name, as Live letters its return tracks: A, B, ...
+function sendName(i) { return String.fromCharCode(65 + i); }
+mixLayout(0);
 
 // ------------------------------------------------------------------ model
 var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y, h}
 var cols = [];          // one per track: {track, strips (processing order), h}
+var returns = [];       // the return tracks, in order (send i goes to returns[i])
 var byDev = {};         // device id -> strip
 var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
 var lastTitle = null;   // last title-bar click {dev, edit, before (fold state), t}, for double-clicks
@@ -326,6 +341,7 @@ function teardown() {
 	observers = [];
 	strips = [];
 	cols = [];
+	returns = [];
 	byDev = {};
 	drag = null;
 	rem.st = null;
@@ -402,20 +418,22 @@ function scanDevice(did, track, found, depth) {
 function scan() {
 	if (!ready) return;
 	teardown();
-	var found = [], tids = [], masterTr = null;
+	var found = [], tids = [], trs = [];
 	diag = [];
 	try {
 		var song = cursor("live_set");
-		var master = ids(song.get("master_track"));
-		tids = ids(song.get("tracks")).concat(ids(song.get("return_tracks"))).concat(master);
+		var master = ids(song.get("master_track")), rids = ids(song.get("return_tracks"));
+		tids = ids(song.get("tracks")).concat(rids).concat(master);
 		for (var t = 0; t < tids.length; t++) {
 			var ta = cursor("id " + tids[t]);
 			var track = {
-				id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), hasStrip: 0,
-				master: tids[t] == master[0], api: null, mute: 0, solo: 0, viaSolo: 0, vol: null,
+				id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), watched: 0,
+				master: tids[t] == master[0], ret: rids.indexOf(tids[t]) >= 0, api: null,
+				mute: 0, solo: 0, viaSolo: 0, vol: null, sends: [],
 				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0
 			};
-			if (track.master) masterTr = track;
+			trs.push(track);
+			if (track.ret) returns.push(track);
 			var devs = ids(ta.get("devices"));
 			for (var d = 0; d < devs.length; d++) {
 				try { scanDevice(devs[d], track, found, 0); } catch (e) { post("PoormansConsole: device " + devs[d] + ": " + e + "\n"); }
@@ -444,10 +462,6 @@ function scan() {
 	for (var i = 0; i < found.length; i++) {
 		var f = found[i];
 		var st = { track: f.track, dev: f.dev, prof: f.prof, p: {}, gr: 0 };
-		if (!f.track.hasStrip) {
-			f.track.hasStrip = 1;
-			watchTrack(f.track);
-		}
 		for (var name in f.prof.names) {
 			if (f.pids[name]) st.p[name] = watchParam(f.pids[name], f.prof, name);
 		}
@@ -456,26 +470,22 @@ function scan() {
 		byDev[f.dev] = st;
 	}
 
-	// one column per track; `found` is in track order and each track's devices in chain
-	// order (racks depth-first), so a column stacks its devices top to bottom as they process
-	var colOf = {};
-	for (i = 0; i < strips.length; i++) {
-		var s = strips[i], col = colOf[s.track.id];
-		if (!col) {
-			col = { track: s.track, strips: [], h: TOP_Y, i: cols.length };
-			colOf[s.track.id] = col;
-			cols.push(col);
-		}
-		s.col = col.i;
-		col.strips.push(s);
+	// one column per track with a strip, and per return track and the master track even
+	// without one (after the others, as in Live's mixer). `found` is in track order and each
+	// track's devices in chain order (racks depth-first), so a column stacks its devices top
+	// to bottom as they process.
+	var onTrack = {};
+	for (i = 0; i < strips.length; i++)
+		(onTrack[strips[i].track.id] = onTrack[strips[i].track.id] || []).push(strips[i]);
+	for (t = 0; t < trs.length; t++) {
+		var tr = trs[t], ss = onTrack[tr.id] || [];
+		if (!ss.length && !tr.ret && !tr.master) continue;
+		watchTrack(tr);
+		var col = { track: tr, strips: ss, h: TOP_Y, i: cols.length };
+		for (var k = 0; k < ss.length; k++) ss[k].col = col.i;
+		cols.push(col);
 	}
-	// the master track always has a column (last, as in Live's mixer), with no strips
-	// when it has no device the console knows
-	if (masterTr && !masterTr.hasStrip) {
-		masterTr.hasStrip = 1;
-		watchTrack(masterTr);
-		cols.push({ track: masterTr, strips: [], h: TOP_Y, i: cols.length });
-	}
+	mixLayout(returns.length);
 	layout();
 	remoteRetarget();
 
@@ -502,7 +512,7 @@ function layout() {
 		col.h = y;
 		mixY = Math.max(mixY, y);
 	}
-	totalH = mixY + MIX_H + PAD;
+	totalH = mixY + MIX_SEC.h + PAD;
 }
 
 // a "show" parameter changed (an EQ Eight band switched on or off): lay out again every strip
@@ -548,6 +558,8 @@ function openEditor(st) {
 }
 
 function watchTrack(tr) {
+	if (tr.watched) return;
+	tr.watched = 1;
 	var path = "id " + tr.id;
 	obs(path, "name", function (v) { tr.name = strOf(v); dirty = 1; });
 	obs(path, "color", function (v) { tr.color = Number(v[0]); dirty = 1; });
@@ -579,7 +591,10 @@ function watchTrack(tr) {
 		var md = ids(tr.api.get("mixer_device"));
 		var vid = md.length ? ids(cursor("id " + md[0]).get("volume")) : [];
 		if (vid.length) tr.vol = watchParam(vid[0], null, "Volume");
-	} catch (e) { post("PoormansConsole: volume " + tr.name + ": " + e + "\n"); }
+		// sends: one per return track, in return order; the master track has none
+		var sids = md.length && !tr.master ? ids(cursor("id " + md[0]).get("sends")) : [];
+		for (var i = 0; i < sids.length; i++) tr.sends.push(watchParam(sids[i], null, "Send " + sendName(i)));
+	} catch (e) { post("PoormansConsole: volume/sends " + tr.name + ": " + e + "\n"); }
 }
 
 function meterIn(tr, ch, v) {
@@ -750,7 +765,7 @@ function active(st, cell) {
 // A mira.frame in the device's [p PoormansRemote] subpatcher (varname "miraremote", opened
 // with MIRA) holds a fixed bank of plain Max UI objects (Mira can't
 // mirror this jsui): 18 dials in pairs, 8 toggles, a GR bar, the track's meter, volume
-// fader, SOLO and MUTE, PREV/NEXT to step through the track's devices, and PREV TRK/NEXT TRK
+// fader, SOLO and MUTE, a row of R_SENDS send dials (the track's sends, A, B, ...), PREV/NEXT to step through the track's devices, and PREV TRK/NEXT TRK
 // to step through the tracks with strips. They show the current strip: Live's appointed device (the one
 // selected in Device View) when it's a strip, else the strip already shown when it's on the
 // selected track, else the selected track's first strip, else the last one shown. The slot
@@ -829,10 +844,11 @@ function rcolor(name, attr, c) {
 	rsend(name, attr, Math.round(c[0] * 1000) / 1000, Math.round(c[1] * 1000) / 1000,
 		Math.round(c[2] * 1000) / 1000, 1);
 }
-function rknobColor(i, cap) {
-	var c = CAP[cap] || CAP.grey, light = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55;
-	rcolor("mr_kd" + i, "bgcolor", c);
-	rcolor("mr_kd" + i, "needlecolor", light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]);
+function rknobColor(i, cap) { rdialColor("mr_kd" + i, CAP[cap] || CAP.grey); }
+function rdialColor(name, c) {
+	var light = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55;
+	rcolor(name, "bgcolor", c);
+	rcolor(name, "needlecolor", light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]);
 }
 function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
 function rpos(name, p) {
@@ -905,6 +921,17 @@ function remoteTick() {
 	rtext("mr_tnextl", nt.tnext ? "NEXT TRK" : "");
 	rpos("mr_vol", tr ? tr.vol : null);
 	rvalue("mr_volv", tr ? tr.vol : null);
+	// sends: the track's, capped in each return track's colour (the master track has none)
+	for (i = 0; i < R_SENDS; i++) {
+		p = tr ? tr.sends[i] || null : null;
+		rshow("mr_sl" + i, p);
+		rshow("mr_sd" + i, p);
+		rshow("mr_sv" + i, p);
+		if (p) rdialColor("mr_sd" + i, returns[i] ? trackRGB(returns[i].color) : CAP.grey);
+		rtext("mr_sl" + i, p ? sendName(i) : "");
+		rpos("mr_sd" + i, p);
+		rvalue("mr_sv" + i, p);
+	}
 
 	// meters at half the redraw rate (~15 fps): every value goes over the network to Mira
 	if (rem.frame++ & 1) return;
@@ -960,12 +987,14 @@ function remote(kind, slot, v) {
 	v = Number(v);
 	if (kind == "k") name = "mr_kd" + slot;
 	else if (kind == "b") name = "mr_bt" + slot;
+	else if (kind == "send") name = "mr_sd" + slot;
 	else name = "mr_" + kind;
 	rem.touch[name] = Date.now();
 	delete rLast[name + " set"];        // re-sync it once the touch is over
 	if (!st) return;
 	if (kind == "solo" || kind == "mute") { setTrack(st.track, kind, v ? 1 : 0); return; }
 	if (kind == "vol") p = st.track.vol;
+	else if (kind == "send") p = st.track.sends[slot] || null;
 	else {
 		s = st.prof.remote[kind] ? st.prof.remote[kind][slot] : null;
 		p = s ? st.p[s[0]] : null;
@@ -1204,6 +1233,7 @@ function drawMix(x0, tr) {
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
 		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
+		if (cell.kind == "send") { drawSend(x0, cell, tr.sends[cell.idx]); continue; }
 		if (tr.master) continue;       // the master track has no solo or mute: no buttons
 		var bx = x0 + cell.x + 3, by = mixY + cell.y + 3, bw = cell.w - 6;
 		drawButton(bx, by, bw, 14, tr[cell.kind], cell.label, cell.led);
@@ -1214,6 +1244,15 @@ function drawMix(x0, tr) {
 			mgraphics.stroke();
 		}
 	}
+}
+
+// a send knob, capped in its return track's colour; none where the track has no such send
+// (the master track)
+function drawSend(x0, cell, p) {
+	if (!p) return;
+	var cx = x0 + cell.x + cell.w / 2, cy = mixY + cell.y, rt = returns[cell.idx];
+	textC(cell.label, cx, cy + 9, 7, C.dim, false);
+	drawKnob(cx, cy + 12 + KNOB_D / 2, KNOB_D, toPos(p, p.value), rt ? trackRGB(rt.color) : CAP.grey, 1);
 }
 
 // one column per track: header, track meter, the track's devices top to bottom in
@@ -1380,8 +1419,11 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	var c = h.cell;
 	if (c.kind == "meter") return;
 	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.tr, c.kind); return; }
-	if (c.kind != "fader" && !active(h.st, c)) return;      // the device is off
-	var p = c.kind == "fader" ? h.tr.vol : h.st.p[c.param];
+	var p = mixParam(h.tr, c);
+	if (p === undefined) {
+		if (!active(h.st, c)) return;      // the device is off
+		p = h.st.p[c.param];
+	}
 	if (!p) return;
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
 	drag = {
@@ -1418,11 +1460,20 @@ function ondblclick(x, y) {
 		if (cols[h.i].strips.length == 1) openEditor(h.st);
 		return;
 	}
-	if (h.cell.kind != "knob" && h.cell.kind != "fader") return;
+	if (h.cell.kind != "knob" && h.cell.kind != "fader" && h.cell.kind != "send") return;
 	if (h.cell.kind == "knob" && !active(h.st, h.cell)) return;
-	var p = h.cell.kind == "fader" ? h.tr.vol : h.st.p[h.cell.param];
+	var p = mixParam(h.tr, h.cell);
+	if (p === undefined) p = h.st.p[h.cell.param];
 	drag = null;
 	if (p && p.def !== null) setParam(p, p.def);
+}
+
+// the track parameter a MIX cell edits (null when the track has none, e.g. the master's
+// sends); undefined for a device cell
+function mixParam(tr, cell) {
+	if (cell.kind == "fader") return tr.vol;
+	if (cell.kind == "send") return tr.sends[cell.idx] || null;
+	return undefined;
 }
 
 function selectTrack(tid) {
