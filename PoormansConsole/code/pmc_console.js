@@ -884,6 +884,8 @@ function remoteTick() {
 	var tr = st ? st.track : null, hasGR = !!(st && st.prof.meter);
 	rtext("mr_grl", hasGR ? "GR" : "");
 	var mix = !!(tr && !tr.master);
+	rshow("mr_solo", mix);
+	rshow("mr_mute", mix);
 	rtext("mr_solol", mix ? "SOLO" : "");
 	rtext("mr_mutel", mix ? "MUTE" : "");
 	if (!rtouched("mr_solo")) rsend("mr_solo", "set", mix && tr.solo ? 1 : 0);
@@ -1203,14 +1205,8 @@ function drawMix(x0, tr) {
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
 		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
+		if (tr.master) continue;       // the master track has no solo or mute: no buttons
 		var bx = x0 + cell.x + 3, by = mixY + cell.y + 3, bw = cell.w - 6;
-		if (tr.master) {
-			mgraphics.push_group();
-			drawButton(bx, by, bw, 14, 0, cell.label, cell.led);
-			mgraphics.pop_group_to_source();
-			mgraphics.paint_with_alpha(0.3);
-			continue;
-		}
 		drawButton(bx, by, bw, 14, tr[cell.kind], cell.label, cell.led);
 		if (cell.kind == "mute" && tr.viaSolo && !tr.mute) {   // implicitly muted by another solo
 			rgba(LED.red, 0.8);
