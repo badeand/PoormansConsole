@@ -20,6 +20,7 @@
 //
 // layout: one column per track; a track with several devices stacks them top to bottom in
 //         processing order (chain order, racks depth-first) between its meter and MIX.
+//         The master track always has a column, last, even without a strip on it.
 //         A row whose item names "show" (EQ Eight's band switches) is hidden while that
 //         parameter is off, and its device block shrinks to fit.
 //
@@ -401,7 +402,7 @@ function scanDevice(did, track, found, depth) {
 function scan() {
 	if (!ready) return;
 	teardown();
-	var found = [], tids = [];
+	var found = [], tids = [], masterTr = null;
 	diag = [];
 	try {
 		var song = cursor("live_set");
@@ -414,6 +415,7 @@ function scan() {
 				master: tids[t] == master[0], api: null, mute: 0, solo: 0, viaSolo: 0, vol: null,
 				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0
 			};
+			if (track.master) masterTr = track;
 			var devs = ids(ta.get("devices"));
 			for (var d = 0; d < devs.length; d++) {
 				try { scanDevice(devs[d], track, found, 0); } catch (e) { post("PoormansConsole: device " + devs[d] + ": " + e + "\n"); }
@@ -466,6 +468,13 @@ function scan() {
 		}
 		s.col = col.i;
 		col.strips.push(s);
+	}
+	// the master track always has a column (last, as in Live's mixer), with no strips
+	// when it has no device the console knows
+	if (masterTr && !masterTr.hasStrip) {
+		masterTr.hasStrip = 1;
+		watchTrack(masterTr);
+		cols.push({ track: masterTr, strips: [], h: TOP_Y, i: cols.length });
 	}
 	layout();
 	remoteRetarget();
@@ -663,7 +672,7 @@ function list() {
 }
 
 function contentSize() {
-	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), strips.length ? totalH : MIN_H];
+	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), cols.length ? totalH : MIN_H];
 }
 
 // the jsui box follows the strip count; the window itself is only sized on "fit", which the
@@ -912,10 +921,13 @@ function remoteNeighbours(st) {
 }
 
 // the columns (tracks with strips, in track order) before and after `st`'s
+// (the master column can have none; the remote shows a strip, so it skips that)
 function remoteTracks(st) {
-	var k = st ? st.col : -1;
+	var k = st ? st.col : -1, prev = null, next = null, i;
 	if (!(k >= 0 && k < cols.length)) return { tprev: null, tnext: null };
-	return { tprev: cols[k - 1] || null, tnext: cols[k + 1] || null };
+	for (i = k - 1; i >= 0 && !prev; i--) if (cols[i].strips.length) prev = cols[i];
+	for (i = k + 1; i < cols.length && !next; i++) if (cols[i].strips.length) next = cols[i];
+	return { tprev: prev, tnext: next };
 }
 
 // "remote <kind> <slot> <value>" from a remote control
@@ -1319,38 +1331,44 @@ function paint() {
 	rgba(C.bg);
 	mgraphics.rectangle(0, 0, sz[0], sz[1]);
 	mgraphics.fill();
-	if (!strips.length) {
+	if (!cols.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
 		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
 	for (var i = 0; i < cols.length; i++) drawColumn(i);
+	if (!strips.length) {      // only the master column: say how to get strips, beside it
+		var hx = PAD + cols.length * STRIP_W, hw = sz[0] - hx;
+		textC("No channel strips found.", hx + hw / 2, sz[1] / 2 - 6, 11, C.text);
+		textC(fitText("Add SSL4KG, Compressor, EQ Eight...", hw - 8, 9), hx + hw / 2, sz[1] / 2 + 10, 9, C.dim, false);
+	}
 	drawPopup();
 }
 
 // ------------------------------------------------------------------ mouse
-function hitCells(cells, st, i, oy, lx, ly) {
+function hitCells(cells, st, tr, i, oy, lx, ly) {
 	for (var c = 0; c < cells.length; c++) {
 		var k = cells[c];
-		if (lx >= k.x && lx < k.x + k.w && ly >= k.y && ly < k.y + k.h) return { st: st, i: i, cell: k, oy: oy };
+		if (lx >= k.x && lx < k.x + k.w && ly >= k.y && ly < k.y + k.h) return { st: st, tr: tr, i: i, cell: k, oy: oy };
 	}
 	return null;
 }
 
-// -> {st, i (column), head: 1, dev: 1 (a device title bar), edit: 1 (its wrench)}
-//    or {st, i, cell, oy (cell y offset)}
+// -> {st, tr, i (column), head: 1, dev: 1 (a device title bar), edit: 1 (its wrench)}
+//    or {st, tr, i, cell, oy (cell y offset)}; st is undefined on the header and MIX of a
+//    column without strips (the master track's)
 function hit(x, y) {
 	var i = Math.floor((x - PAD) / STRIP_W);
 	if (i < 0 || i >= cols.length) return null;
 	var col = cols[i], lx = x - PAD - i * STRIP_W;
-	if (y < HEAD_H) return { st: col.strips[0], i: i, head: 1 };
-	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], i, mixY, lx, y - mixY);
+	if (y < HEAD_H) return { st: col.strips[0], tr: col.track, i: i, head: 1 };
+	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], col.track, i, mixY, lx, y - mixY);
 	for (var s = 0; s < col.strips.length; s++) {
 		var st = col.strips[s];
 		if (y < st.y || y >= st.y + st.h) continue;
-		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
+		if (y < st.y + DEV_H) return { st: st, tr: col.track, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
 		if (folded[st.dev]) return null;
-		return hitCells(st.lay.cells, st, i, st.y, lx, y - st.y);
+		return hitCells(st.lay.cells, st, col.track, i, st.y, lx, y - st.y);
 	}
 	return null;
 }
@@ -1360,14 +1378,14 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	if (!h) return;
 	if (h.head) {
 		if (h.dev) titleClick(h.st, h.edit);
-		selectTrack(h.st.track.id);
+		selectTrack(h.tr.id);
 		return;
 	}
 	var c = h.cell;
 	if (c.kind == "meter") return;
-	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.st.track, c.kind); return; }
+	if (c.kind == "solo" || c.kind == "mute") { toggleTrack(h.tr, c.kind); return; }
 	if (c.kind != "fader" && !active(h.st, c)) return;      // the device is off
-	var p = c.kind == "fader" ? h.st.track.vol : h.st.p[c.param];
+	var p = c.kind == "fader" ? h.tr.vol : h.st.p[c.param];
 	if (!p) return;
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
 	drag = {
@@ -1406,7 +1424,7 @@ function ondblclick(x, y) {
 	}
 	if (h.cell.kind != "knob" && h.cell.kind != "fader") return;
 	if (h.cell.kind == "knob" && !active(h.st, h.cell)) return;
-	var p = h.cell.kind == "fader" ? h.st.track.vol : h.st.p[h.cell.param];
+	var p = h.cell.kind == "fader" ? h.tr.vol : h.st.p[h.cell.param];
 	drag = null;
 	if (p && p.def !== null) setParam(p, p.def);
 }
