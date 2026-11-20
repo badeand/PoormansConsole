@@ -1,0 +1,16 @@
+{
+ "id": "live_reverb",
+ "label": "Reverb",
+ "native": ["Reverb"],
+ "sections": [
+  {"name": "REVERB", "enable": "Device On", "rows": [
+   [{"knob": "PreDelay", "label": "PREDELAY", "cap": "grey"},
+    {"knob": "Room Size", "label": "SIZE", "cap": "grey"}],
+   [{"knob": "Decay Time", "label": "DECAY", "cap": "grey"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Stereo Image", "label": "WIDTH", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "red"},
+    {"button": "Freeze On", "label": "FREEZE", "led": "amber"}]
+  ]}
+ ]
+}

@@ -130,6 +130,7 @@ Live's own devices get a column too, each with the track's meter and MIX section
 | `live_utility` | Utility (`StereoGain`) | gain, width, balance, mono, L/R phase |
 | `live_echo` | Echo (`Echo`) | left delay time (synced, 16ths), feedback, reverb, mix, on |
 | `live_saturator` | Saturator (`Saturator`) | drive, type, output, mix, on |
+| `live_reverb` | Reverb (`Reverb`) | predelay, size, decay, mix, width, freeze |
 
 A native profile has `"native": ["<class_name>", ...]` in place of `match` and `source`, and
 uses the parameter names the Live API reports. The build can't check those names, so after
