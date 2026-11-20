@@ -335,12 +335,15 @@ def draw(pictures):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def console_job(tracks, crop=None):
-    """A console picture of [(track name, track colour, [fake_device(...), ...]), ...].
-    crop="device": only the device block of a one-device set, without the track header,
-    track meter and MIX section."""
-    job = {"kind": "console", "console_js": CONSOLE_JS, "tracks": [
-        {"name": n, "color": c, "devices": ds} for n, c, ds in tracks]}
+def console_job(tracks, crop=None, returns=()):
+    """A console picture of [(track name, track colour, [fake_device(...), ...], sends?), ...],
+    sends being one level (0..1) per return track. returns: the return tracks, in the same
+    form. The set always has a master track. crop="device": only the device block of a
+    one-device set, without the track header, track meter and MIX section."""
+    def track(t):
+        return {"name": t[0], "color": t[1], "devices": t[2], "sends": list(t[3]) if len(t) > 3 else []}
+    job = {"kind": "console", "console_js": CONSOLE_JS, "tracks": [track(t) for t in tracks],
+           "returns": [track(t) for t in returns]}
     if crop:
         job["crop"] = crop
     return job

@@ -7,10 +7,12 @@
 // job = {"jobs": [ {"kind": "console", ...} | {"kind": "strip", ...} ]}
 //
 // console: runs the generated PoormansConsole/code/pmc_console.js as it is, against a mock
-//          Live API holding a fake Live Set ({"tracks": [{"name", "color", "devices": [{
-//          "class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max", "quant",
-//          "value", "def"}]}]}]}), calls init() and paint(), and writes what it draws. A device
-//          with "fold": true is folded to its title bar, as a click on it would. With
+//          Live API holding a fake Live Set ({"tracks": [{"name", "color", "sends"?: [0..1, ...],
+//          "devices": [{"class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max",
+//          "quant", "value", "def"}]}]}], "returns"?: [same as tracks]}) and a master track,
+//          calls init() and paint(), and writes what it draws. Every track and return track
+//          has one send per return track (at its "sends" level, else off); the master has
+//          none. A device with "fold": true is folded to its title bar, as a click on it would. With
 //          "crop": "device" the picture shows only the device block of a one-device set,
 //          without the track header, track meter and MIX section.
 // strip:   draws a wrapper's panel as Live shows it: the presentation view of its generated
@@ -166,8 +168,9 @@ function fakeLive(set) {
 	const objs = {};
 	let next = 1;
 	function add(o) { const id = next++; objs[id] = o; return id; }
-	const trackIds = [], grOf = {}, foldIds = [];
-	for (const t of set.tracks) {
+	const trackIds = [], returnIds = [], grOf = {}, foldIds = [];
+	const nSends = (set.returns || []).length;
+	for (const t of set.tracks.concat(set.returns || [])) {
 		const devIds = [];
 		for (const d of t.devices) {
 			const pids = d.params.map(p => add({
@@ -179,21 +182,26 @@ function fakeLive(set) {
 			if (d.fold) foldIds.push(did);
 			devIds.push(did);
 		}
-		trackIds.push(track(t.name, t.color, devIds));
+		const sends = [];
+		for (let i = 0; i < nSends; i++)
+			sends.push(add({ name: "Send " + String.fromCharCode(65 + i), min: 0, max: 1, is_quantized: 0,
+				value: (t.sends || [])[i] || 0, default_value: 0 }));
+		(trackIds.length < set.tracks.length ? trackIds : returnIds).push(track(t.name, t.color, devIds, sends));
 	}
 	// the master track: no devices, a volume and a pan, no sends
-	const masterId = track("Master", 0x5D5D5D, []);
-	function track(name, color, devIds) {
+	const masterId = track("Master", 0x5D5D5D, [], []);
+	const allIds = trackIds.concat(returnIds, [masterId]);
+	function track(name, color, devIds, sends) {
 		const vol = add({ name: "Track Volume", min: 0, max: 1, is_quantized: 0, value: 0.85, default_value: 0.85, _str: "0.0 dB" });
 		const pan = add({ name: "Track Panning", min: -1, max: 1, is_quantized: 0, value: 0, default_value: 0, _str: "C" });
-		const mixer = add({ volume: [vol], panning: [pan] });
+		const mixer = add({ volume: [vol], panning: [pan], sends });
 		return add({
 			name, color, devices: devIds, mute: 0, solo: 0, muted_via_solo: 0,
 			has_audio_output: 1, mixer_device: [mixer], output_meter_left: 0, output_meter_right: 0
 		});
 	}
 	const named = {
-		"live_set": { tracks: trackIds, return_tracks: [], master_track: [masterId], appointed_device: [] },
+		"live_set": { tracks: trackIds, return_tracks: returnIds, master_track: [masterId], appointed_device: [] },
 		"live_set view": { selected_track: [] },
 		"live_app view": {}
 	};
@@ -227,10 +235,10 @@ function fakeLive(set) {
 		if (this._o._str) return this._o._str;
 		return String(Math.round(Number(v) * 10) / 10);
 	};
-	// fire every observer of `prop` on track `t` (index into set.tracks; one past the end is
-	// the master track)
+	// fire every observer of `prop` on track `t`: an index into the tracks, then the return
+	// tracks, then the master track
 	function fire(t, prop, v) {
-		const id = t < trackIds.length ? trackIds[t] : masterId;
+		const id = allIds[t];
 		for (const o of observers)
 			if (o._cb && o.id === id && o._prop === prop) o._cb([prop, v]);
 	}
@@ -255,12 +263,12 @@ function renderConsole(job) {
 	vm.runInContext(fs.readFileSync(job.console_js, "utf8"), ctx, { filename: job.console_js });
 	ctx.init();
 	const strips = vm.runInContext("strips", ctx);
-	const want = job.tracks.reduce((n, t) => n + t.devices.length, 0);
+	const want = job.tracks.concat(job.returns || []).reduce((n, t) => n + t.devices.length, 0);
 	if (strips.length !== want)
 		throw new Error("the console found " + strips.length + " of " + want + " devices:\n  " + log.join("\n  "));
-	// a signal on every track and the master (the peak a little above the level), and GR on the
+	// a signal on every track, return and the master (the peak a little above the level), and GR on the
 	// strips with a meter
-	job.tracks.concat([null]).forEach((t, i) => {
+	job.tracks.concat(job.returns || [], [null]).forEach((t, i) => {
 		for (const [prop, a, b] of [["output_meter_left", 0.74, 0.62], ["output_meter_right", 0.71, 0.58]]) {
 			live.fire(i, prop, a);
 			live.fire(i, prop, b);
