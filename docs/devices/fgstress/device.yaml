@@ -15,12 +15,9 @@ features:
   - "Attack, release, mix and a stepped RATIO (1:1 to 20:1, 10:1 Opto and Nuke)"
   - "Detector HP, Detector Peak and Stereo Link switches"
   - "DIST (off, Dist 2, Dist 3) and AUDIO HP"
-  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "GR meter fed by the plug-in"
   - "EDIT opens the FG-Stress editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "VM FG-Stress VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3)"
 links:
   - title: FGStress README (parameter map, rebuilding)
     path: wrappers/FGStress/README.md

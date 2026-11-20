@@ -4,14 +4,6 @@
 
 Slate Digital's FG-116 Blue Series FET compressors, Vintage and Modern in one switchable panel.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Compressor |
-| Plug-in | VM FG-116 Vintage, VM FG-116 Modern by Slate Digital (VST3) |
-| Device file | [`dist/PoormansConsole/FG116.amxd`](../../../dist/PoormansConsole/FG116.amxd) |
-| Console profile | [`PoormansConsole/profiles/fg116.json`](../../../PoormansConsole/profiles/fg116.json) |
-
 A Max for Live audio effect that hosts one of the two licensed FG-116 Blue Series VST3s, Slate Digital's FET compressors, inside the vst3host~ external and swaps between them from a model selector. The plug-ins share the same parameters, so every setting carries over. The panel and the PoormansConsole column take on the selected model's faceplate: silver with white caps for Vintage, blue with black caps for Modern. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
@@ -32,40 +24,10 @@ The device as it shows in its track's column in PoormansConsole.
 - Input and output (-60 to 0 dB), ratio 4, 8, 12 or 20:1, attack and release 1 to 7
 - COMP on/off, Circuit 1/2 and sidechain high-pass switches
 - MIX for parallel compression, and input and output gain in dB
-- GR meter fed by the plug-in through IGainReductionInfo
+- GR meter fed by the plug-in
 - EDIT opens the selected plug-in's editor; its full state is saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- VM FG-116 Vintage and VM FG-116 Modern VST3s, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| INPUT | ON | button | `Device On` |
-| INPUT | MODEL | knob | `FET Model` |
-| INPUT | INPUT | knob | `Input` |
-| COMP | ATTACK | knob | `Attack` |
-| COMP | RELEASE | knob | `Release` |
-| COMP | RATIO | knob | `Ratio` |
-| COMP | MIX | knob | `Mix` |
-| COMP | COMP | button | `Compression` |
-| COMP | CIRC 1 / CIRC 2 | button | `Circuit` |
-| COMP | SC HP | button | `Sidechain HP` |
-| COMP | GR | meter | gain reduction |
-| OUTPUT | OUTPUT | knob | `Output` |
-| OUTPUT | IN dB | knob | `Input Gain` |
-| OUTPUT | OUT dB | knob | `Output Gain` |
 
 ## Links
 
 - [FG116 README (parameter map, rebuilding)](../../../wrappers/FG116/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

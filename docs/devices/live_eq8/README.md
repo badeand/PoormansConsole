@@ -4,13 +4,6 @@
 
 Live's eight-band EQ, with every band's gain and frequency in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | EQ |
-| Live device | EQ Eight (Live API class `Eq8`) |
-| Console profile | [`PoormansConsole/profiles/live_eq8.json`](../../../PoormansConsole/profiles/live_eq8.json) |
-
 Live's built-in EQ Eight. PoormansConsole shows the gain and frequency of each band that's switched on (curve A), from band 8 at the top to band 1 at the bottom, in the band colours of a console EQ. A band switched off in Live is hidden, and the column closes up. Filter types, Q and the band switches stay in Live's own device.
 
 ## In Live
@@ -30,38 +23,3 @@ The device as it shows in its track's column in PoormansConsole.
 - Output gain and Scale
 - ON switches the device; the EQ section dims while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| EQ | 8 | knob | `8 Gain A` |
-| EQ | Hz | knob | `8 Frequency A` |
-| EQ | 7 | knob | `7 Gain A` |
-| EQ | Hz | knob | `7 Frequency A` |
-| EQ | 6 | knob | `6 Gain A` |
-| EQ | Hz | knob | `6 Frequency A` |
-| EQ | 5 | knob | `5 Gain A` |
-| EQ | Hz | knob | `5 Frequency A` |
-| EQ | 4 | knob | `4 Gain A` |
-| EQ | Hz | knob | `4 Frequency A` |
-| EQ | 3 | knob | `3 Gain A` |
-| EQ | Hz | knob | `3 Frequency A` |
-| EQ | 2 | knob | `2 Gain A` |
-| EQ | Hz | knob | `2 Frequency A` |
-| EQ | 1 | knob | `1 Gain A` |
-| EQ | Hz | knob | `1 Frequency A` |
-| EQ | ON | button | `Device On` |
-| OUTPUT | OUTPUT | knob | `Output Gain` |
-| OUTPUT | SCALE | knob | `Scale` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

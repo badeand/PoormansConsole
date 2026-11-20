@@ -19,12 +19,9 @@ features:
   - "Input and output (-60 to 0 dB), ratio 4, 8, 12 or 20:1, attack and release 1 to 7"
   - "COMP on/off, Circuit 1/2 and sidechain high-pass switches"
   - "MIX for parallel compression, and input and output gain in dB"
-  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "GR meter fed by the plug-in"
   - "EDIT opens the selected plug-in's editor; its full state is saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "VM FG-116 Vintage and VM FG-116 Modern VST3s, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/)"
 links:
   - title: FG116 README (parameter map, rebuilding)
     path: wrappers/FG116/README.md

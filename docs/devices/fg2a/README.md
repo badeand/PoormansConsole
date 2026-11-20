@@ -4,14 +4,6 @@
 
 Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Compressor |
-| Plug-in | VM FG-2A by Slate Digital (VST3) |
-| Device file | [`dist/PoormansConsole/FG2A.amxd`](../../../dist/PoormansConsole/FG2A.amxd) |
-| Console profile | [`PoormansConsole/profiles/fg2a.json`](../../../PoormansConsole/profiles/fg2a.json) |
-
 A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital's LA-2A-style optical leveler, inside the vst3host~ external, with a console-style panel on a light faceplate. PoormansConsole draws its column in the same colours. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
@@ -30,36 +22,10 @@ The device as it shows in its track's column in PoormansConsole.
 - HF (the plug-in's High Frequency Filter) and MIX
 - COMP/LIMIT mode and Stereo Link switches
 - Input and output gain in dB
-- GR meter fed by the plug-in through IGainReductionInfo
+- GR meter fed by the plug-in
 - EDIT opens the FG-2A editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- VM FG-2A VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| INPUT | IN dB | knob | `Input Gain` |
-| INPUT | ON | button | `Device On` |
-| LEVELER | PEAK RED | knob | `Peak Reduction` |
-| LEVELER | GAIN | knob | `Gain` |
-| LEVELER | HF | knob | `High Frequency Filter` |
-| LEVELER | MIX | knob | `Mix` |
-| LEVELER | LIMIT | button | `Mode` |
-| LEVELER | LINK | button | `Stereo Link` |
-| LEVELER | GR | meter | gain reduction |
-| OUTPUT | OUT dB | knob | `Output Gain` |
 
 ## Links
 
 - [FG2A README (parameter map, rebuilding)](../../../wrappers/FG2A/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

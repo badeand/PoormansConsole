@@ -4,14 +4,6 @@
 
 Solid State Logic's Native Bus Compressor 2 with an analog needle meter.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Compressor |
-| Plug-in | SSL Native Bus Compressor 2 by Solid State Logic (VST3) |
-| Device file | [`dist/PoormansConsole/SSLBC2.amxd`](../../../dist/PoormansConsole/SSLBC2.amxd) |
-| Console profile | [`PoormansConsole/profiles/sslbc2.json`](../../../PoormansConsole/profiles/sslbc2.json) |
-
 A Max for Live audio effect that hosts the licensed SSL Native Bus Compressor 2 VST3 inside the vst3host~ external, on a panel in the colours of the plug-in's editor. An analog needle meter, on the panel and in the PoormansConsole column, shows the gain reduction the plug-in itself reports.
 
 ## In Live
@@ -31,35 +23,10 @@ The device as it shows in its track's column in PoormansConsole.
 - Ratio from 1.5:1 to 20:1, plus the X setting
 - Sidechain high-pass filter, off or 20 to 185 Hz
 - MIX for parallel compression
-- Needle GR meter from 0 to 20 dB, fed by the plug-in through IGainReductionInfo
+- Needle GR meter from 0 to 20 dB, fed by the plug-in
 - EDIT opens the plug-in's editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- SSL Native Bus Compressor 2 VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| COMP | ON | button | `Device On` |
-| COMP | THRESH | knob | `Threshold` |
-| COMP | MAKEUP | knob | `Makeup` |
-| COMP | ATTACK | knob | `Attack` |
-| COMP | RELEASE | knob | `Release` |
-| COMP | RATIO | knob | `Ratio` |
-| COMP | S/C HPF | knob | `Bus SC HPF` |
-| COMP | MIX | knob | `Mix` |
-| COMP | COMPRESSION | meter | gain reduction |
 
 ## Links
 
 - [SSLBC2 README (parameter map, rebuilding)](../../../wrappers/SSLBC2/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

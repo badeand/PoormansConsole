@@ -4,13 +4,6 @@
 
 Live's Reverb, with predelay, size, decay, mix, width and freeze in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | Reverb |
-| Live device | Reverb (Live API class `Reverb`) |
-| Console profile | [`PoormansConsole/profiles/live_reverb.json`](../../../PoormansConsole/profiles/live_reverb.json) |
-
 Live's built-in Reverb. PoormansConsole shows predelay, room size, decay time, dry/wet, stereo width and the freeze switch in a console column. The input filter, early reflections, chorus, shelving and density stay in Live's own device.
 
 ## In Live
@@ -30,26 +23,3 @@ The device as it shows in its track's column in PoormansConsole.
 - FREEZE holds the reverb tail
 - ON switches the device; its controls dim while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| REVERB | PREDELAY | knob | `PreDelay` |
-| REVERB | SIZE | knob | `Room Size` |
-| REVERB | DECAY | knob | `Decay Time` |
-| REVERB | MIX | knob | `Dry/Wet` |
-| REVERB | WIDTH | knob | `Stereo Image` |
-| REVERB | ON | button | `Device On` |
-| REVERB | FREEZE | button | `Freeze On` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

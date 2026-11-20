@@ -16,12 +16,9 @@ features:
   - "HARD knee, LIN release and fast-attack switches"
   - "Gate threshold, range and release, GATE/EXP switch and fast attack"
   - "MIX for parallel compression, output gain in dB and stereo link"
-  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "GR meter fed by the plug-in"
   - "EDIT opens the FG-Dynamics editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "VM FG-Dynamics VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3)"
 links:
   - title: FGDyn README (parameter map, rebuilding)
     path: wrappers/FGDyn/README.md

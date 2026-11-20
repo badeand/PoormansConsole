@@ -16,12 +16,9 @@ features:
   - "Ratio from 1.5:1 to 20:1, plus the X setting"
   - "Sidechain high-pass filter, off or 20 to 185 Hz"
   - "MIX for parallel compression"
-  - "Needle GR meter from 0 to 20 dB, fed by the plug-in through IGainReductionInfo"
+  - "Needle GR meter from 0 to 20 dB, fed by the plug-in"
   - "EDIT opens the plug-in's editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "SSL Native Bus Compressor 2 VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3)"
 links:
   - title: SSLBC2 README (parameter map, rebuilding)
     path: wrappers/SSLBC2/README.md

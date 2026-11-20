@@ -4,14 +4,6 @@
 
 Slate Digital's VM FG-Dynamics 4K-style compressor and gate in a dark Live panel.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Dynamics |
-| Plug-in | VM FG-Dynamics by Slate Digital (VST3) |
-| Device file | [`dist/PoormansConsole/FGDyn.amxd`](../../../dist/PoormansConsole/FGDyn.amxd) |
-| Console profile | [`PoormansConsole/profiles/fgdyn.json`](../../../PoormansConsole/profiles/fgdyn.json) |
-
 A Max for Live audio effect that hosts the licensed VM FG-Dynamics VST3, Slate Digital's British 4K-style channel compressor and gate/expander, inside the vst3host~ external, with a console-style panel on the plug-in's near-black faceplate. PoormansConsole draws its column in the same colours. The GR meter shows the gain reduction the plug-in itself reports, from the compressor and the gate.
 
 ## In Live
@@ -30,42 +22,10 @@ The device as it shows in its track's column in PoormansConsole.
 - HARD knee, LIN release and fast-attack switches
 - Gate threshold, range and release, GATE/EXP switch and fast attack
 - MIX for parallel compression, output gain in dB and stereo link
-- GR meter fed by the plug-in through IGainReductionInfo
+- GR meter fed by the plug-in
 - EDIT opens the FG-Dynamics editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- VM FG-Dynamics VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| COMP | ON | button | `Device On` |
-| COMP | THRESH | knob | `Comp Threshold` |
-| COMP | RATIO | knob | `Comp Ratio` |
-| COMP | RELEASE | knob | `Comp Release` |
-| COMP | LIN | button | `Comp Linear Release` |
-| COMP | HARD | button | `Comp Knee` |
-| COMP | F.ATK | button | `Comp Fast Attack` |
-| COMP | GR | meter | gain reduction |
-| GATE | THRESH | knob | `Gate Threshold` |
-| GATE | RANGE | knob | `Gate Range` |
-| GATE | RELEASE | knob | `Gate Release` |
-| GATE | GATE / EXP | button | `Expander` |
-| GATE | F.ATK | button | `Gate Fast Attack` |
-| OUTPUT | MIX | knob | `Mix` |
-| OUTPUT | OUT | knob | `Output Gain` |
-| OUTPUT | LINK | button | `Stereo Link` |
 
 ## Links
 
 - [FGDyn README (parameter map, rebuilding)](../../../wrappers/FGDyn/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

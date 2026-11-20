@@ -4,13 +4,6 @@
 
 Live's console-style three-band EQ, in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | EQ |
-| Live device | Channel EQ (Live API class `ChannelEq`) |
-| Console profile | [`PoormansConsole/profiles/live_channeleq.json`](../../../PoormansConsole/profiles/live_channeleq.json) |
-
 Live's built-in Channel EQ, a simple three-band EQ in the style of a mixing console, with a high-pass filter. PoormansConsole shows all of its controls in a console column.
 
 ## In Live
@@ -29,26 +22,3 @@ The device as it shows in its track's column in PoormansConsole.
 - High-pass filter switch (HPF) and output gain
 - ON switches the device; the EQ section dims while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| EQ | HIGH | knob | `High Gain` |
-| EQ | MID | knob | `Mid Gain` |
-| EQ | Hz | knob | `Mid Freq` |
-| EQ | LOW | knob | `Low Gain` |
-| EQ | ON | button | `Device On` |
-| EQ | HPF | button | `Highpass On` |
-| OUTPUT | OUTPUT | knob | `Gain` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

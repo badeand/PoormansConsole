@@ -13,6 +13,3 @@ features:
   - Reverb level and dry/wet
   - ON switches the device; its controls dim while it's off
   - Double-click the title bar to show the device in Device View
-requirements:
-  - Live 12 with Max for Live
-  - PoormansConsole on the Master track

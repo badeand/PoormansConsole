@@ -19,9 +19,6 @@ features:
   - "Input and output gain in dB"
   - "EDIT opens the selected plug-in's editor; its full state is saved with the Live Set"
   - "No GR meter: the plug-ins report 0 dB of gain reduction"
-requirements:
-  - Live 12 with Max for Live
-  - "VM New York, VM London and VM Hollywood VST3s, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/)"
 links:
   - title: VTC README (parameter map, rebuilding)
     path: wrappers/VTC/README.md

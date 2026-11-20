@@ -15,12 +15,9 @@ features:
   - "HF (the plug-in's High Frequency Filter) and MIX"
   - "COMP/LIMIT mode and Stereo Link switches"
   - "Input and output gain in dB"
-  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "GR meter fed by the plug-in"
   - "EDIT opens the FG-2A editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "VM FG-2A VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3)"
 links:
   - title: FG2A README (parameter map, rebuilding)
     path: wrappers/FG2A/README.md

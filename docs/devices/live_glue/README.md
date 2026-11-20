@@ -4,13 +4,6 @@
 
 Live's bus compressor, with its main controls in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | Bus compressor |
-| Live device | Glue Compressor (Live API class `GlueCompressor`) |
-| Console profile | [`PoormansConsole/profiles/live_glue.json`](../../../PoormansConsole/profiles/live_glue.json) |
-
 Live's built-in Glue Compressor, modelled on a classic console bus compressor. PoormansConsole finds it on any track, inside racks too, and shows its main controls in a console column. The rest (sidechain, oversampling) stays in Live's own device.
 
 ## In Live
@@ -29,28 +22,3 @@ The device as it shows in its track's column in PoormansConsole.
 - Soft clip switch (CLIP) and makeup gain
 - ON switches the device; its controls dim while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| COMP | THRESH | knob | `Threshold` |
-| COMP | RATIO | knob | `Ratio` |
-| COMP | ATTACK | knob | `Attack` |
-| COMP | RELEASE | knob | `Release` |
-| COMP | RANGE | knob | `Range` |
-| COMP | MIX | knob | `Dry/Wet` |
-| COMP | ON | button | `Device On` |
-| COMP | CLIP | button | `Peak Clip In` |
-| OUTPUT | MAKEUP | knob | `Makeup` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

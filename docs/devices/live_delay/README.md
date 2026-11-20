@@ -4,13 +4,6 @@
 
 Live's Delay, with time, feedback and mix in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | Delay |
-| Live device | Delay (Live API class `Delay`) |
-| Console profile | [`PoormansConsole/profiles/live_delay.json`](../../../PoormansConsole/profiles/live_delay.json) |
-
 Live's built-in Delay. PoormansConsole shows the left delay time (synced, in 16ths), feedback and dry/wet in a console column. The right channel, link, ping pong, filter, modulation and freeze stay in Live's own device.
 
 ## In Live
@@ -29,23 +22,3 @@ The device as it shows in its track's column in PoormansConsole.
 - Dry/wet
 - ON switches the device; its controls dim while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| DELAY | TIME | knob | `L 16th` |
-| DELAY | FDBK | knob | `Feedback` |
-| DELAY | MIX | knob | `Dry/Wet` |
-| DELAY | ON | button | `Device On` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

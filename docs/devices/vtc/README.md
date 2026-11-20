@@ -4,14 +4,6 @@
 
 Slate Digital's Virtual Tube Collection, three tube models in one switchable panel.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Saturation |
-| Plug-in | VM New York, VM London, VM Hollywood by Slate Digital (VST3) |
-| Device file | [`dist/PoormansConsole/VTC.amxd`](../../../dist/PoormansConsole/VTC.amxd) |
-| Console profile | [`PoormansConsole/profiles/vtc.json`](../../../PoormansConsole/profiles/vtc.json) |
-
 A Max for Live audio effect that hosts one of the three licensed Virtual Tube Collection VST3s inside the vst3host~ external and swaps between them from a model selector. The plug-ins share the same parameters, so every setting carries over. The panel and the PoormansConsole column take on the selected model's faceplate colours and knob caps.
 
 ## In Live
@@ -35,32 +27,6 @@ The device as it shows in its track's column in PoormansConsole.
 - EDIT opens the selected plug-in's editor; its full state is saved with the Live Set
 - No GR meter: the plug-ins report 0 dB of gain reduction
 
-## Requirements
-
-- Live 12 with Max for Live
-- VM New York, VM London and VM Hollywood VST3s, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| TUBE | ON | button | `Device On` |
-| TUBE | MODEL | knob | `Tube Model` |
-| TUBE | SAT | knob | `Saturation` |
-| TUBE | CONSOLE / PREAMP | button | `Preamp Mode` |
-| TUBE | NORMAL / PUSH | button | `Push` |
-| FILTER | HP FREQ | knob | `HP Freq` |
-| FILTER | MIX | knob | `Mix` |
-| OUTPUT | OUTPUT | knob | `Output` |
-| OUTPUT | IN dB | knob | `Input Gain` |
-| OUTPUT | OUT dB | knob | `Output Gain` |
-
 ## Links
 
 - [VTC README (parameter map, rebuilding)](../../../wrappers/VTC/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

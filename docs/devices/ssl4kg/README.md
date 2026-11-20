@@ -4,14 +4,6 @@
 
 The SSL 4K G channel strip in a Live panel, with the plug-in's own GR meter.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Channel strip |
-| Plug-in | SSL 4K G by Solid State Logic (VST3) |
-| Device file | [`dist/PoormansConsole/SSL4KG.amxd`](../../../dist/PoormansConsole/SSL4KG.amxd) |
-| Console profile | [`PoormansConsole/profiles/ssl4kg.json`](../../../PoormansConsole/profiles/ssl4kg.json) |
-
 A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst3host~ external, with a console-style panel: input, filters, a 4-band EQ with E/G colour, the compressor and gate, and output, all on one 802 px panel. The dials use the plug-in's real units and tapers, and the GR meter shows the gain reduction the plug-in itself reports (compressor and gate together).
 
 ## In Live
@@ -30,54 +22,10 @@ The device as it shows in its track's column in PoormansConsole.
 - 4-band EQ (LF, LMF and HMF with Q, HF), BELL switches, EQ IN, E/G-TYPE and DYN PRE
 - Compressor (ratio, threshold, release, mix, fast attack, auto make-up) and gate/expander (range, threshold, release, EXP, fast attack)
 - Output trim and the ANALOG (VCA) switch
-- GR meter fed by the plug-in through IGainReductionInfo; the bottom LED shows DYN IN
+- GR meter fed by the plug-in; the bottom LED shows DYN IN
 - EDIT opens the SSL editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- SSL 4K G VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| INPUT | ON | button | `Device On` |
-| INPUT | INPUT | knob | `Input Trim` |
-| INPUT | MIC | knob | `Mic Gain` |
-| INPUT | HPF | knob | `HPF` |
-| INPUT | LPF | knob | `LPF` |
-| INPUT | Ø | button | `Polarity` |
-| INPUT | FLT IN | button | `Filters In` |
-| EQ | HF | knob | `HF Gain` |
-| EQ | kHz | knob | `HF Freq` |
-| EQ | HMF | knob | `HMF Gain` |
-| EQ | kHz | knob | `HMF Freq` |
-| EQ | LMF | knob | `LMF Gain` |
-| EQ | kHz | knob | `LMF Freq` |
-| EQ | LF | knob | `LF Gain` |
-| EQ | Hz | knob | `LF Freq` |
-| EQ | EQ IN | button | `EQ In` |
-| EQ | E-TYPE / G-TYPE | button | `EQ Type` |
-| COMP | RATIO | knob | `Comp Ratio` |
-| COMP | THRESH | knob | `Comp Threshold` |
-| COMP | RELEASE | knob | `Comp Release` |
-| COMP | MIX | knob | `Comp Mix` |
-| COMP | DYN IN | button | `Dynamics In` |
-| COMP | F.ATK | button | `Comp Fast` |
-| COMP | GR | meter | gain reduction |
-| OUTPUT | OUTPUT | knob | `Output Trim` |
-| OUTPUT | ANALOG | button | `Analogue VCA` |
-
-Sections dim while their switch is off: EQ (`EQ In`), COMP (`Dynamics In`).
 
 ## Links
 
 - [SSL4KG README (parameter map, rebuilding)](../../../wrappers/SSL4KG/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

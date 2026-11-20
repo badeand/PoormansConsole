@@ -4,14 +4,6 @@
 
 Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel.
 
-| | |
-|---|---|
-| Type | VST3 wrapper (Max for Live strip) |
-| Category | Compressor |
-| Plug-in | VM FG-Stress by Slate Digital (VST3) |
-| Device file | [`dist/PoormansConsole/FGStress.amxd`](../../../dist/PoormansConsole/FGStress.amxd) |
-| Console profile | [`PoormansConsole/profiles/fgstress.json`](../../../PoormansConsole/profiles/fgstress.json) |
-
 A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's Distressor-style compressor, inside the vst3host~ external, with a console-style panel: the same knobs and LED gain-reduction meter as SSL4KG. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
@@ -30,41 +22,10 @@ The device as it shows in its track's column in PoormansConsole.
 - Attack, release, mix and a stepped RATIO (1:1 to 20:1, 10:1 Opto and Nuke)
 - Detector HP, Detector Peak and Stereo Link switches
 - DIST (off, Dist 2, Dist 3) and AUDIO HP
-- GR meter fed by the plug-in through IGainReductionInfo
+- GR meter fed by the plug-in
 - EDIT opens the FG-Stress editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Requirements
-
-- Live 12 with Max for Live
-- VM FG-Stress VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3)
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the strip's parameter names, as Live shows them for automation.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| INPUT | ON | button | `Device On` |
-| INPUT | INPUT | knob | `Input` |
-| INPUT | IN dB | knob | `Input Gain` |
-| COMP | ATTACK | knob | `Attack` |
-| COMP | RELEASE | knob | `Release` |
-| COMP | RATIO | knob | `Ratio` |
-| COMP | MIX | knob | `Mix` |
-| COMP | DET HP | button | `Detector HP` |
-| COMP | PEAK | button | `Detector Peak` |
-| COMP | LINK | button | `Stereo Link` |
-| COMP | GR | meter | gain reduction |
-| AUDIO | DIST | knob | `Distortion` |
-| AUDIO | AUDIO HP | button | `Audio HP` |
-| OUTPUT | OUTPUT | knob | `Output` |
-| OUTPUT | OUT dB | knob | `Output Gain` |
 
 ## Links
 
 - [FGStress README (parameter map, rebuilding)](../../../wrappers/FGStress/README.md)
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values, and meters a steady test signal._

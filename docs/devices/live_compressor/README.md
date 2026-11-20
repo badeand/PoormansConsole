@@ -4,13 +4,6 @@
 
 Live's own Compressor, with its main controls in a console column.
 
-| | |
-|---|---|
-| Type | Native Live device |
-| Category | Compressor |
-| Live device | Compressor (Live API class `Compressor2`) |
-| Console profile | [`PoormansConsole/profiles/live_compressor.json`](../../../PoormansConsole/profiles/live_compressor.json) |
-
 Live's built-in Compressor. PoormansConsole finds it on any track, inside racks too, and shows its main controls in a console column. The rest (detection mode, lookahead, sidechain) stays in Live's own device.
 
 ## In Live
@@ -29,29 +22,3 @@ The device as it shows in its track's column in PoormansConsole.
 - Auto release and makeup switches, and the output gain
 - ON switches the device; its controls dim while it's off
 - Double-click the title bar to show the device in Device View
-
-## Requirements
-
-- Live 12 with Max for Live
-- PoormansConsole on the Master track
-
-## Console controls
-
-What the console column shows, from the profile. Parameters are the names the Live API reports for the device.
-
-| Section | Control | Type | Parameter |
-|---|---|---|---|
-| COMP | THRESH | knob | `Threshold` |
-| COMP | RATIO | knob | `Ratio` |
-| COMP | ATTACK | knob | `Attack` |
-| COMP | RELEASE | knob | `Release` |
-| COMP | KNEE | knob | `Knee` |
-| COMP | MIX | knob | `Dry/Wet` |
-| COMP | ON | button | `Device On` |
-| COMP | AUTO | button | `Auto Release On/Off` |
-| OUTPUT | OUTPUT | knob | `Output Gain` |
-| OUTPUT | MAKEUP | button | `Makeup` |
-
----
-
-_The pictures are rendered from the device sources by `scripts/build_catalogue.py`, not captured in Live: knobs show their initial values (centred, for a native device), and meters a steady test signal._

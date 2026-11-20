@@ -16,12 +16,9 @@ features:
   - "4-band EQ (LF, LMF and HMF with Q, HF), BELL switches, EQ IN, E/G-TYPE and DYN PRE"
   - "Compressor (ratio, threshold, release, mix, fast attack, auto make-up) and gate/expander (range, threshold, release, EXP, fast attack)"
   - "Output trim and the ANALOG (VCA) switch"
-  - "GR meter fed by the plug-in through IGainReductionInfo; the bottom LED shows DYN IN"
+  - "GR meter fed by the plug-in; the bottom LED shows DYN IN"
   - "EDIT opens the SSL editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-requirements:
-  - Live 12 with Max for Live
-  - "SSL 4K G VST3, installed and licensed (/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3)"
 links:
   - title: SSL4KG README (parameter map, rebuilding)
     path: wrappers/SSL4KG/README.md
