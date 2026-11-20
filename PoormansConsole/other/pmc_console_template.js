@@ -75,7 +75,7 @@ var C = {
 var CAP = {
 	red: hex("#c42a2a"), green: hex("#2e8a45"), blue: hex("#2c5fb0"), black: hex("#1d1d1f"),
 	brown: hex("#6b4a32"), grey: hex("#9a9c9e"), white: hex("#e6e4dc"), gate: hex("#3f7d4f"),
-	orange: hex("#c8762a"), navy: hex("#00558a")
+	orange: hex("#c8762a"), navy: hex("#00558a"), lightblue: hex("#5fa8dc")
 };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 

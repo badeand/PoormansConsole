@@ -50,7 +50,7 @@ POWER = "Device On"
 # A profile may give its device block its own colours ("colors"), e.g. the FG2A wrapper's
 # light faceplate. Any key left out keeps the console's dark palette.
 COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
-CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange", "navy"}
+CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange", "navy", "lightblue"}
 METER_STYLES = {"leds", "needle"}
 
 
