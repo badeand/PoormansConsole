@@ -14,7 +14,7 @@
 //          "crop": "device" the picture shows only the device block of a one-device set,
 //          without the track header, track meter and MIX section.
 // strip:   draws a wrapper's panel as Live shows it: the presentation view of its generated
-//          .maxpat (panels, comments, live.text, live.meter~), with the dials painted by its
+//          .maxpat (panels, comments, live.text, live.meter~, fpic), with the dials painted by its
 //          own cs_knob.js and the GR meter by its own cs_grmeter.js, inside a Live-style
 //          device frame. "texts": {"<varname>": "<text>"} replaces those comments' text
 //          (e.g. the status line a running device would show).
@@ -120,6 +120,15 @@ class MG {
 	}
 	push_group() { this.stack.push(this.out); this.out = []; }
 	pop_group_to_source() { this.group = this.out; this.out = this.stack.pop(); }
+	// transforms open nested <g>s; restore() closes the ones opened since its save()
+	save() { this.saved = (this.saved || []).concat([0]); }
+	transform(t) { this.emit('<g transform="' + t + '">'); if (this.saved && this.saved.length) this.saved[this.saved.length - 1]++; }
+	translate(x, y) { this.transform("translate(" + n2(x) + "," + n2(y) + ")"); }
+	scale(x, y) { this.transform("scale(" + x + "," + y + ")"); }
+	restore() { for (let n = this.saved.pop(); n > 0; n--) this.emit("</g>"); }
+	image_surface_draw(img) {
+		if (img.size[0]) this.emit('<image width="' + img.size[0] + '" height="' + img.size[1] + '" href="' + img.href + '"/>');
+	}
 	paint_with_alpha(a) {
 		if (this.group) this.emit('<g opacity="' + n2(a) + '">' + this.group.join("") + "</g>");
 		this.group = null;
@@ -170,15 +179,21 @@ function fakeLive(set) {
 			if (d.fold) foldIds.push(did);
 			devIds.push(did);
 		}
+		trackIds.push(track(t.name, t.color, devIds));
+	}
+	// the master track: no devices, a volume and a pan, no sends
+	const masterId = track("Master", 0x5D5D5D, []);
+	function track(name, color, devIds) {
 		const vol = add({ name: "Track Volume", min: 0, max: 1, is_quantized: 0, value: 0.85, default_value: 0.85, _str: "0.0 dB" });
-		const mixer = add({ volume: [vol] });
-		trackIds.push(add({
-			name: t.name, color: t.color, devices: devIds, mute: 0, solo: 0, muted_via_solo: 0,
+		const pan = add({ name: "Track Panning", min: -1, max: 1, is_quantized: 0, value: 0, default_value: 0, _str: "C" });
+		const mixer = add({ volume: [vol], panning: [pan] });
+		return add({
+			name, color, devices: devIds, mute: 0, solo: 0, muted_via_solo: 0,
 			has_audio_output: 1, mixer_device: [mixer], output_meter_left: 0, output_meter_right: 0
-		}));
+		});
 	}
 	const named = {
-		"live_set": { tracks: trackIds, return_tracks: [], master_track: [], appointed_device: [] },
+		"live_set": { tracks: trackIds, return_tracks: [], master_track: [masterId], appointed_device: [] },
 		"live_set view": { selected_track: [] },
 		"live_app view": {}
 	};
@@ -212,10 +227,12 @@ function fakeLive(set) {
 		if (this._o._str) return this._o._str;
 		return String(Math.round(Number(v) * 10) / 10);
 	};
-	// fire every observer of `prop` on track `t` (index into set.tracks)
+	// fire every observer of `prop` on track `t` (index into set.tracks; one past the end is
+	// the master track)
 	function fire(t, prop, v) {
+		const id = t < trackIds.length ? trackIds[t] : masterId;
 		for (const o of observers)
-			if (o._cb && o.id === trackIds[t] && o._prop === prop) o._cb([prop, v]);
+			if (o._cb && o.id === id && o._prop === prop) o._cb([prop, v]);
 	}
 	return { LiveAPI, fire, grOf, foldIds };
 }
@@ -226,6 +243,14 @@ function renderConsole(job) {
 	const mg = new MG(10, 10);
 	const ctx = maxGlobals(mg, log);
 	ctx.LiveAPI = live.LiveAPI;
+	// Max's Image of a PNG next to the script (size [0, 0] when there's none)
+	ctx.Image = function (file) {
+		const f = path.join(path.dirname(job.console_js), file);
+		if (!fs.existsSync(f)) { this.size = [0, 0]; return; }
+		const png = fs.readFileSync(f);
+		this.size = [png.readUInt32BE(16), png.readUInt32BE(20)];
+		this.href = "data:image/png;base64," + png.toString("base64");
+	};
 	vm.createContext(ctx);
 	vm.runInContext(fs.readFileSync(job.console_js, "utf8"), ctx, { filename: job.console_js });
 	ctx.init();
@@ -233,8 +258,9 @@ function renderConsole(job) {
 	const want = job.tracks.reduce((n, t) => n + t.devices.length, 0);
 	if (strips.length !== want)
 		throw new Error("the console found " + strips.length + " of " + want + " devices:\n  " + log.join("\n  "));
-	// a signal on every track (the peak a little above the level) and GR on the strips with a meter
-	job.tracks.forEach((t, i) => {
+	// a signal on every track and the master (the peak a little above the level), and GR on the
+	// strips with a meter
+	job.tracks.concat([null]).forEach((t, i) => {
 		for (const [prop, a, b] of [["output_meter_left", 0.74, 0.62], ["output_meter_right", 0.71, 0.58]]) {
 			live.fire(i, prop, a);
 			live.fire(i, prop, b);
@@ -390,6 +416,14 @@ function renderStrip(job) {
 		case "jsui": {
 			const calls = (msgsTo[b.id] || []).concat([{ fn: "msg_float", args: [job.gr || 0], inlet: 0 }]);
 			runScript(path.join(job.code_dir, b.filename), g, null, calls);
+			break;
+		}
+		case "fpic": {
+			// a picture from the device's code folder, scaled to fit with its aspect kept
+			// (autofit, forceaspect)
+			const png = fs.readFileSync(path.join(job.code_dir, b.pic)).toString("base64");
+			g.emit('<image width="' + n2(w) + '" height="' + n2(h) + '" preserveAspectRatio="xMinYMin ' +
+				(b.forceaspect ? "meet" : "none") + '" href="data:image/png;base64,' + png + '"/>');
 			break;
 		}
 		case "live.meter~": {

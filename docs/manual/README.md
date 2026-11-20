@@ -58,12 +58,9 @@ devices alone.
 ## Installing
 
 1. **Add the devices to Live's browser.** Every built device is in
-   `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
-   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` and `FGDyn.amxd`. In Live's browser, choose **Places → Add Folder…**
+   `dist/PoormansConsole/`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
-The wrappers host their plug-ins in `vst3host~`, a Max external built for this project.
-Each wrapper carries it inside the device file, so you don't install it separately.
 
 ## Quick start
 
