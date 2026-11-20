@@ -23,7 +23,3 @@ A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst
 - GR meter fed by the plug-in; the bottom LED shows DYN IN
 - EDIT opens the SSL editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [SSL4KG README (parameter map, rebuilding)](../../../wrappers/SSL4KG/README.md)

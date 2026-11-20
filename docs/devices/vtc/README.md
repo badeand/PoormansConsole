@@ -24,7 +24,3 @@ A Max for Live audio effect that hosts one of the three licensed Virtual Tube Co
 - Input and output gain in dB
 - EDIT opens the selected plug-in's editor; its full state is saved with the Live Set
 - No GR meter: the plug-ins report 0 dB of gain reduction
-
-## Links
-
-- [VTC README (parameter map, rebuilding)](../../../wrappers/VTC/README.md)

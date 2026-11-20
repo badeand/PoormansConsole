@@ -19,6 +19,3 @@ features:
   - "GR meter fed by the plug-in"
   - "EDIT opens the FG-Dynamics editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-links:
-  - title: FGDyn README (parameter map, rebuilding)
-    path: wrappers/FGDyn/README.md

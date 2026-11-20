@@ -24,7 +24,3 @@ A Max for Live audio effect that hosts the licensed SSL Native Bus Compressor 2 
 - Needle GR meter from 0 to 20 dB, fed by the plug-in
 - EDIT opens the plug-in's editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [SSLBC2 README (parameter map, rebuilding)](../../../wrappers/SSLBC2/README.md)

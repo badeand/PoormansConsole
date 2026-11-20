@@ -19,6 +19,3 @@ features:
   - "GR meter fed by the plug-in; the bottom LED shows DYN IN"
   - "EDIT opens the SSL editor; settings not on the panel are saved with the Live Set"
   - "Sends GR to PoormansConsole and opens its editor from the console"
-links:
-  - title: SSL4KG README (parameter map, rebuilding)
-    path: wrappers/SSL4KG/README.md

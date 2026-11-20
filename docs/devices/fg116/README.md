@@ -25,7 +25,3 @@ A Max for Live audio effect that hosts one of the two licensed FG-116 Blue Serie
 - GR meter fed by the plug-in
 - EDIT opens the selected plug-in's editor; its full state is saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [FG116 README (parameter map, rebuilding)](../../../wrappers/FG116/README.md)

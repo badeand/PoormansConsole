@@ -24,7 +24,3 @@ A Max for Live audio effect that hosts the licensed VM FG-401 VST3, Slate Digita
 - GR meter fed by the plug-in
 - EDIT opens the FG-401 editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [FG401 README (parameter map, rebuilding)](../../../wrappers/FG401/README.md)

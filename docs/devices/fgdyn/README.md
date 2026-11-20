@@ -23,7 +23,3 @@ A Max for Live audio effect that hosts the licensed VM FG-Dynamics VST3, Slate D
 - GR meter fed by the plug-in
 - EDIT opens the FG-Dynamics editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [FGDyn README (parameter map, rebuilding)](../../../wrappers/FGDyn/README.md)

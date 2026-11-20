@@ -23,7 +23,3 @@ A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Dig
 - GR meter fed by the plug-in
 - EDIT opens the FG-Stress editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [FGStress README (parameter map, rebuilding)](../../../wrappers/FGStress/README.md)

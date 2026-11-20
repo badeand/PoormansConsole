@@ -23,7 +23,3 @@ A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital
 - GR meter fed by the plug-in
 - EDIT opens the FG-2A editor; settings not on the panel are saved with the Live Set
 - Sends GR to PoormansConsole and opens its editor from the console
-
-## Links
-
-- [FG2A README (parameter map, rebuilding)](../../../wrappers/FG2A/README.md)
