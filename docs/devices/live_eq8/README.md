@@ -11,7 +11,7 @@ Live's eight-band EQ, with every band's gain and frequency in a console column.
 | Live device | EQ Eight (Live API class `Eq8`) |
 | Console profile | [`PoormansConsole/profiles/live_eq8.json`](../../../PoormansConsole/profiles/live_eq8.json) |
 
-Live's built-in EQ Eight. PoormansConsole shows the gain and frequency of all eight bands (curve A), from band 8 at the top to band 1 at the bottom, in the band colours of a console EQ. Filter types, Q and the band switches stay in Live's own device.
+Live's built-in EQ Eight. PoormansConsole shows the gain and frequency of each band that's switched on (curve A), from band 8 at the top to band 1 at the bottom, in the band colours of a console EQ. A band switched off in Live is hidden, and the column closes up. Filter types, Q and the band switches stay in Live's own device.
 
 ## In Live
 
@@ -26,6 +26,7 @@ One console column: the track header and meter, the device, and the track's MIX 
 ## Features
 
 - Gain and frequency of bands 1 to 8 (curve A); frequency knobs use a log taper
+- Bands switched off in Live are hidden, so the column takes only the space it uses
 - Output gain and Scale
 - ON switches the device; the EQ section dims while it's off
 - Double-click the title bar to show the device in Device View

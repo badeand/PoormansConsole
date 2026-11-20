@@ -274,7 +274,7 @@ These Live devices appear in the console with no setup. Drop them on a track as 
 | Channel EQ | high, mid gain and frequency, low, HPF, output | [Channel EQ](../devices/live_channeleq/README.md) |
 | Compressor | threshold, ratio, attack, release, knee, mix, auto release, output, makeup | [Compressor](../devices/live_compressor/README.md) |
 | Echo | left delay time, feedback, reverb, mix | [Echo](../devices/live_echo/README.md) |
-| EQ Eight | gain and frequency of bands 1 to 8, output, scale | [EQ Eight](../devices/live_eq8/README.md) |
+| EQ Eight | gain and frequency of the bands switched on, output, scale | [EQ Eight](../devices/live_eq8/README.md) |
 | Glue Compressor | threshold, ratio, attack, release, range, mix, soft clip, makeup | [Glue Compressor](../devices/live_glue/README.md) |
 | Saturator | drive, type, output, mix | [Saturator](../devices/live_saturator/README.md) |
 | Utility | gain, width, balance, mono, left and right phase | [Utility](../devices/live_utility/README.md) |

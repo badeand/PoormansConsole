@@ -110,6 +110,7 @@ Every device type is a profile in `profiles/*.json`:
 | `Device On` | Live's on/off switch, which every device has. The console observes it for every profile: while it's off, the device's controls are dimmed and ignore the mouse and the Mira remote. Show it as `{"button": "Device On", "label": "ON", "led": "red"}`. Strip profiles may name it although it isn't in the strip's patcher |
 | `variants` | For a strip that hosts several plug-ins: `{"param": <enum longname>, "items": [{"label", "colors", "caps": {longname: cap}}, ...]}`, one item per enum entry, in order. The block's title, colours and knob caps, and the remote's, follow the parameter. `param` must be a control in the profile |
 | row item | `{"knob": longname, "label", "cap"}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
+| `show` | Optional on a knob or button item: a parameter that hides the item's whole row while it's off, and the device block shrinks to fit (EQ Eight's band switches). The Mira remote keeps the row |
 
 Caps: red, green, blue, black, brown, grey, white, gate, orange, navy. LEDs: red, green, amber, white.
 
@@ -125,7 +126,7 @@ Live's own devices get a column too, each with the track's meter and MIX section
 | `live_compressor` | Compressor (`Compressor2`) | threshold, ratio, attack, release, knee, mix, auto release, output, makeup |
 | `live_glue` | Glue Compressor (`GlueCompressor`) | threshold, ratio, attack, release, range, mix, soft clip, makeup |
 | `live_channeleq` | Channel EQ (`ChannelEq`) | high, mid gain and frequency, low, HPF, output |
-| `live_eq8` | EQ Eight (`Eq8`) | gain and frequency of bands 1 to 8 (A curve), output, scale |
+| `live_eq8` | EQ Eight (`Eq8`) | gain and frequency of the bands switched on (A curve), output, scale |
 | `live_utility` | Utility (`StereoGain`) | gain, width, balance, mono, L/R phase |
 | `live_echo` | Echo (`Echo`) | left delay time (synced, 16ths), feedback, reverb, mix, on |
 | `live_saturator` | Saturator (`Saturator`) | drive, type, output, mix, on |

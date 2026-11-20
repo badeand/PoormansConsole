@@ -13,7 +13,8 @@
      {
       "knob": "8 Gain A",
       "label": "8",
-      "cap": "grey"
+      "cap": "grey",
+      "show": "8 Filter On A"
      },
      {
       "knob": "8 Frequency A",
@@ -25,7 +26,8 @@
      {
       "knob": "7 Gain A",
       "label": "7",
-      "cap": "black"
+      "cap": "black",
+      "show": "7 Filter On A"
      },
      {
       "knob": "7 Frequency A",
@@ -37,7 +39,8 @@
      {
       "knob": "6 Gain A",
       "label": "6",
-      "cap": "brown"
+      "cap": "brown",
+      "show": "6 Filter On A"
      },
      {
       "knob": "6 Frequency A",
@@ -49,7 +52,8 @@
      {
       "knob": "5 Gain A",
       "label": "5",
-      "cap": "blue"
+      "cap": "blue",
+      "show": "5 Filter On A"
      },
      {
       "knob": "5 Frequency A",
@@ -61,7 +65,8 @@
      {
       "knob": "4 Gain A",
       "label": "4",
-      "cap": "blue"
+      "cap": "blue",
+      "show": "4 Filter On A"
      },
      {
       "knob": "4 Frequency A",
@@ -73,7 +78,8 @@
      {
       "knob": "3 Gain A",
       "label": "3",
-      "cap": "green"
+      "cap": "green",
+      "show": "3 Filter On A"
      },
      {
       "knob": "3 Frequency A",
@@ -85,7 +91,8 @@
      {
       "knob": "2 Gain A",
       "label": "2",
-      "cap": "orange"
+      "cap": "orange",
+      "show": "2 Filter On A"
      },
      {
       "knob": "2 Frequency A",
@@ -97,7 +104,8 @@
      {
       "knob": "1 Gain A",
       "label": "1",
-      "cap": "red"
+      "cap": "red",
+      "show": "1 Filter On A"
      },
      {
       "knob": "1 Frequency A",

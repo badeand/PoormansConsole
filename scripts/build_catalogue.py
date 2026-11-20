@@ -205,7 +205,7 @@ def wrapper_name(pr):
 def fake_params(pr):
     """The DeviceParameters a fake Live Set gives this device: a wrapper's every visible
     parameter (under the short name the Live API reports) at its initial value; a native
-    device's profile names, knobs centred and buttons off. Device On is on."""
+    device's profile names, knobs centred and buttons off. Device On and row switches are on."""
     out = [{"name": POWER, "min": 0, "max": 1, "quant": 1, "value": 1}]
     if pr.get("native"):
         names = set()
@@ -219,6 +219,12 @@ def fake_params(pr):
             if sec.get("enable") and sec["enable"] not in names | {POWER}:
                 names.add(sec["enable"])
                 out.append({"name": sec["enable"], "min": 0, "max": 1, "quant": 1, "value": 1})
+        for sec in pr["sections"]:      # row switches ("show"): on, so every row shows
+            for row in sec["rows"]:
+                for it in row:
+                    if it.get("show") and it["show"] not in names | {POWER}:
+                        names.add(it["show"])
+                        out.append({"name": it["show"], "min": 0, "max": 1, "quant": 1, "value": 1})
         return out
     src = os.path.normpath(os.path.join(CONSOLE_DIR, pr["source"]))
     for ln, p in m4l.device_params(src).items():

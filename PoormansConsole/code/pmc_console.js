@@ -20,6 +20,8 @@
 //
 // layout: one column per track; a track with several devices stacks them top to bottom in
 //         processing order (chain order, racks depth-first) between its meter and MIX.
+//         A row whose item names "show" (EQ Eight's band switches) is hidden while that
+//         parameter is off, and its device block shrinks to fit.
 //
 // mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
 //        click a button = toggle
@@ -40,7 +42,7 @@ mgraphics.init();
 mgraphics.relative_coords = 0;
 mgraphics.autofill = 0;
 
-var PROFILES = [{"id": "fg2a", "label": "FG-2A", "match": ["Peak Red", "HF"], "meter": "gr", "colors": {"bg": "#c0c5c2", "section": "#b5bbb7", "border": "#8e9591", "text": "#1c1e1f", "dim": "#454a47", "tick": "#2b2d2e"}, "sections": [{"name": "INPUT", "rows": [[{"knob": "In Gain", "label": "IN dB", "cap": "grey"}, {"button": "Device On", "label": "ON", "led": "red"}]]}, {"name": "LEVELER", "rows": [[{"knob": "Peak Red", "label": "PEAK RED", "cap": "black"}, {"knob": "Gain", "label": "GAIN", "cap": "black"}], [{"knob": "HF", "label": "HF", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Mode", "label": "LIMIT", "led": "amber"}, {"button": "Stereo Link", "label": "LINK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {}, "remote": {"k": [["In Gain", "IN dB", "grey"], null, ["Peak Red", "PEAK RED", "black"], ["Gain", "GAIN", "black"], ["HF", "HF", "grey"], ["Mix", "MIX", "grey"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Mode", "LIMIT", null, "amber"], ["Stereo Link", "LINK", null, "amber"], null, null, null, null, null]}}, {"id": "fg401", "label": "FG-401", "match": ["Transformer", "Circuit"], "meter": "gr", "colors": {"bg": "#d01e1e", "section": "#bc1a1a", "border": "#8e1212", "text": "#f6ead2", "dim": "#f2cbb6", "tick": "#f6ead2"}, "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Thresh", "label": "THRESH", "cap": "black"}, {"knob": "In Gain", "label": "IN dB", "cap": "black"}]]}, {"name": "COMP", "rows": [[{"knob": "Attack", "label": "ATTACK", "cap": "black"}, {"knob": "Release", "label": "RELEASE", "cap": "black"}], [{"knob": "Ratio", "label": "RATIO", "cap": "black"}, {"knob": "Mix", "label": "MIX", "cap": "black"}], [{"button": "Transformer", "label": "XFMR", "led": "amber"}, {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "black"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "black"}]]}], "exp": {}, "remote": {"k": [["Thresh", "THRESH", "black"], ["In Gain", "IN dB", "black"], ["Attack", "ATTACK", "black"], ["Release", "RELEASE", "black"], ["Ratio", "RATIO", "black"], ["Mix", "MIX", "black"], ["Makeup", "MAKEUP", "black"], ["Out Gain", "OUT dB", "black"], null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Transformer", "XFMR", null, "amber"], ["Circuit", "CIRC 2", "CIRC 1", "white"], null, null, null, null, null]}}, {"id": "fgstress", "label": "FG-Stress", "match": ["Detector HP", "Detector Peak", "Audio HP", "Dist"], "meter": "gr", "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Input", "label": "INPUT", "cap": "black"}, {"knob": "In Gain", "label": "IN dB", "cap": "grey"}]]}, {"name": "COMP", "rows": [[{"knob": "Attack", "label": "ATTACK", "cap": "black"}, {"knob": "Release", "label": "RELEASE", "cap": "black"}], [{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Detector HP", "label": "DET HP", "led": "green"}, {"button": "Detector Peak", "label": "PEAK", "led": "amber"}], [{"button": "Stereo Link", "label": "LINK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "AUDIO", "rows": [[{"knob": "Dist", "label": "DIST", "cap": "grey"}, {"button": "Audio HP", "label": "AUDIO HP", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "black"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {}, "remote": {"k": [["Input", "INPUT", "black"], ["In Gain", "IN dB", "grey"], ["Attack", "ATTACK", "black"], ["Release", "RELEASE", "black"], ["Ratio", "RATIO", "grey"], ["Mix", "MIX", "grey"], ["Dist", "DIST", "grey"], null, ["Output", "OUTPUT", "black"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Detector HP", "DET HP", null, "green"], ["Detector Peak", "PEAK", null, "amber"], ["Stereo Link", "LINK", null, "amber"], ["Audio HP", "AUDIO HP", null, "green"], null, null, null]}}, {"id": "live_channeleq", "label": "Channel EQ", "native": ["ChannelEq"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "High Gain", "label": "HIGH", "cap": "red"}], [{"knob": "Mid Gain", "label": "MID", "cap": "green"}, {"knob": "Mid Freq", "label": "Hz", "cap": "green"}], [{"knob": "Low Gain", "label": "LOW", "cap": "black"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Highpass On", "label": "HPF", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["High Gain", "HIGH", "red"], null, ["Mid Gain", "MID", "green"], ["Mid Freq", "Hz", "green"], ["Low Gain", "LOW", "black"], null, ["Gain", "OUTPUT", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "green"], ["Highpass On", "HPF", null, "amber"], null, null, null, null, null, null]}}, {"id": "live_compressor", "label": "Compressor", "native": ["Compressor2"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Knee", "label": "KNEE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"button": "Makeup", "label": "MAKEUP", "led": "green"}]]}], "match": [], "exp": {}, "remote": {"k": [["Threshold", "THRESH", "grey"], ["Ratio", "RATIO", "grey"], ["Attack", "ATTACK", "grey"], ["Release", "RELEASE", "grey"], ["Knee", "KNEE", "grey"], ["Dry/Wet", "MIX", "grey"], ["Output Gain", "OUTPUT", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Auto Release On/Off", "AUTO", null, "amber"], ["Makeup", "MAKEUP", null, "green"], null, null, null, null, null]}}, {"id": "live_echo", "label": "Echo", "native": ["Echo"], "sections": [{"name": "ECHO", "enable": "Device On", "rows": [[{"knob": "L 16th", "label": "TIME", "cap": "grey"}, {"knob": "Feedback", "label": "FDBK", "cap": "grey"}], [{"knob": "Reverb Level", "label": "REVERB", "cap": "grey"}, {"knob": "Dry Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}]]}], "match": [], "exp": {}, "remote": {"k": [["L 16th", "TIME", "grey"], ["Feedback", "FDBK", "grey"], ["Reverb Level", "REVERB", "grey"], ["Dry Wet", "MIX", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], null, null, null, null, null, null, null]}}, {"id": "live_eq8", "label": "EQ Eight", "native": ["Eq8"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "8 Gain A", "label": "8", "cap": "grey"}, {"knob": "8 Frequency A", "label": "Hz", "cap": "grey"}], [{"knob": "7 Gain A", "label": "7", "cap": "black"}, {"knob": "7 Frequency A", "label": "Hz", "cap": "black"}], [{"knob": "6 Gain A", "label": "6", "cap": "brown"}, {"knob": "6 Frequency A", "label": "Hz", "cap": "brown"}], [{"knob": "5 Gain A", "label": "5", "cap": "blue"}, {"knob": "5 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "4 Gain A", "label": "4", "cap": "blue"}, {"knob": "4 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "3 Gain A", "label": "3", "cap": "green"}, {"knob": "3 Frequency A", "label": "Hz", "cap": "green"}], [{"knob": "2 Gain A", "label": "2", "cap": "orange"}, {"knob": "2 Frequency A", "label": "Hz", "cap": "orange"}], [{"knob": "1 Gain A", "label": "1", "cap": "red"}, {"knob": "1 Frequency A", "label": "Hz", "cap": "red"}], [{"button": "Device On", "label": "ON", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"knob": "Scale", "label": "SCALE", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["8 Gain A", "8", "grey"], ["8 Frequency A", "Hz", "grey"], ["7 Gain A", "7", "black"], ["7 Frequency A", "Hz", "black"], ["6 Gain A", "6", "brown"], ["6 Frequency A", "Hz", "brown"], ["5 Gain A", "5", "blue"], ["5 Frequency A", "Hz", "blue"], ["4 Gain A", "4", "blue"], ["4 Frequency A", "Hz", "blue"], ["3 Gain A", "3", "green"], ["3 Frequency A", "Hz", "green"], ["2 Gain A", "2", "orange"], ["2 Frequency A", "Hz", "orange"], ["1 Gain A", "1", "red"], ["1 Frequency A", "Hz", "red"], ["Output Gain", "OUTPUT", "grey"], ["Scale", "SCALE", "grey"]], "b": [["Device On", "ON", null, "green"], null, null, null, null, null, null, null]}}, {"id": "live_glue", "label": "Glue Comp", "native": ["GlueCompressor"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Range", "label": "RANGE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["Threshold", "THRESH", "grey"], ["Ratio", "RATIO", "grey"], ["Attack", "ATTACK", "grey"], ["Release", "RELEASE", "grey"], ["Range", "RANGE", "grey"], ["Dry/Wet", "MIX", "grey"], ["Makeup", "MAKEUP", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Peak Clip In", "CLIP", null, "amber"], null, null, null, null, null, null]}}, {"id": "live_saturator", "label": "Saturator", "native": ["Saturator"], "sections": [{"name": "SATURATOR", "enable": "Device On", "rows": [[{"knob": "Drive", "label": "DRIVE", "cap": "orange"}, {"knob": "Type", "label": "TYPE", "cap": "grey"}], [{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "amber"}]]}], "match": [], "exp": {}, "remote": {"k": [["Drive", "DRIVE", "orange"], ["Type", "TYPE", "grey"], ["Output", "OUTPUT", "grey"], ["Dry/Wet", "MIX", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "amber"], null, null, null, null, null, null, null]}}, {"id": "live_utility", "label": "Utility", "native": ["StereoGain"], "sections": [{"name": "UTILITY", "enable": "Device On", "rows": [[{"knob": "Gain", "label": "GAIN", "cap": "grey"}, {"knob": "Stereo Width", "label": "WIDTH", "cap": "grey"}], [{"knob": "Balance", "label": "PAN", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Mono", "label": "MONO", "led": "amber"}], [{"button": "Left Inv", "label": "Ø L", "led": "amber"}, {"button": "Right Inv", "label": "Ø R", "led": "amber"}]]}], "match": [], "exp": {}, "remote": {"k": [["Gain", "GAIN", "grey"], ["Stereo Width", "WIDTH", "grey"], ["Balance", "PAN", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "green"], ["Mono", "MONO", null, "amber"], ["Left Inv", "Ø L", null, "amber"], ["Right Inv", "Ø R", null, "amber"], null, null, null, null]}}, {"id": "ssl4kg", "label": "SSL 4K G", "match": ["Input", "Mic", "C Thresh", "Dynamics In", "Analogue VCA", "EQ Type"], "meter": "gr", "colors": {"bg": "#575757", "section": "#626262", "border": "#7a7a7a", "text": "#f0eee8", "dim": "#d0cec8", "tick": "#e0e0db"}, "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Input", "label": "INPUT", "cap": "grey"}, {"knob": "Mic", "label": "MIC", "cap": "orange"}], [{"knob": "HPF", "label": "HPF", "cap": "white"}, {"knob": "LPF", "label": "LPF", "cap": "white"}], [{"button": "Polarity", "label": "Ø", "led": "amber"}, {"button": "Filters In", "label": "FLT IN", "led": "green"}]]}, {"name": "EQ", "enable": "EQ In", "rows": [[{"knob": "HF", "label": "HF", "cap": "red"}, {"knob": "HF Hz", "label": "kHz", "cap": "red"}], [{"knob": "HMF", "label": "HMF", "cap": "green"}, {"knob": "HMF Hz", "label": "kHz", "cap": "green"}], [{"knob": "LMF", "label": "LMF", "cap": "blue"}, {"knob": "LMF Hz", "label": "kHz", "cap": "blue"}], [{"knob": "LF", "label": "LF", "cap": "black"}, {"knob": "LF Hz", "label": "Hz", "cap": "black"}], [{"button": "EQ In", "label": "EQ IN", "led": "green"}, {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]]}, {"name": "COMP", "enable": "Dynamics In", "rows": [[{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "C Thresh", "label": "THRESH", "cap": "grey"}], [{"knob": "C Rel", "label": "RELEASE", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Dynamics In", "label": "DYN IN", "led": "red"}, {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]]}], "exp": {"HPF": 1.58, "LPF": 3.34, "HF Hz": 1.3, "HMF Hz": 1.56, "LMF Hz": 1.42, "LF Hz": 1.42, "Ratio": 2.82, "C Rel": 3.08}, "remote": {"k": [["Input", "INPUT", "grey"], ["Mic", "MIC", "orange"], ["HPF", "HPF", "white"], ["LPF", "LPF", "white"], ["HF", "HF", "red"], ["HF Hz", "kHz", "red"], ["HMF", "HMF", "green"], ["HMF Hz", "kHz", "green"], ["LMF", "LMF", "blue"], ["LMF Hz", "kHz", "blue"], ["LF", "LF", "black"], ["LF Hz", "Hz", "black"], ["Ratio", "RATIO", "grey"], ["C Thresh", "THRESH", "grey"], ["C Rel", "RELEASE", "grey"], ["Mix", "MIX", "grey"], ["Output", "OUTPUT", "grey"], null], "b": [["Device On", "ON", null, "red"], ["Polarity", "Ø", null, "amber"], ["Filters In", "FLT IN", null, "green"], ["EQ In", "EQ IN", null, "green"], ["EQ Type", "G-TYPE", "E-TYPE", "white"], ["Dynamics In", "DYN IN", null, "red"], ["Comp Fast", "F.ATK", null, "amber"], ["Analogue VCA", "ANALOG", null, "red"]]}}, {"id": "sslbc2", "label": "BUS COMP", "match": ["SC HPF", "Makeup"], "meter": "gr", "colors": {"bg": "#1a1a1a", "section": "#3f3d3d", "border": "#544f4e", "text": "#e8e6df", "dim": "#c4c2bd", "tick": "#d8d6d0"}, "sections": [{"name": "COMP", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Thresh", "label": "THRESH", "cap": "navy"}, {"knob": "Makeup", "label": "MAKEUP", "cap": "navy"}], [{"knob": "Attack", "label": "ATTACK", "cap": "navy"}, {"knob": "Release", "label": "RELEASE", "cap": "navy"}], [{"knob": "Ratio", "label": "RATIO", "cap": "navy"}, {"knob": "SC HPF", "label": "S/C HPF", "cap": "navy"}], [{"knob": "Mix", "label": "MIX", "cap": "navy"}], [{"meter": "gr", "label": "COMPRESSION", "style": "needle"}]]}], "exp": {"SC HPF": 0.99}, "remote": {"k": [["Thresh", "THRESH", "navy"], ["Makeup", "MAKEUP", "navy"], ["Attack", "ATTACK", "navy"], ["Release", "RELEASE", "navy"], ["Ratio", "RATIO", "navy"], ["SC HPF", "S/C HPF", "navy"], ["Mix", "MIX", "navy"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], null, null, null, null, null, null, null]}}, {"id": "vtc", "label": "Virtual Tube", "match": ["Model", "Saturation"], "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f", "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"}, "variants": {"param": "Model", "items": [{"label": "New York", "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f", "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"}, "caps": {"Model": "grey", "Saturation": "red", "HP Freq": "green", "Output": "blue", "Mix": "orange", "In Gain": "grey", "Out Gain": "grey"}}, {"label": "London", "colors": {"bg": "#b9b4a1", "section": "#aea996", "border": "#8f8a78", "text": "#1d1b16", "dim": "#3a372e", "tick": "#1d1b16"}, "caps": {"Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black", "Mix": "black", "In Gain": "black", "Out Gain": "black"}}, {"label": "Hollywood", "colors": {"bg": "#c5c2bc", "section": "#b9b6b0", "border": "#94918b", "text": "#1b1b1b", "dim": "#3a3a38", "tick": "#1b1b1b"}, "caps": {"Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black", "Mix": "black", "In Gain": "black", "Out Gain": "black"}}]}, "sections": [{"name": "TUBE", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Model", "label": "MODEL", "cap": "grey"}, {"knob": "Saturation", "label": "SAT", "cap": "red"}], [{"button": "Preamp Mode", "label": "PREAMP", "off": "CONSOLE", "led": "amber"}, {"button": "Push", "label": "PUSH", "off": "NORMAL", "led": "red"}]]}, {"name": "FILTER", "rows": [[{"knob": "HP Freq", "label": "HP FREQ", "cap": "green"}, {"knob": "Mix", "label": "MIX", "cap": "orange"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "blue"}], [{"knob": "In Gain", "label": "IN dB", "cap": "grey"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {"HP Freq": 1.41}, "remote": {"k": [["Model", "MODEL", "grey"], ["Saturation", "SAT", "red"], ["HP Freq", "HP FREQ", "green"], ["Mix", "MIX", "orange"], ["Output", "OUTPUT", "blue"], null, ["In Gain", "IN dB", "grey"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Preamp Mode", "PREAMP", "CONSOLE", "amber"], ["Push", "PUSH", "NORMAL", "red"], null, null, null, null, null]}}];
+var PROFILES = [{"id": "fg2a", "label": "FG-2A", "match": ["Peak Red", "HF"], "meter": "gr", "colors": {"bg": "#c0c5c2", "section": "#b5bbb7", "border": "#8e9591", "text": "#1c1e1f", "dim": "#454a47", "tick": "#2b2d2e"}, "sections": [{"name": "INPUT", "rows": [[{"knob": "In Gain", "label": "IN dB", "cap": "grey"}, {"button": "Device On", "label": "ON", "led": "red"}]]}, {"name": "LEVELER", "rows": [[{"knob": "Peak Red", "label": "PEAK RED", "cap": "black"}, {"knob": "Gain", "label": "GAIN", "cap": "black"}], [{"knob": "HF", "label": "HF", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Mode", "label": "LIMIT", "led": "amber"}, {"button": "Stereo Link", "label": "LINK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {}, "remote": {"k": [["In Gain", "IN dB", "grey"], null, ["Peak Red", "PEAK RED", "black"], ["Gain", "GAIN", "black"], ["HF", "HF", "grey"], ["Mix", "MIX", "grey"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Mode", "LIMIT", null, "amber"], ["Stereo Link", "LINK", null, "amber"], null, null, null, null, null]}}, {"id": "fg401", "label": "FG-401", "match": ["Transformer", "Circuit"], "meter": "gr", "colors": {"bg": "#d01e1e", "section": "#bc1a1a", "border": "#8e1212", "text": "#f6ead2", "dim": "#f2cbb6", "tick": "#f6ead2"}, "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Thresh", "label": "THRESH", "cap": "black"}, {"knob": "In Gain", "label": "IN dB", "cap": "black"}]]}, {"name": "COMP", "rows": [[{"knob": "Attack", "label": "ATTACK", "cap": "black"}, {"knob": "Release", "label": "RELEASE", "cap": "black"}], [{"knob": "Ratio", "label": "RATIO", "cap": "black"}, {"knob": "Mix", "label": "MIX", "cap": "black"}], [{"button": "Transformer", "label": "XFMR", "led": "amber"}, {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "black"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "black"}]]}], "exp": {}, "remote": {"k": [["Thresh", "THRESH", "black"], ["In Gain", "IN dB", "black"], ["Attack", "ATTACK", "black"], ["Release", "RELEASE", "black"], ["Ratio", "RATIO", "black"], ["Mix", "MIX", "black"], ["Makeup", "MAKEUP", "black"], ["Out Gain", "OUT dB", "black"], null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Transformer", "XFMR", null, "amber"], ["Circuit", "CIRC 2", "CIRC 1", "white"], null, null, null, null, null]}}, {"id": "fgstress", "label": "FG-Stress", "match": ["Detector HP", "Detector Peak", "Audio HP", "Dist"], "meter": "gr", "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Input", "label": "INPUT", "cap": "black"}, {"knob": "In Gain", "label": "IN dB", "cap": "grey"}]]}, {"name": "COMP", "rows": [[{"knob": "Attack", "label": "ATTACK", "cap": "black"}, {"knob": "Release", "label": "RELEASE", "cap": "black"}], [{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Detector HP", "label": "DET HP", "led": "green"}, {"button": "Detector Peak", "label": "PEAK", "led": "amber"}], [{"button": "Stereo Link", "label": "LINK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "AUDIO", "rows": [[{"knob": "Dist", "label": "DIST", "cap": "grey"}, {"button": "Audio HP", "label": "AUDIO HP", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "black"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {}, "remote": {"k": [["Input", "INPUT", "black"], ["In Gain", "IN dB", "grey"], ["Attack", "ATTACK", "black"], ["Release", "RELEASE", "black"], ["Ratio", "RATIO", "grey"], ["Mix", "MIX", "grey"], ["Dist", "DIST", "grey"], null, ["Output", "OUTPUT", "black"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Detector HP", "DET HP", null, "green"], ["Detector Peak", "PEAK", null, "amber"], ["Stereo Link", "LINK", null, "amber"], ["Audio HP", "AUDIO HP", null, "green"], null, null, null]}}, {"id": "live_channeleq", "label": "Channel EQ", "native": ["ChannelEq"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "High Gain", "label": "HIGH", "cap": "red"}], [{"knob": "Mid Gain", "label": "MID", "cap": "green"}, {"knob": "Mid Freq", "label": "Hz", "cap": "green"}], [{"knob": "Low Gain", "label": "LOW", "cap": "black"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Highpass On", "label": "HPF", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["High Gain", "HIGH", "red"], null, ["Mid Gain", "MID", "green"], ["Mid Freq", "Hz", "green"], ["Low Gain", "LOW", "black"], null, ["Gain", "OUTPUT", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "green"], ["Highpass On", "HPF", null, "amber"], null, null, null, null, null, null]}}, {"id": "live_compressor", "label": "Compressor", "native": ["Compressor2"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Knee", "label": "KNEE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"button": "Makeup", "label": "MAKEUP", "led": "green"}]]}], "match": [], "exp": {}, "remote": {"k": [["Threshold", "THRESH", "grey"], ["Ratio", "RATIO", "grey"], ["Attack", "ATTACK", "grey"], ["Release", "RELEASE", "grey"], ["Knee", "KNEE", "grey"], ["Dry/Wet", "MIX", "grey"], ["Output Gain", "OUTPUT", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Auto Release On/Off", "AUTO", null, "amber"], ["Makeup", "MAKEUP", null, "green"], null, null, null, null, null]}}, {"id": "live_echo", "label": "Echo", "native": ["Echo"], "sections": [{"name": "ECHO", "enable": "Device On", "rows": [[{"knob": "L 16th", "label": "TIME", "cap": "grey"}, {"knob": "Feedback", "label": "FDBK", "cap": "grey"}], [{"knob": "Reverb Level", "label": "REVERB", "cap": "grey"}, {"knob": "Dry Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}]]}], "match": [], "exp": {}, "remote": {"k": [["L 16th", "TIME", "grey"], ["Feedback", "FDBK", "grey"], ["Reverb Level", "REVERB", "grey"], ["Dry Wet", "MIX", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], null, null, null, null, null, null, null]}}, {"id": "live_eq8", "label": "EQ Eight", "native": ["Eq8"], "sections": [{"name": "EQ", "enable": "Device On", "rows": [[{"knob": "8 Gain A", "label": "8", "cap": "grey", "show": "8 Filter On A"}, {"knob": "8 Frequency A", "label": "Hz", "cap": "grey"}], [{"knob": "7 Gain A", "label": "7", "cap": "black", "show": "7 Filter On A"}, {"knob": "7 Frequency A", "label": "Hz", "cap": "black"}], [{"knob": "6 Gain A", "label": "6", "cap": "brown", "show": "6 Filter On A"}, {"knob": "6 Frequency A", "label": "Hz", "cap": "brown"}], [{"knob": "5 Gain A", "label": "5", "cap": "blue", "show": "5 Filter On A"}, {"knob": "5 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "4 Gain A", "label": "4", "cap": "blue", "show": "4 Filter On A"}, {"knob": "4 Frequency A", "label": "Hz", "cap": "blue"}], [{"knob": "3 Gain A", "label": "3", "cap": "green", "show": "3 Filter On A"}, {"knob": "3 Frequency A", "label": "Hz", "cap": "green"}], [{"knob": "2 Gain A", "label": "2", "cap": "orange", "show": "2 Filter On A"}, {"knob": "2 Frequency A", "label": "Hz", "cap": "orange"}], [{"knob": "1 Gain A", "label": "1", "cap": "red", "show": "1 Filter On A"}, {"knob": "1 Frequency A", "label": "Hz", "cap": "red"}], [{"button": "Device On", "label": "ON", "led": "green"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"}, {"knob": "Scale", "label": "SCALE", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["8 Gain A", "8", "grey"], ["8 Frequency A", "Hz", "grey"], ["7 Gain A", "7", "black"], ["7 Frequency A", "Hz", "black"], ["6 Gain A", "6", "brown"], ["6 Frequency A", "Hz", "brown"], ["5 Gain A", "5", "blue"], ["5 Frequency A", "Hz", "blue"], ["4 Gain A", "4", "blue"], ["4 Frequency A", "Hz", "blue"], ["3 Gain A", "3", "green"], ["3 Frequency A", "Hz", "green"], ["2 Gain A", "2", "orange"], ["2 Frequency A", "Hz", "orange"], ["1 Gain A", "1", "red"], ["1 Frequency A", "Hz", "red"], ["Output Gain", "OUTPUT", "grey"], ["Scale", "SCALE", "grey"]], "b": [["Device On", "ON", null, "green"], null, null, null, null, null, null, null]}}, {"id": "live_glue", "label": "Glue Comp", "native": ["GlueCompressor"], "sections": [{"name": "COMP", "enable": "Device On", "rows": [[{"knob": "Threshold", "label": "THRESH", "cap": "grey"}, {"knob": "Ratio", "label": "RATIO", "cap": "grey"}], [{"knob": "Attack", "label": "ATTACK", "cap": "grey"}, {"knob": "Release", "label": "RELEASE", "cap": "grey"}], [{"knob": "Range", "label": "RANGE", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "red"}, {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]]}], "match": [], "exp": {}, "remote": {"k": [["Threshold", "THRESH", "grey"], ["Ratio", "RATIO", "grey"], ["Attack", "ATTACK", "grey"], ["Release", "RELEASE", "grey"], ["Range", "RANGE", "grey"], ["Dry/Wet", "MIX", "grey"], ["Makeup", "MAKEUP", "grey"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Peak Clip In", "CLIP", null, "amber"], null, null, null, null, null, null]}}, {"id": "live_saturator", "label": "Saturator", "native": ["Saturator"], "sections": [{"name": "SATURATOR", "enable": "Device On", "rows": [[{"knob": "Drive", "label": "DRIVE", "cap": "orange"}, {"knob": "Type", "label": "TYPE", "cap": "grey"}], [{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "amber"}]]}], "match": [], "exp": {}, "remote": {"k": [["Drive", "DRIVE", "orange"], ["Type", "TYPE", "grey"], ["Output", "OUTPUT", "grey"], ["Dry/Wet", "MIX", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "amber"], null, null, null, null, null, null, null]}}, {"id": "live_utility", "label": "Utility", "native": ["StereoGain"], "sections": [{"name": "UTILITY", "enable": "Device On", "rows": [[{"knob": "Gain", "label": "GAIN", "cap": "grey"}, {"knob": "Stereo Width", "label": "WIDTH", "cap": "grey"}], [{"knob": "Balance", "label": "PAN", "cap": "grey"}], [{"button": "Device On", "label": "ON", "led": "green"}, {"button": "Mono", "label": "MONO", "led": "amber"}], [{"button": "Left Inv", "label": "Ø L", "led": "amber"}, {"button": "Right Inv", "label": "Ø R", "led": "amber"}]]}], "match": [], "exp": {}, "remote": {"k": [["Gain", "GAIN", "grey"], ["Stereo Width", "WIDTH", "grey"], ["Balance", "PAN", "grey"], null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "green"], ["Mono", "MONO", null, "amber"], ["Left Inv", "Ø L", null, "amber"], ["Right Inv", "Ø R", null, "amber"], null, null, null, null]}}, {"id": "ssl4kg", "label": "SSL 4K G", "match": ["Input", "Mic", "C Thresh", "Dynamics In", "Analogue VCA", "EQ Type"], "meter": "gr", "colors": {"bg": "#575757", "section": "#626262", "border": "#7a7a7a", "text": "#f0eee8", "dim": "#d0cec8", "tick": "#e0e0db"}, "sections": [{"name": "INPUT", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Input", "label": "INPUT", "cap": "grey"}, {"knob": "Mic", "label": "MIC", "cap": "orange"}], [{"knob": "HPF", "label": "HPF", "cap": "white"}, {"knob": "LPF", "label": "LPF", "cap": "white"}], [{"button": "Polarity", "label": "Ø", "led": "amber"}, {"button": "Filters In", "label": "FLT IN", "led": "green"}]]}, {"name": "EQ", "enable": "EQ In", "rows": [[{"knob": "HF", "label": "HF", "cap": "red"}, {"knob": "HF Hz", "label": "kHz", "cap": "red"}], [{"knob": "HMF", "label": "HMF", "cap": "green"}, {"knob": "HMF Hz", "label": "kHz", "cap": "green"}], [{"knob": "LMF", "label": "LMF", "cap": "blue"}, {"knob": "LMF Hz", "label": "kHz", "cap": "blue"}], [{"knob": "LF", "label": "LF", "cap": "black"}, {"knob": "LF Hz", "label": "Hz", "cap": "black"}], [{"button": "EQ In", "label": "EQ IN", "led": "green"}, {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]]}, {"name": "COMP", "enable": "Dynamics In", "rows": [[{"knob": "Ratio", "label": "RATIO", "cap": "grey"}, {"knob": "C Thresh", "label": "THRESH", "cap": "grey"}], [{"knob": "C Rel", "label": "RELEASE", "cap": "grey"}, {"knob": "Mix", "label": "MIX", "cap": "grey"}], [{"button": "Dynamics In", "label": "DYN IN", "led": "red"}, {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}], [{"meter": "gr", "label": "GR"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "grey"}, {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]]}], "exp": {"HPF": 1.58, "LPF": 3.34, "HF Hz": 1.3, "HMF Hz": 1.56, "LMF Hz": 1.42, "LF Hz": 1.42, "Ratio": 2.82, "C Rel": 3.08}, "remote": {"k": [["Input", "INPUT", "grey"], ["Mic", "MIC", "orange"], ["HPF", "HPF", "white"], ["LPF", "LPF", "white"], ["HF", "HF", "red"], ["HF Hz", "kHz", "red"], ["HMF", "HMF", "green"], ["HMF Hz", "kHz", "green"], ["LMF", "LMF", "blue"], ["LMF Hz", "kHz", "blue"], ["LF", "LF", "black"], ["LF Hz", "Hz", "black"], ["Ratio", "RATIO", "grey"], ["C Thresh", "THRESH", "grey"], ["C Rel", "RELEASE", "grey"], ["Mix", "MIX", "grey"], ["Output", "OUTPUT", "grey"], null], "b": [["Device On", "ON", null, "red"], ["Polarity", "Ø", null, "amber"], ["Filters In", "FLT IN", null, "green"], ["EQ In", "EQ IN", null, "green"], ["EQ Type", "G-TYPE", "E-TYPE", "white"], ["Dynamics In", "DYN IN", null, "red"], ["Comp Fast", "F.ATK", null, "amber"], ["Analogue VCA", "ANALOG", null, "red"]]}}, {"id": "sslbc2", "label": "BUS COMP", "match": ["SC HPF", "Makeup"], "meter": "gr", "colors": {"bg": "#1a1a1a", "section": "#3f3d3d", "border": "#544f4e", "text": "#e8e6df", "dim": "#c4c2bd", "tick": "#d8d6d0"}, "sections": [{"name": "COMP", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Thresh", "label": "THRESH", "cap": "navy"}, {"knob": "Makeup", "label": "MAKEUP", "cap": "navy"}], [{"knob": "Attack", "label": "ATTACK", "cap": "navy"}, {"knob": "Release", "label": "RELEASE", "cap": "navy"}], [{"knob": "Ratio", "label": "RATIO", "cap": "navy"}, {"knob": "SC HPF", "label": "S/C HPF", "cap": "navy"}], [{"knob": "Mix", "label": "MIX", "cap": "navy"}], [{"meter": "gr", "label": "COMPRESSION", "style": "needle"}]]}], "exp": {"SC HPF": 0.99}, "remote": {"k": [["Thresh", "THRESH", "navy"], ["Makeup", "MAKEUP", "navy"], ["Attack", "ATTACK", "navy"], ["Release", "RELEASE", "navy"], ["Ratio", "RATIO", "navy"], ["SC HPF", "S/C HPF", "navy"], ["Mix", "MIX", "navy"], null, null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], null, null, null, null, null, null, null]}}, {"id": "vtc", "label": "Virtual Tube", "match": ["Model", "Saturation"], "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f", "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"}, "variants": {"param": "Model", "items": [{"label": "New York", "colors": {"bg": "#152031", "section": "#1c2a40", "border": "#30425f", "text": "#f0e9d8", "dim": "#b9c0cc", "tick": "#f0e9d8"}, "caps": {"Model": "grey", "Saturation": "red", "HP Freq": "green", "Output": "blue", "Mix": "orange", "In Gain": "grey", "Out Gain": "grey"}}, {"label": "London", "colors": {"bg": "#b9b4a1", "section": "#aea996", "border": "#8f8a78", "text": "#1d1b16", "dim": "#3a372e", "tick": "#1d1b16"}, "caps": {"Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black", "Mix": "black", "In Gain": "black", "Out Gain": "black"}}, {"label": "Hollywood", "colors": {"bg": "#c5c2bc", "section": "#b9b6b0", "border": "#94918b", "text": "#1b1b1b", "dim": "#3a3a38", "tick": "#1b1b1b"}, "caps": {"Model": "black", "Saturation": "black", "HP Freq": "black", "Output": "black", "Mix": "black", "In Gain": "black", "Out Gain": "black"}}]}, "sections": [{"name": "TUBE", "rows": [[{"button": "Device On", "label": "ON", "led": "red"}], [{"knob": "Model", "label": "MODEL", "cap": "grey"}, {"knob": "Saturation", "label": "SAT", "cap": "red"}], [{"button": "Preamp Mode", "label": "PREAMP", "off": "CONSOLE", "led": "amber"}, {"button": "Push", "label": "PUSH", "off": "NORMAL", "led": "red"}]]}, {"name": "FILTER", "rows": [[{"knob": "HP Freq", "label": "HP FREQ", "cap": "green"}, {"knob": "Mix", "label": "MIX", "cap": "orange"}]]}, {"name": "OUTPUT", "rows": [[{"knob": "Output", "label": "OUTPUT", "cap": "blue"}], [{"knob": "In Gain", "label": "IN dB", "cap": "grey"}, {"knob": "Out Gain", "label": "OUT dB", "cap": "grey"}]]}], "exp": {"HP Freq": 1.41}, "remote": {"k": [["Model", "MODEL", "grey"], ["Saturation", "SAT", "red"], ["HP Freq", "HP FREQ", "green"], ["Mix", "MIX", "orange"], ["Output", "OUTPUT", "blue"], null, ["In Gain", "IN dB", "grey"], ["Out Gain", "OUT dB", "grey"], null, null, null, null, null, null, null, null, null, null], "b": [["Device On", "ON", null, "red"], ["Preamp Mode", "PREAMP", "CONSOLE", "amber"], ["Push", "PUSH", "NORMAL", "red"], null, null, null, null, null]}}];
 var R_HIDE_DX = 2000;
 
 // ------------------------------------------------------------------ layout & palette
@@ -82,44 +84,69 @@ var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), w
 // observed for every profile, whether the profile shows it as a button or not.
 var POWER = "Device On";
 
-// Precompute each profile's cell layout, relative to the top of its device block (a column
-// stacks one block per device on the track, in processing order).
-function layoutProfile(pr) {
-	var y = DEV_H + 2;
-	pr.cells = [];
+// Prepare each profile once: move its GR meter rows to the top of the device, and collect the
+// parameter names it observes. A row whose item names "show" (EQ Eight's band switches) is
+// hidden while that parameter is off, so such a profile's strips each get their own layout
+// (see stripLayout); every other strip shares the profile's.
+function prepareProfile(pr) {
 	pr.names = {};
 	pr.names[POWER] = 1;
+	pr.showNames = null;
+	var top = [], s, r, c;
+	for (s = 0; s < pr.sections.length; s++) {
+		var sec = pr.sections[s];
+		if (sec.enable) pr.names[sec.enable] = 1;
+		for (r = 0; r < sec.rows.length; r++) {
+			for (c = 0; c < sec.rows[r].length; c++) {
+				var it = sec.rows[r][c], n = it.knob || it.button;
+				if (n) pr.names[n] = 1;
+				if (it.show) {
+					pr.names[it.show] = 1;
+					(pr.showNames = pr.showNames || {})[it.show] = 1;
+				}
+			}
+		}
+	}
 	// GR meter rows go to the top of the device, in a headerless panel under the title bar.
 	// Each keeps its own section as cell.sec, so a section switch (SSL4KG's DYN IN) still dims it.
-	var top = [], s, r;
 	for (s = 0; s < pr.sections.length; s++) {
 		var rows = pr.sections[s].rows;
 		for (r = rows.length - 1; r >= 0; r--)
 			if (rows[r][0].meter) top.unshift({ row: rows.splice(r, 1)[0], sec: pr.sections[s] });
 	}
+	pr.topRows = top;
+	pr.lay = layoutOf(pr, null);
+}
+
+// The cell layout of a device block, relative to its top (a column stacks one block per device
+// on the track, in processing order): {cells, top, secs (each section's y and h), height,
+// needle}. shown(row) says whether a row is drawn; null = every row.
+function layoutOf(pr, shown) {
+	var lay = { cells: [], top: null, secs: [], height: 0, needle: null };
+	var y = DEV_H + 2, s, r, top = pr.topRows;
 	if (top.length) {
-		pr.top = { y: y, h: 0 };
+		lay.top = { y: y, h: 0 };
 		y += 2;
-		for (r = 0; r < top.length; r++) y = layoutRow(pr, top[r].row, top[r].sec, y);
+		for (r = 0; r < top.length; r++) y = layoutRow(lay, top[r].row, top[r].sec, y);
 		y += 3;
-		pr.top.h = y - pr.top.y;
+		lay.top.h = y - lay.top.y;
 		y += PAD;
 	}
 	for (s = 0; s < pr.sections.length; s++) {
-		var sec = pr.sections[s];
-		sec.y = y;
+		var sec = pr.sections[s], sy = y;
 		y += SEC_HEAD;
-		if (sec.enable) pr.names[sec.enable] = 1;
-		for (r = 0; r < sec.rows.length; r++) y = layoutRow(pr, sec.rows[r], sec, y);
+		for (r = 0; r < sec.rows.length; r++)
+			if (!shown || shown(sec.rows[r])) y = layoutRow(lay, sec.rows[r], sec, y);
 		y += 3;
-		sec.h = y - sec.y;
+		lay.secs.push({ y: sy, h: y - sy });
 		y += PAD;
 	}
-	pr.height = y;
+	lay.height = y;
+	return lay;
 }
 
 // one row of a section at y; returns the y below it
-function layoutRow(pr, row, sec, y) {
+function layoutRow(lay, row, sec, y) {
 	var h = 0, c, it, kind;
 	for (c = 0; c < row.length; c++) {
 		it = row[c];
@@ -136,13 +163,29 @@ function layoutRow(pr, row, sec, y) {
 			style: it.style || null,
 			x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
 		};
-		if (cell.param) pr.names[cell.param] = 1;
-		if (cell.style == "needle") pr.needle = cell;
-		pr.cells.push(cell);
+		if (cell.style == "needle") lay.needle = cell;
+		lay.cells.push(cell);
 	}
 	return y + h;
 }
-for (var _i = 0; _i < PROFILES.length; _i++) layoutProfile(PROFILES[_i]);
+for (var _i = 0; _i < PROFILES.length; _i++) prepareProfile(PROFILES[_i]);
+
+// a row is hidden while the "show" parameter of any of its items is off
+function rowShown(st, row) {
+	for (var c = 0; c < row.length; c++)
+		if (row[c].show && !isOn(st, row[c].show)) return false;
+	return true;
+}
+
+// the strip's layout for its rows shown now; st.layKey says which ones those are
+function stripLayout(st) {
+	var pr = st.prof;
+	if (!pr.showNames) { st.layKey = ""; return pr.lay; }
+	var key = "";
+	for (var n in pr.showNames) key += isOn(st, n) ? "1" : "0";
+	st.layKey = key;
+	return layoutOf(pr, function (row) { return rowShown(st, row); });
+}
 
 // A device block's colours: the console palette, or the profile's own ("colors", hex), e.g.
 // FG2A's light faceplate. bg = null: no block background (the column shows through).
@@ -407,6 +450,7 @@ function scan() {
 		for (var name in f.prof.names) {
 			if (f.pids[name]) st.p[name] = watchParam(f.pids[name], f.prof, name);
 		}
+		st.lay = stripLayout(st);
 		strips.push(st);
 		byDev[f.dev] = st;
 	}
@@ -444,13 +488,31 @@ function layout() {
 		for (var s = 0; s < col.strips.length; s++) {
 			var st = col.strips[s];
 			st.y = y;
-			st.h = folded[st.dev] ? FOLD_H : st.prof.height;
+			st.h = folded[st.dev] ? FOLD_H : st.lay.height;
 			y += st.h;
 		}
 		col.h = y;
 		mixY = Math.max(mixY, y);
 	}
 	totalH = mixY + MIX_H + PAD;
+}
+
+// a "show" parameter changed (an EQ Eight band switched on or off): lay out again every strip
+// whose shown rows differ from its layout's
+var relayout = 0;
+function relayoutStrips() {
+	relayout = 0;
+	var changed = 0;
+	for (var i = 0; i < strips.length; i++) {
+		var st = strips[i], key = st.layKey;
+		if (!st.prof.showNames) continue;
+		var lay = stripLayout(st);
+		if (st.layKey != key) { st.lay = lay; changed = 1; }
+	}
+	if (!changed) return;
+	drag = null;
+	layout();
+	fitBox();
 }
 
 function setFold(dev, on) {
@@ -529,7 +591,7 @@ function meterIn(tr, ch, v) {
 // needle meters follow their GR through a one-pole lag, like a moving-coil meter
 function needleTick() {
 	for (var i = 0; i < strips.length; i++) {
-		var st = strips[i], cell = st.prof.needle;
+		var st = strips[i], cell = st.lay.needle;
 		if (!cell) continue;
 		var to = active(st, cell) ? Math.min(st.gr, NEEDLE_MAX) : 0;
 		var at = st.needle === undefined ? to : st.needle;
@@ -572,6 +634,7 @@ function watchParam(pid, pr, name) {
 	p.api = obs("id " + pid, "value", function (v) {
 		if (drag && drag.p === p) return;           // our own echo while dragging
 		p.value = Number(v[0]);
+		if (pr && pr.showNames && pr.showNames[name]) relayout = 1;
 		dirty = 1;
 	});
 	return p;
@@ -628,6 +691,7 @@ function anything() {}     // ignore pcontrol / unknown messages
 var redrawTask = new Task(function () {
 	meterTick();
 	needleTick();
+	if (relayout) relayoutStrips();
 	if (dirty) { dirty = 0; mgraphics.redraw(); }
 	remoteTick();
 }, this);
@@ -1166,13 +1230,13 @@ function drawColumn(i) {
 
 // one device block at st.y; num = its position in the chain (0 = only device on the track)
 function drawStrip(st, x0, num) {
-	var pr = st.prof, oy = st.y, s, c, vr = variantOf(st), pal = (vr && vr.pal) || pr.pal || DEFAULT_PAL;
+	var pr = st.prof, lay = st.lay, oy = st.y, s, c, vr = variantOf(st), pal = (vr && vr.pal) || pr.pal || DEFAULT_PAL;
 	var fold = !!folded[st.dev];
 
 	// the device's own background behind its title bar and sections (unfolded only)
 	if (pal.bg && !fold) {
 		rgba(pal.bg);
-		mgraphics.rectangle_rounded(x0 + 1, oy, STRIP_W - 2, pr.height - PAD + 2, 6, 6);
+		mgraphics.rectangle_rounded(x0 + 1, oy, STRIP_W - 2, lay.height - PAD + 2, 6, 6);
 		mgraphics.fill();
 	}
 
@@ -1194,14 +1258,12 @@ function drawStrip(st, x0, num) {
 	textC(fitText(title, STRIP_W - 18 - WRENCH_W, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 	if (fold) return;
 
-	if (pr.top) drawSection(x0, oy + pr.top.y, pr.top.h, "", pal);
-	for (s = 0; s < pr.sections.length; s++) {
-		var sec = pr.sections[s];
-		drawSection(x0, oy + sec.y, sec.h, sec.name, pal);
-	}
+	if (lay.top) drawSection(x0, oy + lay.top.y, lay.top.h, "", pal);
+	for (s = 0; s < pr.sections.length; s++)
+		drawSection(x0, oy + lay.secs[s].y, lay.secs[s].h, pr.sections[s].name, pal);
 
-	for (c = 0; c < pr.cells.length; c++) {
-		var cell = pr.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
+	for (c = 0; c < lay.cells.length; c++) {
+		var cell = lay.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
 		var act = active(st, cell);
 		var live = act && (!cell.sec.enable || isOn(st, cell.sec.enable));
 		if (cell.kind == "meter") {
@@ -1289,7 +1351,7 @@ function hit(x, y) {
 		if (y < st.y || y >= st.y + st.h) continue;
 		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
 		if (folded[st.dev]) return null;
-		return hitCells(st.prof.cells, st, i, st.y, lx, y - st.y);
+		return hitCells(st.lay.cells, st, i, st.y, lx, y - st.y);
 	}
 	return null;
 }

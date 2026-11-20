@@ -44,6 +44,9 @@ TEXT, TEXT_DIM = rgba("#e8e6df"), rgba("#a9a8a2")
 # console observes it for every device and deactivates the device's controls while it's off.
 POWER = "Device On"
 
+# A row is hidden while the parameter an item of it names as "show" is off (EQ Eight's band
+# switches), so a device takes only the space of what it uses.
+
 # A profile may give its device block its own colours ("colors"), e.g. the FG2A wrapper's
 # light faceplate. Any key left out keeps the console's dark palette.
 COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
@@ -112,6 +115,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
             for it in row:
                 if it.get("knob") or it.get("button"):
                     used.add(it.get("knob") or it.get("button"))
+                if it.get("show"):
+                    used.add(it["show"])
                 if it.get("meter") and it.get("style", "leds") not in METER_STYLES:
                     sys.exit("%s: unknown meter style %r" % (os.path.basename(path), it["style"]))
     used.discard(POWER)
@@ -144,6 +149,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
             sec["enable"] = api(sec["enable"])
         for row in sec["rows"]:
             for it in row:
+                if it.get("show"):
+                    it["show"] = api(it["show"])
                 for k in ("knob", "button"):
                     if it.get(k):
                         ln = it[k]

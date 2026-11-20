@@ -20,6 +20,8 @@
 //
 // layout: one column per track; a track with several devices stacks them top to bottom in
 //         processing order (chain order, racks depth-first) between its meter and MIX.
+//         A row whose item names "show" (EQ Eight's band switches) is hidden while that
+//         parameter is off, and its device block shrinks to fit.
 //
 // mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
 //        click a button = toggle
@@ -81,44 +83,69 @@ var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), w
 // observed for every profile, whether the profile shows it as a button or not.
 var POWER = "Device On";
 
-// Precompute each profile's cell layout, relative to the top of its device block (a column
-// stacks one block per device on the track, in processing order).
-function layoutProfile(pr) {
-	var y = DEV_H + 2;
-	pr.cells = [];
+// Prepare each profile once: move its GR meter rows to the top of the device, and collect the
+// parameter names it observes. A row whose item names "show" (EQ Eight's band switches) is
+// hidden while that parameter is off, so such a profile's strips each get their own layout
+// (see stripLayout); every other strip shares the profile's.
+function prepareProfile(pr) {
 	pr.names = {};
 	pr.names[POWER] = 1;
+	pr.showNames = null;
+	var top = [], s, r, c;
+	for (s = 0; s < pr.sections.length; s++) {
+		var sec = pr.sections[s];
+		if (sec.enable) pr.names[sec.enable] = 1;
+		for (r = 0; r < sec.rows.length; r++) {
+			for (c = 0; c < sec.rows[r].length; c++) {
+				var it = sec.rows[r][c], n = it.knob || it.button;
+				if (n) pr.names[n] = 1;
+				if (it.show) {
+					pr.names[it.show] = 1;
+					(pr.showNames = pr.showNames || {})[it.show] = 1;
+				}
+			}
+		}
+	}
 	// GR meter rows go to the top of the device, in a headerless panel under the title bar.
 	// Each keeps its own section as cell.sec, so a section switch (SSL4KG's DYN IN) still dims it.
-	var top = [], s, r;
 	for (s = 0; s < pr.sections.length; s++) {
 		var rows = pr.sections[s].rows;
 		for (r = rows.length - 1; r >= 0; r--)
 			if (rows[r][0].meter) top.unshift({ row: rows.splice(r, 1)[0], sec: pr.sections[s] });
 	}
+	pr.topRows = top;
+	pr.lay = layoutOf(pr, null);
+}
+
+// The cell layout of a device block, relative to its top (a column stacks one block per device
+// on the track, in processing order): {cells, top, secs (each section's y and h), height,
+// needle}. shown(row) says whether a row is drawn; null = every row.
+function layoutOf(pr, shown) {
+	var lay = { cells: [], top: null, secs: [], height: 0, needle: null };
+	var y = DEV_H + 2, s, r, top = pr.topRows;
 	if (top.length) {
-		pr.top = { y: y, h: 0 };
+		lay.top = { y: y, h: 0 };
 		y += 2;
-		for (r = 0; r < top.length; r++) y = layoutRow(pr, top[r].row, top[r].sec, y);
+		for (r = 0; r < top.length; r++) y = layoutRow(lay, top[r].row, top[r].sec, y);
 		y += 3;
-		pr.top.h = y - pr.top.y;
+		lay.top.h = y - lay.top.y;
 		y += PAD;
 	}
 	for (s = 0; s < pr.sections.length; s++) {
-		var sec = pr.sections[s];
-		sec.y = y;
+		var sec = pr.sections[s], sy = y;
 		y += SEC_HEAD;
-		if (sec.enable) pr.names[sec.enable] = 1;
-		for (r = 0; r < sec.rows.length; r++) y = layoutRow(pr, sec.rows[r], sec, y);
+		for (r = 0; r < sec.rows.length; r++)
+			if (!shown || shown(sec.rows[r])) y = layoutRow(lay, sec.rows[r], sec, y);
 		y += 3;
-		sec.h = y - sec.y;
+		lay.secs.push({ y: sy, h: y - sy });
 		y += PAD;
 	}
-	pr.height = y;
+	lay.height = y;
+	return lay;
 }
 
 // one row of a section at y; returns the y below it
-function layoutRow(pr, row, sec, y) {
+function layoutRow(lay, row, sec, y) {
 	var h = 0, c, it, kind;
 	for (c = 0; c < row.length; c++) {
 		it = row[c];
@@ -135,13 +162,29 @@ function layoutRow(pr, row, sec, y) {
 			style: it.style || null,
 			x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
 		};
-		if (cell.param) pr.names[cell.param] = 1;
-		if (cell.style == "needle") pr.needle = cell;
-		pr.cells.push(cell);
+		if (cell.style == "needle") lay.needle = cell;
+		lay.cells.push(cell);
 	}
 	return y + h;
 }
-for (var _i = 0; _i < PROFILES.length; _i++) layoutProfile(PROFILES[_i]);
+for (var _i = 0; _i < PROFILES.length; _i++) prepareProfile(PROFILES[_i]);
+
+// a row is hidden while the "show" parameter of any of its items is off
+function rowShown(st, row) {
+	for (var c = 0; c < row.length; c++)
+		if (row[c].show && !isOn(st, row[c].show)) return false;
+	return true;
+}
+
+// the strip's layout for its rows shown now; st.layKey says which ones those are
+function stripLayout(st) {
+	var pr = st.prof;
+	if (!pr.showNames) { st.layKey = ""; return pr.lay; }
+	var key = "";
+	for (var n in pr.showNames) key += isOn(st, n) ? "1" : "0";
+	st.layKey = key;
+	return layoutOf(pr, function (row) { return rowShown(st, row); });
+}
 
 // A device block's colours: the console palette, or the profile's own ("colors", hex), e.g.
 // FG2A's light faceplate. bg = null: no block background (the column shows through).
@@ -406,6 +449,7 @@ function scan() {
 		for (var name in f.prof.names) {
 			if (f.pids[name]) st.p[name] = watchParam(f.pids[name], f.prof, name);
 		}
+		st.lay = stripLayout(st);
 		strips.push(st);
 		byDev[f.dev] = st;
 	}
@@ -443,13 +487,31 @@ function layout() {
 		for (var s = 0; s < col.strips.length; s++) {
 			var st = col.strips[s];
 			st.y = y;
-			st.h = folded[st.dev] ? FOLD_H : st.prof.height;
+			st.h = folded[st.dev] ? FOLD_H : st.lay.height;
 			y += st.h;
 		}
 		col.h = y;
 		mixY = Math.max(mixY, y);
 	}
 	totalH = mixY + MIX_H + PAD;
+}
+
+// a "show" parameter changed (an EQ Eight band switched on or off): lay out again every strip
+// whose shown rows differ from its layout's
+var relayout = 0;
+function relayoutStrips() {
+	relayout = 0;
+	var changed = 0;
+	for (var i = 0; i < strips.length; i++) {
+		var st = strips[i], key = st.layKey;
+		if (!st.prof.showNames) continue;
+		var lay = stripLayout(st);
+		if (st.layKey != key) { st.lay = lay; changed = 1; }
+	}
+	if (!changed) return;
+	drag = null;
+	layout();
+	fitBox();
 }
 
 function setFold(dev, on) {
@@ -528,7 +590,7 @@ function meterIn(tr, ch, v) {
 // needle meters follow their GR through a one-pole lag, like a moving-coil meter
 function needleTick() {
 	for (var i = 0; i < strips.length; i++) {
-		var st = strips[i], cell = st.prof.needle;
+		var st = strips[i], cell = st.lay.needle;
 		if (!cell) continue;
 		var to = active(st, cell) ? Math.min(st.gr, NEEDLE_MAX) : 0;
 		var at = st.needle === undefined ? to : st.needle;
@@ -571,6 +633,7 @@ function watchParam(pid, pr, name) {
 	p.api = obs("id " + pid, "value", function (v) {
 		if (drag && drag.p === p) return;           // our own echo while dragging
 		p.value = Number(v[0]);
+		if (pr && pr.showNames && pr.showNames[name]) relayout = 1;
 		dirty = 1;
 	});
 	return p;
@@ -627,6 +690,7 @@ function anything() {}     // ignore pcontrol / unknown messages
 var redrawTask = new Task(function () {
 	meterTick();
 	needleTick();
+	if (relayout) relayoutStrips();
 	if (dirty) { dirty = 0; mgraphics.redraw(); }
 	remoteTick();
 }, this);
@@ -1165,13 +1229,13 @@ function drawColumn(i) {
 
 // one device block at st.y; num = its position in the chain (0 = only device on the track)
 function drawStrip(st, x0, num) {
-	var pr = st.prof, oy = st.y, s, c, vr = variantOf(st), pal = (vr && vr.pal) || pr.pal || DEFAULT_PAL;
+	var pr = st.prof, lay = st.lay, oy = st.y, s, c, vr = variantOf(st), pal = (vr && vr.pal) || pr.pal || DEFAULT_PAL;
 	var fold = !!folded[st.dev];
 
 	// the device's own background behind its title bar and sections (unfolded only)
 	if (pal.bg && !fold) {
 		rgba(pal.bg);
-		mgraphics.rectangle_rounded(x0 + 1, oy, STRIP_W - 2, pr.height - PAD + 2, 6, 6);
+		mgraphics.rectangle_rounded(x0 + 1, oy, STRIP_W - 2, lay.height - PAD + 2, 6, 6);
 		mgraphics.fill();
 	}
 
@@ -1193,14 +1257,12 @@ function drawStrip(st, x0, num) {
 	textC(fitText(title, STRIP_W - 18 - WRENCH_W, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 	if (fold) return;
 
-	if (pr.top) drawSection(x0, oy + pr.top.y, pr.top.h, "", pal);
-	for (s = 0; s < pr.sections.length; s++) {
-		var sec = pr.sections[s];
-		drawSection(x0, oy + sec.y, sec.h, sec.name, pal);
-	}
+	if (lay.top) drawSection(x0, oy + lay.top.y, lay.top.h, "", pal);
+	for (s = 0; s < pr.sections.length; s++)
+		drawSection(x0, oy + lay.secs[s].y, lay.secs[s].h, pr.sections[s].name, pal);
 
-	for (c = 0; c < pr.cells.length; c++) {
-		var cell = pr.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
+	for (c = 0; c < lay.cells.length; c++) {
+		var cell = lay.cells[c], cx = x0 + cell.x + cell.w / 2, cy = oy + cell.y;
 		var act = active(st, cell);
 		var live = act && (!cell.sec.enable || isOn(st, cell.sec.enable));
 		if (cell.kind == "meter") {
@@ -1288,7 +1350,7 @@ function hit(x, y) {
 		if (y < st.y || y >= st.y + st.h) continue;
 		if (y < st.y + DEV_H) return { st: st, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
 		if (folded[st.dev]) return null;
-		return hitCells(st.prof.cells, st, i, st.y, lx, y - st.y);
+		return hitCells(st.lay.cells, st, i, st.y, lx, y - st.y);
 	}
 	return null;
 }
