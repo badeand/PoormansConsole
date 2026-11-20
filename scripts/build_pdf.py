@@ -31,6 +31,8 @@ README = "README.md"
 MANUAL = "docs/manual/README.md"
 CATALOGUE = "docs/devices/README.md"
 TITLE = "PoormansConsole user documentation"
+# Pages whose first heading reads differently in the PDF than on their own.
+PDF_TITLES = {README: "Features", MANUAL: "How to use PoormansConsole"}
 PX_PER_CSS = 2        # the pictures' pixels per Max pixel (build_catalogue.SCALE)
 MAX_W = 670           # CSS px: the width of an A4 page inside the margins (178 mm)
 MAX_H = 830           # CSS px: most of its height (220 mm), leaving room for a heading
@@ -131,7 +133,14 @@ def to_html(rel, shift):
     res = subprocess.run(cmd, input=read(rel), capture_output=True, text=True)
     if res.returncode:
         fail("pandoc failed on %s:\n%s" % (rel, res.stderr))
-    return res.stdout
+    out = res.stdout
+    if rel in PDF_TITLES:
+        out, n = re.subn(r"(<h1\b[^>]*>).*?(</h1>)",
+                         lambda m: m.group(1) + html.escape(PDF_TITLES[rel]) + m.group(2),
+                         out, count=1, flags=re.S)
+        if not n:
+            fail("%s has no heading to rename" % rel)
+    return out
 
 
 def png_size(path):
@@ -199,6 +208,8 @@ def rewrite(fragment, rel, included):
 
 
 def title_of(rel):
+    if rel in PDF_TITLES:
+        return PDF_TITLES[rel]
     m = re.search(r"^# (.+)$", read(rel), re.M)
     return m.group(1).strip() if m else rel
 
