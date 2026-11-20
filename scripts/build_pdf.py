@@ -20,7 +20,7 @@ document, and headless Chrome prints it to PDF. Run after the catalogue and manu
 Needs pandoc (brew install pandoc) and Google Chrome or Chromium. Set CHROME to the browser's
 executable to use another one.
 """
-import html, os, re, shutil, struct, subprocess, sys, tempfile
+import base64, html, os, re, shutil, struct, subprocess, sys, tempfile
 from urllib.parse import unquote, urlsplit
 from urllib.request import pathname2url
 
@@ -31,6 +31,27 @@ README = "README.md"
 MANUAL = "docs/manual/README.md"
 CATALOGUE = "docs/devices/README.md"
 TITLE = "PoormansConsole user documentation"
+# The frameless logo (light on transparent, for the dark pages): big on the cover, at a quarter
+# of the page's width, and small in the top right corner of every page after it.
+LOGO = os.path.join(REPO, "docs", "assets", "poormansconsole-logo-bare.svg")
+LOGO_URL = "file://" + pathname2url(LOGO)
+CORNER_LOGO_W = 32    # mm: the small logo's width
+
+
+def corner_logo():
+    """The logo for the pages' top-right margin box, as a data URI. A margin box shows an
+    image at its own size, which CSS can't change, so this copy of the SVG says the size."""
+    if not os.path.isfile(LOGO):
+        fail("%s doesn't exist" % os.path.relpath(LOGO, REPO))
+    with open(LOGO, encoding="utf-8") as f:
+        svg = f.read()
+    m = re.search(r'viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"', svg)
+    w, h = float(m.group(1)), float(m.group(2))
+    svg, n = re.subn(r'\swidth="[^"]*"\s+height="[^"]*"',
+                     ' width="%gmm" height="%.2fmm"' % (CORNER_LOGO_W, CORNER_LOGO_W * h / w), svg, count=1)
+    if not n:
+        fail("%s: no width and height to set" % os.path.relpath(LOGO, REPO))
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 # Pages whose first heading reads differently in the PDF than on their own.
 PDF_TITLES = {README: "Features", MANUAL: "How to use PoormansConsole"}
 PX_PER_CSS = 2        # the pictures' pixels per Max pixel (build_catalogue.SCALE)
@@ -44,7 +65,9 @@ CHROME_CANDIDATES = [
 ]
 
 CSS = """
-@page { size: A4; margin: 18mm 16mm; background: #1c1c1e; }
+@page { size: A4; margin: 18mm 16mm; background: #1c1c1e;
+        @top-right { content: url("{LOGO}"); vertical-align: middle; } }
+@page :first { @top-right { content: none; } }
 html { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
        font-size: 10pt; line-height: 1.45; color: #e3e3e6;
        background: #1c1c1e; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -73,6 +96,7 @@ th { background: #2a2a2e; }
 tr { break-inside: avoid; }
 hr { border: none; border-top: 1px solid #3a3a3e; margin: 14pt 0; }
 .cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; }
+.cover img.logo { width: 52.5mm; margin: 0 0 14pt; }   /* a quarter of the A4 width */
 .cover h1 { font-size: 30pt; border: none; }
 .cover p { font-size: 12pt; color: #a1a1a6; }
 nav.toc ol { padding-left: 18pt; }
@@ -234,15 +258,17 @@ def main():
     dated = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%cs", "--"]
                            + [os.path.dirname(p) or p for p, _ in pages[:2]] + ["docs/devices"],
                            capture_output=True, text=True).stdout.strip()
-    body = ['<section class="cover"><h1>PoormansConsole</h1><p>User documentation</p>'
+    body = ['<section class="cover"><img class="logo" src="%s" alt="">'
+            '<h1>PoormansConsole</h1><p>User documentation</p>'
             '<p>%s</p>%s</section>'
-            % ("%s" % dated if dated else "", contents(devices))]
+            % (LOGO_URL, "%s" % dated if dated else "", contents(devices))]
     for rel, shift in pages:
         frag = rewrite(to_html(rel, shift), rel, included)
         body.append('<section class="doc" id="%s">%s</section>' % (doc_id(rel), frag))
 
     page = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>%s</title>'
-            "<style>%s</style></head><body>%s</body></html>" % (TITLE, CSS, "\n".join(body)))
+            "<style>%s</style></head><body>%s</body></html>"
+            % (TITLE, CSS.replace("{LOGO}", corner_logo()), "\n".join(body)))
     ids = set(re.findall(r'\bid="([^"]+)"', page))
     broken = sorted({h for h in re.findall(r'href="#([^"]+)"', page) if h not in ids})
     if broken:
