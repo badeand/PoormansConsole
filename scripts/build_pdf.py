@@ -42,36 +42,37 @@ CHROME_CANDIDATES = [
 ]
 
 CSS = """
-@page { size: A4; margin: 18mm 16mm; }
+@page { size: A4; margin: 18mm 16mm; background: #1c1c1e; }
 html { font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-       font-size: 10pt; line-height: 1.45; color: #1d1d1f; }
+       font-size: 10pt; line-height: 1.45; color: #e3e3e6;
+       background: #1c1c1e; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 body { margin: 0; }
 section.doc { break-before: page; }
-h1, h2, h3, h4 { line-height: 1.2; break-after: avoid; }
+h1, h2, h3, h4 { line-height: 1.2; break-after: avoid; color: #f5f5f7; }
 h1 { font-size: 22pt; margin: 0 0 10pt; }
-h2 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; }
+h2 { font-size: 15pt; margin: 18pt 0 6pt; border-bottom: 1px solid #3a3a3e; padding-bottom: 3pt; }
 h3 { font-size: 12pt; margin: 14pt 0 4pt; }
 h4 { font-size: 10.5pt; margin: 12pt 0 4pt; }
 p, li { orphans: 3; widows: 3; }
-a { color: #0b57d0; text-decoration: none; }
+a { color: #8ab4f8; text-decoration: none; }
 img { max-width: 100%; height: auto; }
 p > img:only-child, figure img { display: block; margin: 6pt 0; break-inside: avoid; }
 figure { margin: 6pt 0; break-inside: avoid; }
 figcaption { display: none; }
 img[align="right"] { float: right; margin: 0 0 8pt 12pt; }
-code { font-family: Menlo, Monaco, monospace; font-size: 0.88em; background: #f2f2f4;
+code { font-family: Menlo, Monaco, monospace; font-size: 0.88em; background: #2c2c30;
        padding: 0 2px; border-radius: 2px; overflow-wrap: anywhere; }
-pre { background: #f2f2f4; padding: 6pt 8pt; border-radius: 3px; white-space: pre-wrap;
+pre { background: #2c2c30; padding: 6pt 8pt; border-radius: 3px; white-space: pre-wrap;
       break-inside: avoid; }
 pre code { background: none; padding: 0; }
 table { border-collapse: collapse; margin: 6pt 0 10pt; width: 100%; font-size: 9pt; }
-th, td { border: 1px solid #d0d0d4; padding: 3pt 5pt; text-align: left; vertical-align: top; }
-th { background: #f2f2f4; }
+th, td { border: 1px solid #3a3a3e; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #2a2a2e; }
 tr { break-inside: avoid; }
-hr { border: none; border-top: 1px solid #ddd; margin: 14pt 0; }
+hr { border: none; border-top: 1px solid #3a3a3e; margin: 14pt 0; }
 .cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; }
 .cover h1 { font-size: 30pt; border: none; }
-.cover p { font-size: 12pt; color: #555; }
+.cover p { font-size: 12pt; color: #a1a1a6; }
 nav.toc ol { padding-left: 18pt; }
 nav.toc li { margin: 2pt 0; }
 nav.toc > ol > li { margin-top: 8pt; font-weight: 600; }
@@ -223,8 +224,8 @@ def main():
                            + [os.path.dirname(p) or p for p, _ in pages[:2]] + ["docs/devices"],
                            capture_output=True, text=True).stdout.strip()
     body = ['<section class="cover"><h1>PoormansConsole</h1><p>User documentation</p>'
-            '<p>The README, the user manual and the device catalogue%s</p>%s</section>'
-            % (" · %s" % dated if dated else "", contents(devices))]
+            '<p>%s</p>%s</section>'
+            % ("%s" % dated if dated else "", contents(devices))]
     for rel, shift in pages:
         frag = rewrite(to_html(rel, shift), rel, included)
         body.append('<section class="doc" id="%s">%s</section>' % (doc_id(rel), frag))
