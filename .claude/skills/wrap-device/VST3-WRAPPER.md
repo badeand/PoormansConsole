@@ -1,22 +1,22 @@
-# Building a VST3 strip
+# Building a VST3 wrapper
 
-This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new strip goes in `wrappers/<Name>/`. `wrappers/SSL4KG/` is the first strip, and it's the reference for every piece below. Read its README before you start.
+This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new wrapper goes in `wrappers/<Name>/`. `wrappers/SSL4KG/` is the first wrapper, and it's the reference for every piece below. Read its README before you start.
 
 ## 0. Copy or extract
 
-`wrappers/SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL strip still has its own copy of that code.
+`wrappers/SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL wrapper still has its own copy of that code.
 
 Ask the user which route to take:
 
-- **Extract first (recommended).** This is the second strip, so the generic parts can move into `shared/`, and both strips would build on them. The extraction is done when rebuilding `SSL4KG` produces an identical `code/ssl_map.js` and `patchers/SSL4KG.maxpat` (`git diff` is clean). The `.amxd` embeds timestamps, so it will differ.
+- **Extract first (recommended).** This is the second wrapper, so the generic parts can move into `shared/`, and both wrappers would build on them. The extraction is done when rebuilding `SSL4KG` produces an identical `code/ssl_map.js` and `patchers/SSL4KG.maxpat` (`git diff` is clean). The `.amxd` embeds timestamps, so it will differ.
 - **Copy and adapt.** This is quicker, but it duplicates about 300 lines that will drift apart.
 
 ## 1. Check that the plug-in can be hosted
 
 Run these checks before any panel work, because their results decide what the panel and the profile can contain.
 
-- **Parameters.** `tools/build_dump.sh` builds `vst3dump` and dumps every parameter with its display string at 201 normalized values. It takes `PLUGIN=<bundle path>`, but the output path `other/ssl4kg_params.json` is hard-coded. Point the new strip's copy at `other/<id>_params.json`. This step is done when the JSON has every parameter and the numeric parameters have numeric display strings.
-- **Gain reduction.** Adapt `tools/grtest.cpp` to the plug-in. Does it report GR through `IGainReductionInfo`, and on the controller or on the component? Also check the dump for read-only parameters, which some plug-ins use as GR meters. If the plug-in has no GR source, the strip has no GR meter and the profile has no `meter` row. Tell the user.
+- **Parameters.** `tools/build_dump.sh` builds `vst3dump` and dumps every parameter with its display string at 201 normalized values. It takes `PLUGIN=<bundle path>`, but the output path `other/ssl4kg_params.json` is hard-coded. Point the new wrapper's copy at `other/<id>_params.json`. This step is done when the JSON has every parameter and the numeric parameters have numeric display strings.
+- **Gain reduction.** Adapt `tools/grtest.cpp` to the plug-in. Does it report GR through `IGainReductionInfo`, and on the controller or on the component? Also check the dump for read-only parameters, which some plug-ins use as GR meters. If the plug-in has no GR source, the wrapper has no GR meter and the profile has no `meter` row. Tell the user.
 - **Licence gating.** Some plug-ins (the SSL is one) pass audio through unprocessed until their licence check runs on the main run loop. A command-line test host has to spin `CFRunLoop` first, as `grtest.cpp` does. Silent GR in a test isn't proof that GR isn't supported.
 - **Latency.** `vst3host~` reports `latency <samples>`. Live doesn't compensate for latency inside a Max for Live device, so tell the user if the value isn't zero.
 
@@ -31,15 +31,15 @@ Longnames are the console's contract, so they have to be:
 
 A dial whose range runs high to low (min > max) can't be a `live.dial`. Make it an enum, as the SSL threshold is, with `enumStart`, `enumStep` and `enumMax` in its SPEC entry.
 
-**Background colour.** The strip's background matches the plug-in editor's main background, so the wrapper reads as the same device. Find the hex value: when the bundle's `Contents/Resources/` holds the editor's background image, sample its dominant colour; many bundles keep their graphics in a packed resource file (Slate's do), and then you ask the user for a screenshot of the plug-in's editor and sample that. Propose the hex value with the panel layout. Choose the section fill, section border and text colours so they stay legible on it (`shared/strip.py`'s `SECTION`, `SECTION_BORDER`, `TEXT` and `TEXT_DIM` fit a dark grey background).
+**Background colour.** The wrapper's background matches the plug-in editor's main background, so it reads as the same device. Find the hex value: when the bundle's `Contents/Resources/` holds the editor's background image, sample its dominant colour; many bundles keep their graphics in a packed resource file (Slate's do), and then you ask the user for a screenshot of the plug-in's editor and sample that. Propose the hex value with the panel layout. Choose the section fill, section border and text colours so they stay legible on it (`shared/strip.py`'s `SECTION`, `SECTION_BORDER`, `TEXT` and `TEXT_DIM` fit a dark grey background).
 
-## 3. Create the strip
+## 3. Create the wrapper
 
 Start from `wrappers/SSL4KG/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KG` becomes `<Name>`).
 
 Change these for the new plug-in:
 - In `other/build_device.py`: `PLUGIN_NAME`, the params JSON, the panel code, the `sslhost` and `sslstate` varnames, the `pattr` longname `SSL State` (keep `parameter_invisible`), the patcher `description`, and the output file names.
-- In `other/build_device.py`: the full-device `panel` colour, set to the plug-in's background from step 2 (define it in the strip's own build, in place of the shared `BG`), and the section and text colours chosen with it.
+- In `other/build_device.py`: the full-device `panel` colour, set to the plug-in's background from step 2 (define it in the wrapper's own build, in place of the shared `BG`), and the section and text colours chosen with it.
 - In `other/<id>_map_template.js`: the `status("SSL 4K G")` text. The SPEC name `DynIn` drives the GR meter's bottom LED through outlet 1. Point it at the plug-in's matching switch, or drop it.
 
 Keep these unchanged, because the console, the remote and saving in Live depend on them:
