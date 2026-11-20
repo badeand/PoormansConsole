@@ -89,39 +89,58 @@ function layoutProfile(pr) {
 	pr.cells = [];
 	pr.names = {};
 	pr.names[POWER] = 1;
-	for (var s = 0; s < pr.sections.length; s++) {
+	// GR meter rows go to the top of the device, in a headerless panel under the title bar.
+	// Each keeps its own section as cell.sec, so a section switch (SSL4KG's DYN IN) still dims it.
+	var top = [], s, r;
+	for (s = 0; s < pr.sections.length; s++) {
+		var rows = pr.sections[s].rows;
+		for (r = rows.length - 1; r >= 0; r--)
+			if (rows[r][0].meter) top.unshift({ row: rows.splice(r, 1)[0], sec: pr.sections[s] });
+	}
+	if (top.length) {
+		pr.top = { y: y, h: 0 };
+		y += 2;
+		for (r = 0; r < top.length; r++) y = layoutRow(pr, top[r].row, top[r].sec, y);
+		y += 3;
+		pr.top.h = y - pr.top.y;
+		y += PAD;
+	}
+	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
 		sec.y = y;
 		y += SEC_HEAD;
 		if (sec.enable) pr.names[sec.enable] = 1;
-		for (var r = 0; r < sec.rows.length; r++) {
-			var row = sec.rows[r], h = 0, c, it, kind;
-			for (c = 0; c < row.length; c++) {
-				it = row[c];
-				kind = it.knob ? "knob" : it.button ? "button" : "meter";
-				h = Math.max(h, ROW_H[it.style == "needle" ? "needle" : kind]);
-			}
-			for (c = 0; c < row.length; c++) {
-				it = row[c];
-				kind = it.knob ? "knob" : it.button ? "button" : "meter";
-				var span = kind == "meter";
-				var cell = {
-					kind: kind, param: it.knob || it.button || null, meter: it.meter || null,
-					label: it.label || "", off: it.off || null, cap: it.cap || "grey", led: it.led || "red",
-					style: it.style || null,
-					x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
-				};
-				if (cell.param) pr.names[cell.param] = 1;
-				if (cell.style == "needle") pr.needle = cell;
-				pr.cells.push(cell);
-			}
-			y += h;
-		}
+		for (r = 0; r < sec.rows.length; r++) y = layoutRow(pr, sec.rows[r], sec, y);
 		y += 3;
 		sec.h = y - sec.y;
 		y += PAD;
 	}
 	pr.height = y;
+}
+
+// one row of a section at y; returns the y below it
+function layoutRow(pr, row, sec, y) {
+	var h = 0, c, it, kind;
+	for (c = 0; c < row.length; c++) {
+		it = row[c];
+		kind = it.knob ? "knob" : it.button ? "button" : "meter";
+		h = Math.max(h, ROW_H[it.style == "needle" ? "needle" : kind]);
+	}
+	for (c = 0; c < row.length; c++) {
+		it = row[c];
+		kind = it.knob ? "knob" : it.button ? "button" : "meter";
+		var span = kind == "meter";
+		var cell = {
+			kind: kind, param: it.knob || it.button || null, meter: it.meter || null,
+			label: it.label || "", off: it.off || null, cap: it.cap || "grey", led: it.led || "red",
+			style: it.style || null,
+			x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
+		};
+		if (cell.param) pr.names[cell.param] = 1;
+		if (cell.style == "needle") pr.needle = cell;
+		pr.cells.push(cell);
+	}
+	return y + h;
 }
 for (var _i = 0; _i < PROFILES.length; _i++) layoutProfile(PROFILES[_i]);
 
@@ -1175,6 +1194,7 @@ function drawStrip(st, x0, num) {
 	textC(fitText(title, STRIP_W - 18 - WRENCH_W, 8), x0 + STRIP_W / 2, oy + DEV_H - 4, 8, C.dim);
 	if (fold) return;
 
+	if (pr.top) drawSection(x0, oy + pr.top.y, pr.top.h, "", pal);
 	for (s = 0; s < pr.sections.length; s++) {
 		var sec = pr.sections[s];
 		drawSection(x0, oy + sec.y, sec.h, sec.name, pal);
