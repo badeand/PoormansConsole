@@ -31,7 +31,7 @@ README = "README.md"
 MANUAL = "docs/manual/README.md"
 CATALOGUE = "docs/devices/README.md"
 TITLE = "PoormansConsole user documentation"
-# The frameless logo (light on transparent, for the dark pages): big on the cover, at a quarter
+# The frameless logo (light on transparent, for the dark pages): big on the cover, at half
 # of the page's width, and small in the top right corner of every page after it.
 LOGO = os.path.join(REPO, "docs", "assets", "poormansconsole-logo-bare.svg")
 LOGO_URL = "file://" + pathname2url(LOGO)
@@ -96,8 +96,7 @@ th { background: #2a2a2e; }
 tr { break-inside: avoid; }
 hr { border: none; border-top: 1px solid #3a3a3e; margin: 14pt 0; }
 .cover { height: 240mm; display: flex; flex-direction: column; justify-content: center; }
-.cover img.logo { width: 52.5mm; margin: 0 0 14pt; }   /* a quarter of the A4 width */
-.cover h1 { font-size: 30pt; border: none; }
+.cover img.logo { width: 105mm; margin: 0 0 14pt; }   /* half the A4 width */
 .cover p { font-size: 12pt; color: #a1a1a6; }
 nav.toc ol { padding-left: 18pt; }
 nav.toc li { margin: 2pt 0; }
@@ -258,8 +257,8 @@ def main():
     dated = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%cs", "--"]
                            + [os.path.dirname(p) or p for p, _ in pages[:2]] + ["docs/devices"],
                            capture_output=True, text=True).stdout.strip()
-    body = ['<section class="cover"><img class="logo" src="%s" alt="">'
-            '<h1>PoormansConsole</h1><p>User documentation</p>'
+    body = ['<section class="cover"><img class="logo" src="%s" alt="PoormansConsole">'
+            '<p>User documentation</p>'
             '<p>%s</p>%s</section>'
             % (LOGO_URL, "%s" % dated if dated else "", contents(devices))]
     for rel, shift in pages:
