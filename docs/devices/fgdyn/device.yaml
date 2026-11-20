@@ -1,0 +1,28 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: FGDyn
+type: wrapper
+summary: Slate Digital's VM FG-Dynamics 4K-style compressor and gate in a dark Live panel.
+category: Dynamics
+plugin: VM FG-Dynamics
+vendor: Slate Digital
+description: >
+  A Max for Live audio effect that hosts the licensed VM FG-Dynamics VST3, Slate Digital's
+  British 4K-style channel compressor and gate/expander, inside the vst3host~ external, with
+  a console-style panel on the plug-in's near-black faceplate. PoormansConsole draws its
+  column in the same colours. The GR meter shows the gain reduction the plug-in itself
+  reports, from the compressor and the gate.
+features:
+  - "Compressor threshold (+4 to -26 dB), ratio (1:1 to infinity) and release"
+  - "HARD knee, LIN release and fast-attack switches"
+  - "Gate threshold, range and release, GATE/EXP switch and fast attack"
+  - "MIX for parallel compression, output gain in dB and stereo link"
+  - "GR meter fed by the plug-in through IGainReductionInfo"
+  - "EDIT opens the FG-Dynamics editor; settings not on the panel are saved with the Live Set"
+  - "Sends GR to PoormansConsole and opens its editor from the console"
+requirements:
+  - Live 12 with Max for Live
+  - "VM FG-Dynamics VST3, installed and licensed with iLok (/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3)"
+  - "vst3host~.mxo in ~/Documents/Max 9/Packages/vst3host/externals (build it with vst3host~/build.sh)"
+links:
+  - title: FGDyn README (parameter map, rebuilding)
+    path: wrappers/FGDyn/README.md

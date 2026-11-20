@@ -92,7 +92,7 @@ strips, the remote keeps the last one.
 - Every built device, this one and the strips, is written to `dist/PoormansConsole/` at the
   repo root. Add that folder to Live's browser (**Places → Add Folder…**).
 - Strips must be built with the PoormansConsole link (current `SSL4KG.amxd`,
-  `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd` or `SSLBC2.amxd`). Older
+  `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` or `FGDyn.amxd`). Older
   strip builds still appear and can be edited from the console, but they don't send GR
   and can't open their editor from it.
 - This device only works inside Live. The Live API isn't available in standalone Max.
@@ -149,6 +149,7 @@ python3 wrappers/FG401/other/build_device.py
 python3 wrappers/VTC/other/build_device.py
 python3 wrappers/FG116/other/build_device.py
 python3 wrappers/SSLBC2/other/build_device.py
+python3 wrappers/FGDyn/other/build_device.py
 python3 PoormansConsole/other/build_console.py  # writes dist/PoormansConsole/PoormansConsole.amxd, code/pmc_console.js, patchers/
 ```
 Edit `other/pmc_console_template.js`, not `code/pmc_console.js`. The `.amxd` writer is

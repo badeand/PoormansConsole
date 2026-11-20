@@ -48,6 +48,7 @@ track, EQ Eight is folded.*
   | VTC | VM New York, VM London and VM Hollywood (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM New York.vst3`, `VM London.vst3`, `VM Hollywood.vst3` |
   | FG116 | VM FG-116 Vintage and VM FG-116 Modern (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-116 Vintage.vst3`, `VM FG-116 Modern.vst3` |
   | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3` |
+  | FGDyn | VM FG-Dynamics (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3` |
 
 - For the wrappers, the **`vst3host~`** Max external (see [Installing](#installing)).
 - For the remote: an iPad with the **Mira** app, on the same network as the Mac.
@@ -70,14 +71,14 @@ devices alone.
 
 2. **Add the devices to Live's browser.** Every built device is in
    `dist/PoormansConsole/` in the repository: `PoormansConsole.amxd`, `SSL4KG.amxd`,
-   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd` and `SSLBC2.amxd`. In Live's browser, choose **Places → Add Folder…**
+   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` and `FGDyn.amxd`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
 3. **Restart Live** if it was open when you installed `vst3host~`.
 
 ## Quick start
 
-1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116** or **SSLBC2** from the PoormansConsole folder in Live's
+1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116**, **SSLBC2** or **FGDyn** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -276,6 +277,17 @@ shows the gain reduction from 0 to 20 dB, on the panel and in the console column
 backlight dims while IN is off in the plug-in's editor. Oversampling stays in the plug-in's editor, because it adds
 latency that Live doesn't compensate inside a Max for Live device.
 [Every control and its console column →](../devices/sslbc2/README.md)
+
+### FGDyn: VM FG-Dynamics
+
+![FGDyn in Live](../devices/fgdyn/live.png)
+
+Slate Digital's 4K-style channel dynamics on a near-black panel. The compressor has
+threshold (+4 to −26 dB), ratio (1:1 to ∞), release, and the HARD knee, LIN release and
+fast-attack switches. The gate has threshold, range, release, the GATE/EXP switch and fast
+attack. Mix, output and stereo link complete it. The bottom light of the GR meter (IN) is
+lit unless the plug-in is bypassed in its editor.
+[Every control and its console column →](../devices/fgdyn/README.md)
 
 Not yet supported in any wrapper: external sidechain input. Leave the plug-in's sidechain
 setting on *Internal*.

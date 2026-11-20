@@ -50,7 +50,7 @@ def load_params(path):
 
 # =============================================================== plug-in parameter tapers
 # A display string is a number, optionally followed by a unit ("-24.0dB", "50%", "100Hz").
-NUM = re.compile(r"^([-+]?\d+(\.\d+)?)\s*(dB|%|Hz)?$")
+NUM = re.compile(r"^([-+]?\d+(\.\d+)?)\s*(dB|%|Hz|s)?$")
 
 
 def raw_table(params, index, scale=1.0, inf=None):

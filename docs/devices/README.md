@@ -13,6 +13,7 @@ All built devices are in `dist/PoormansConsole/`. Add that folder to Live's brow
 | [FG116](fg116/README.md) | VM FG-116 Vintage, VM FG-116 Modern (Slate Digital) | Compressor | Slate Digital's FG-116 Blue Series FET compressors, Vintage and Modern in one switchable panel. |
 | [FG2A](fg2a/README.md) | VM FG-2A (Slate Digital) | Compressor | Slate Digital's LA-2A-style VM FG-2A optical leveler in a light Live panel. |
 | [FG401](fg401/README.md) | VM FG-401 (Slate Digital) | Compressor | Slate Digital's VM FG-401 VCA compressor in a red Live panel. |
+| [FGDyn](fgdyn/README.md) | VM FG-Dynamics (Slate Digital) | Dynamics | Slate Digital's VM FG-Dynamics 4K-style compressor and gate in a dark Live panel. |
 | [FGStress](fgstress/README.md) | VM FG-Stress (Slate Digital) | Compressor | Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel. |
 | [SSL4KG](ssl4kg/README.md) | SSL 4K G (Solid State Logic) | Channel strip | The SSL 4K G channel strip in a Live panel, with the plug-in's own GR meter. |
 | [SSLBC2](sslbc2/README.md) | SSL Native Bus Compressor 2 (Solid State Logic) | Compressor | Solid State Logic's Native Bus Compressor 2 with an analog needle meter. |

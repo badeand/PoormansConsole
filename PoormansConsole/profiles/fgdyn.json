@@ -1,0 +1,33 @@
+{
+ "id": "fgdyn",
+ "label": "FG-DYN",
+ "match": ["Comp Knee", "Expander"],
+ "source": "../wrappers/FGDyn/patchers/FGDyn.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#262624", "section": "#2e2e2c", "border": "#55554f",
+            "text": "#ecebe6", "dim": "#bdbcb6", "tick": "#dcdbd6"},
+ "sections": [
+  {"name": "COMP", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
+   [{"knob": "Comp Threshold", "label": "THRESH", "cap": "white"},
+    {"knob": "Comp Ratio", "label": "RATIO", "cap": "white"}],
+   [{"knob": "Comp Release", "label": "RELEASE", "cap": "white"},
+    {"button": "Comp Linear Release", "label": "LIN", "led": "red"}],
+   [{"button": "Comp Knee", "label": "HARD", "led": "red"},
+    {"button": "Comp Fast Attack", "label": "F.ATK", "led": "red"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "GATE", "rows": [
+   [{"knob": "Gate Threshold", "label": "THRESH", "cap": "green"},
+    {"knob": "Gate Range", "label": "RANGE", "cap": "green"}],
+   [{"knob": "Gate Release", "label": "RELEASE", "cap": "green"},
+    {"button": "Expander", "label": "EXP", "off": "GATE", "led": "red"}],
+   [{"button": "Gate Fast Attack", "label": "F.ATK", "led": "red"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Mix", "label": "MIX", "cap": "brown"},
+    {"knob": "Output Gain", "label": "OUT", "cap": "brown"}],
+   [{"button": "Stereo Link", "label": "LINK", "led": "red"}]
+  ]}
+ ]
+}
