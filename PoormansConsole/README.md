@@ -160,7 +160,9 @@ profile, with pictures of the device and its console column rendered from these 
 Rebuild it after the console with `python3 scripts/build_catalogue.py` (needs `node` and
 `rsvg-convert`). Each device's metadata is `docs/devices/<profile id>/device.yaml`.
 The [user manual](../docs/manual/README.md) is written by hand; rebuild its pictures with
-`python3 scripts/build_manual.py`.
+`python3 scripts/build_manual.py`. After either, `python3 scripts/build_pdf.py` collects
+the README, the manual and the catalogue into `dist/PoormansConsole-UserDocumentation.pdf`
+(needs `pandoc` and Google Chrome or Chromium).
 
 ## Notes
 - Live API ids are only valid for the current session. The console never saves them and

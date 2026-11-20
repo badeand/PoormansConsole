@@ -97,6 +97,8 @@ The [user manual](docs/manual/README.md) covers each step in detail.
   the wrappers and troubleshooting.
 - [Device catalogue](docs/devices/README.md): every supported device, with its Live panel,
   its console column and what each control edits.
+- [All of the above as one PDF](dist/PoormansConsole-UserDocumentation.pdf): this page,
+  the user manual and the device catalogue, for reading offline or printing.
 - [How the console works](PoormansConsole/README.md): the Live API side, the device
   profiles, and adding a new device type.
 
