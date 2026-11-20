@@ -64,10 +64,8 @@ var VU_H = 66;                       // track meter band under the header
 var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
-// The logo band at the top of the window: poormansconsole-logo.png (embedded by the build at
-// twice LOGO_W x LOGO_H, so it's sharp on Retina screens). Everything else is drawn LOGO_BAND
-// lower, and the mouse handlers take LOGO_BAND off y, so the layout below keeps its own y.
-var LOGO_W = 162, LOGO_H = 51, LOGO_BAND = LOGO_H + 2 * PAD;
+// The logo, poormansconsole-logo.png (embedded by the build at 324 x 102, so it stays sharp
+// scaled down), sits in the master column's MIX section, where the other columns have sends.
 var logo = null;
 try {
 	logo = new Image("poormansconsole-logo.png");
@@ -706,7 +704,7 @@ function list() {
 }
 
 function contentSize() {
-	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), LOGO_BAND + (cols.length ? totalH : MIN_H)];
+	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), cols.length ? totalH : MIN_H];
 }
 
 // the jsui box follows the strip count; the window itself is only sized on "fit", which the
@@ -1249,6 +1247,7 @@ function drawSection(x0, y, h, name, pal) {
 
 function drawMix(x0, tr) {
 	drawSection(x0, mixY, MIX_SEC.h, fitText(tr.name, STRIP_W - 12, 7.5));   // labelled with the track's name
+	if (tr.master) drawMasterLogo(x0);
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
 		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
@@ -1297,6 +1296,28 @@ function drawPan(x0, cell, p) {
 	mgraphics.fill();
 	if (p.txtOf !== p.value) { p.txt = valueText(p, p.value); p.txtOf = p.value; }
 	textC(p.txt, cx, mixY + cell.y + 25, 7, C.text, false);
+}
+
+// the logo in the master column, which has no sends: centred in the send rows, or, with no
+// return tracks (no send rows), in the empty SOLO/MUTE row, both inside the column's width
+function drawMasterLogo(x0) {
+	if (!logo) return;
+	var top = SEC_HEAD, bottom = SEC_HEAD;
+	for (var c = 0; c < MIX_CELLS.length; c++) {
+		var k = MIX_CELLS[c];
+		if (k.kind == "send") bottom = Math.max(bottom, k.y + k.h);
+	}
+	if (bottom - top < 20) {
+		for (c = 0; c < MIX_CELLS.length; c++)
+			if (MIX_CELLS[c].kind == "solo") { top = MIX_CELLS[c].y; bottom = top + MIX_CELLS[c].h; }
+	}
+	var aspect = logo.size[0] / logo.size[1];
+	var w = Math.min(STRIP_W - 8, (bottom - top - 2) * aspect), h = w / aspect;
+	mgraphics.save();
+	mgraphics.translate(x0 + (STRIP_W - w) / 2, mixY + top + (bottom - top - h) / 2);
+	mgraphics.scale(w / logo.size[0], h / logo.size[1]);
+	mgraphics.image_surface_draw(logo);
+	mgraphics.restore();
 }
 
 // a send knob, capped in its return track's colour; none where the track has no such send
@@ -1418,24 +1439,6 @@ function paint() {
 	rgba(C.bg);
 	mgraphics.rectangle(0, 0, sz[0], sz[1]);
 	mgraphics.fill();
-	drawLogo();
-	mgraphics.save();
-	mgraphics.translate(0, LOGO_BAND);
-	paintConsole([sz[0], sz[1] - LOGO_BAND]);
-	mgraphics.restore();
-}
-
-function drawLogo() {
-	if (!logo) return;
-	mgraphics.save();
-	mgraphics.translate(PAD, PAD);
-	mgraphics.scale(LOGO_W / logo.size[0], LOGO_H / logo.size[1]);
-	mgraphics.image_surface_draw(logo);
-	mgraphics.restore();
-}
-
-// everything under the logo band, in its own coordinates (y = 0 at the band's bottom edge)
-function paintConsole(sz) {
 	if (!cols.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
 		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
@@ -1479,7 +1482,6 @@ function hit(x, y) {
 }
 
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
-	y -= LOGO_BAND;
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
@@ -1506,7 +1508,6 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 }
 
 function ondrag(x, y, but, cmd, shift) {
-	y -= LOGO_BAND;
 	if (!drag) return;
 	if (!but) { drag = null; dirty = 1; return; }
 	var d = drag.horiz ? x - drag.x : drag.y - y;   // the pan slider moves sideways
@@ -1521,7 +1522,6 @@ function ondrag(x, y, but, cmd, shift) {
 }
 
 function ondblclick(x, y) {
-	y -= LOGO_BAND;
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.head) {
