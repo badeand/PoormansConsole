@@ -11,7 +11,8 @@
 // Every strip also shows its Live track's mixer: a stereo output meter under the header
 // (Track output_meter_left/right) and a MIX section at the bottom with SOLO, MUTE and the
 // track volume fader (Track solo/mute, mixer_device volume), with a send knob per return
-// track (A, B, ...: mixer_device sends) above them. Several strips on one track share that
+// track (A, B, ...: mixer_device sends) and a horizontal pan slider (mixer_device panning)
+// above them. Several strips on one track share that
 // track's mixer.
 //
 // messages: init (from live.thisdevice) · scan · fit (size the open window to the strips)
@@ -26,7 +27,8 @@
 //         A row whose item names "show" (EQ Eight's band switches) is hidden while that
 //         parameter is off, and its device block shrinks to fit.
 //
-// mouse: drag a knob or the fader (shift = fine) · double-click a knob or the fader = default
+// mouse: drag a knob or the fader up/down, the pan slider sideways (shift = fine)
+//        double-click a knob, the pan slider or the fader = default
 //        click a button = toggle
 //        while a device is off (its "Device On"), its controls are dimmed and ignore the mouse
 //        and the remote, except an ON button for "Device On" itself
@@ -59,6 +61,7 @@ var KNOB_D = 28;
 var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
 var VU_H = 66;                       // track meter band under the header
+var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
 var PEAK_HOLD = 1500, PEAK_FALL = 0.012;   // ms held, then fall per 33 ms frame (meter units 0..1)
@@ -227,7 +230,8 @@ for (_i = 0; _i < PROFILES.length; _i++) {
 
 // MIX section: below the tallest column (mixY, set by scan), so it lines up across every
 // column. Its cells are relative to the section top: the send knobs, two to a row (one per
-// return track, so the same in every column), then SOLO and MUTE, then the fader.
+// return track, so the same in every column), then the pan slider, then SOLO and MUTE,
+// then the fader.
 var TOP_Y = HEAD_H + VU_H + PAD;     // first device block
 var mixY = TOP_Y, totalH = MIN_H;
 var MIX_SEC = { name: "MIX", h: 0 };
@@ -239,6 +243,8 @@ function mixLayout(nSends) {
 			y: y + Math.floor(i / 2) * ROW_H.knob, w: COL_W, h: ROW_H.knob, sec: MIX_SEC });
 	}
 	y += Math.ceil(nSends / 2) * ROW_H.knob;
+	cells.push({ kind: "pan", label: "PAN", x: 0, y: y, w: STRIP_W, h: PAN_H, sec: MIX_SEC });
+	y += PAN_H;
 	cells.push({ kind: "solo", label: "SOLO", led: "amber", x: 0, y: y, w: COL_W, h: 20, sec: MIX_SEC });
 	cells.push({ kind: "mute", label: "MUTE", led: "red", x: COL_W, y: y, w: COL_W, h: 20, sec: MIX_SEC });
 	cells.push({ kind: "fader", label: "", x: 0, y: y + 20, w: STRIP_W, h: FADER_H, sec: MIX_SEC });
@@ -430,7 +436,7 @@ function scan() {
 			var track = {
 				id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), watched: 0,
 				master: tids[t] == master[0], ret: rids.indexOf(tids[t]) >= 0, api: null,
-				mute: 0, solo: 0, viaSolo: 0, vol: null, sends: [],
+				mute: 0, solo: 0, viaSolo: 0, vol: null, pan: null, sends: [],
 				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0
 			};
 			trs.push(track);
@@ -592,10 +598,13 @@ function watchTrack(tr) {
 		var md = ids(tr.api.get("mixer_device"));
 		var vid = md.length ? ids(cursor("id " + md[0]).get("volume")) : [];
 		if (vid.length) tr.vol = watchParam(vid[0], null, "Volume");
+		// pan: the track's mixer_device panning DeviceParameter (the master has one too)
+		var pid = md.length ? ids(cursor("id " + md[0]).get("panning")) : [];
+		if (pid.length) tr.pan = watchParam(pid[0], null, "Pan");
 		// sends: one per return track, in return order; the master track has none
 		var sids = md.length && !tr.master ? ids(cursor("id " + md[0]).get("sends")) : [];
 		for (var i = 0; i < sids.length; i++) tr.sends.push(watchParam(sids[i], null, "Send " + sendName(i)));
-	} catch (e) { post("PoormansConsole: volume/sends " + tr.name + ": " + e + "\n"); }
+	} catch (e) { post("PoormansConsole: volume/pan/sends " + tr.name + ": " + e + "\n"); }
 }
 
 function meterIn(tr, ch, v) {
@@ -1235,6 +1244,7 @@ function drawMix(x0, tr) {
 		var cell = MIX_CELLS[c];
 		if (cell.kind == "fader") { drawFader(x0, mixY, cell, tr.vol); continue; }
 		if (cell.kind == "send") { drawSend(x0, cell, tr.sends[cell.idx]); continue; }
+		if (cell.kind == "pan") { drawPan(x0, cell, tr.pan); continue; }
 		if (tr.master) continue;       // the master track has no solo or mute: no buttons
 		var bx = x0 + cell.x + 3, by = mixY + cell.y + 3, bw = cell.w - 6;
 		drawButton(bx, by, bw, 14, tr[cell.kind], cell.label, cell.led);
@@ -1245,6 +1255,39 @@ function drawMix(x0, tr) {
 			mgraphics.stroke();
 		}
 	}
+}
+
+// the pan slider: a horizontal slot with a centre tick (the default) and a thumb, the
+// value (Live's own text: C, 25L, 50R) under it
+function drawPan(x0, cell, p) {
+	var cx = x0 + cell.x + cell.w / 2, cy = mixY + cell.y + 9, left = cx - PAN_W / 2;
+	var alpha = p ? 1 : 0.3;
+	textC("L", left - 7, cy + 3, 7, C.dim, false);
+	textC("R", left + PAN_W + 7, cy + 3, 7, C.dim, false);
+	if (p && p.def !== null) {
+		var dx = Math.round(left + toPos(p, p.def) * PAN_W) + 0.5;
+		rgba(C.text, 0.8);
+		mgraphics.set_line_width(1);
+		mgraphics.move_to(dx, cy - 7); mgraphics.line_to(dx, cy - 4);
+		mgraphics.move_to(dx, cy + 4); mgraphics.line_to(dx, cy + 7);
+		mgraphics.stroke();
+	}
+	rgba(C.slot, alpha);
+	mgraphics.rectangle_rounded(left - 2, cy - 2, PAN_W + 4, 4, 2, 2);
+	mgraphics.fill();
+	if (!p) return;
+	var x = left + toPos(p, p.value) * PAN_W;
+	mgraphics.set_source_rgba(0, 0, 0, 0.5);
+	mgraphics.rectangle_rounded(x - 5 + 1, cy - 6 + 1.5, 10, 12, 3, 3);
+	mgraphics.fill();
+	rgba(C.thumb);
+	mgraphics.rectangle_rounded(x - 5, cy - 6, 10, 12, 3, 3);
+	mgraphics.fill();
+	mgraphics.set_source_rgba(0.1, 0.1, 0.1, 1);
+	mgraphics.rectangle(x - 0.75, cy - 4, 1.5, 8);
+	mgraphics.fill();
+	if (p.txtOf !== p.value) { p.txt = valueText(p, p.value); p.txtOf = p.value; }
+	textC(p.txt, cx, mixY + cell.y + 25, 7, C.text, false);
 }
 
 // a send knob, capped in its return track's colour; none where the track has no such send
@@ -1428,7 +1471,8 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	if (c.kind == "button") { setParam(p, p.value >= 0.5 ? p.min : p.max); return; }
 	drag = {
 		st: h.st, i: h.i, oy: h.oy, cell: c, p: p, y: y, pos: toPos(p, p.value), text: valueText(p, p.value),
-		scale: c.kind == "fader" ? FADER_H - 2 * FADER_PAD : 150
+		scale: c.kind == "fader" ? FADER_H - 2 * FADER_PAD : c.kind == "pan" ? PAN_W : 150,
+		horiz: c.kind == "pan", x: x
 	};
 	dirty = 1;
 }
@@ -1436,9 +1480,10 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 function ondrag(x, y, but, cmd, shift) {
 	if (!drag) return;
 	if (!but) { drag = null; dirty = 1; return; }
-	var dy = drag.y - y;
+	var d = drag.horiz ? x - drag.x : drag.y - y;   // the pan slider moves sideways
+	drag.x = x;
 	drag.y = y;
-	drag.pos = clamp(drag.pos + dy / (drag.scale * (shift ? 6 : 1)));
+	drag.pos = clamp(drag.pos + d / (drag.scale * (shift ? 6 : 1)));
 	var v = fromPos(drag.p, drag.pos);
 	if (v != drag.p.value) {
 		setParam(drag.p, v);
@@ -1460,7 +1505,7 @@ function ondblclick(x, y) {
 		if (cols[h.i].strips.length == 1) openEditor(h.st);
 		return;
 	}
-	if (h.cell.kind != "knob" && h.cell.kind != "fader" && h.cell.kind != "send") return;
+	if (h.cell.kind != "knob" && h.cell.kind != "fader" && h.cell.kind != "send" && h.cell.kind != "pan") return;
 	if (h.cell.kind == "knob" && !active(h.st, h.cell)) return;
 	var p = mixParam(h.tr, h.cell);
 	if (p === undefined) p = h.st.p[h.cell.param];
@@ -1472,6 +1517,7 @@ function ondblclick(x, y) {
 // sends); undefined for a device cell
 function mixParam(tr, cell) {
 	if (cell.kind == "fader") return tr.vol;
+	if (cell.kind == "pan") return tr.pan;
 	if (cell.kind == "send") return tr.sends[cell.idx] || null;
 	return undefined;
 }

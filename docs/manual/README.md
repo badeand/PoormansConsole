@@ -104,7 +104,7 @@ one, after the other tracks as in Live's mixer. A column has, from top to bottom
   through them (devices inside racks included). Each one has a title bar with its position
   in the chain, its name and a wrench, followed by its sections, e.g. INPUT, EQ, COMP and
   OUTPUT.
-- **MIX**: the track's **sends**, **SOLO**, **MUTE** and **volume fader**. These control
+- **MIX**: the track's **sends**, **pan slider**, **SOLO**, **MUTE** and **volume fader**. These control
   the Live track, not a device.
 
 ### Knobs and buttons
@@ -130,7 +130,10 @@ Each step of a knob drag is a separate undo step in Live.
 - The **send knobs** (A, B, ...) are the track's sends to the return tracks, two to a row,
   each in its return track's colour. Drag them like any knob; double-click one to turn the
   send off.
-- The Master track has no sends, SOLO or MUTE.
+- The **pan slider** under the sends is the track's pan. Drag it left or right, hold Shift
+  for fine control, and double-click it to centre it. Its value (C, 25L, 50R) is shown
+  under it.
+- The Master track has no sends, SOLO or MUTE, but it has a pan slider.
 
 ### Selecting, folding and opening editors
 
