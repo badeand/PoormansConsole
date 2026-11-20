@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst
 
 ![SSL4KG in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Input trim, mic gain, polarity and PRE; HPF and LPF with FLT IN

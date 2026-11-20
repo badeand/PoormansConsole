@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts the licensed VM FG-Dynamics VST3, Slate D
 
 ![FGDyn in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Compressor threshold (+4 to -26 dB), ratio (1:1 to infinity) and release

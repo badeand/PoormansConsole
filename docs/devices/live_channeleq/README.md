@@ -14,8 +14,6 @@ Live's own Channel EQ. PoormansConsole adds no panel of its own, so there is no 
 
 ![Channel EQ in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - High and low gain, mid gain with a sweepable mid frequency

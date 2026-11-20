@@ -14,8 +14,6 @@ Live's own Reverb. PoormansConsole adds no panel of its own, so there is no pict
 
 ![Reverb in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Predelay, room size and decay time

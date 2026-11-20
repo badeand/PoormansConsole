@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital
 
 ![FG2A in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Peak reduction and gain, the two leveler controls

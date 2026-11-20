@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts the licensed VM FG-401 VST3, Slate Digita
 
 ![FG401 in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Threshold, ratio (1:1 to 10:1) and make-up gain

@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts one of the three licensed Virtual Tube Co
 
 ![VTC in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Tube Model selector: New York, London or Hollywood, also on the console and Mira

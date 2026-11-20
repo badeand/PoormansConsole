@@ -14,8 +14,6 @@ Live's own Glue Compressor. PoormansConsole adds no panel of its own, so there i
 
 ![Glue Compressor in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Threshold, ratio, attack, release, range and dry/wet

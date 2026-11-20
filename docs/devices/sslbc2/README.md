@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts the licensed SSL Native Bus Compressor 2 
 
 ![SSLBC2 in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Threshold (-20 to +20 dB) and makeup gain (-5 to +15 dB)

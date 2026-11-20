@@ -14,8 +14,6 @@ A Max for Live audio effect that hosts one of the two licensed FG-116 Blue Serie
 
 ![FG116 in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - FET Model selector: Vintage or Modern, also on the console and Mira

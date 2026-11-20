@@ -401,8 +401,7 @@ def device_page(d):
     else:
         out += ["![%s in Live](live.png)" % m["name"], ""]
     out += ["## In PoormansConsole", "",
-            "![%s in PoormansConsole](console.png)" % m["name"], "",
-            "The device as it shows in its track's column in PoormansConsole.", ""]
+            "![%s in PoormansConsole](console.png)" % m["name"], ""]
 
     if m.get("features"):
         out += ["## Features", ""] + ["- %s" % f for f in m["features"]] + [""]

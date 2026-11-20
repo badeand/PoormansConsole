@@ -14,8 +14,6 @@ Live's own Utility. PoormansConsole adds no panel of its own, so there is no pic
 
 ![Utility in PoormansConsole](console.png)
 
-The device as it shows in its track's column in PoormansConsole.
-
 ## Features
 
 - Gain, stereo width and balance (PAN)
