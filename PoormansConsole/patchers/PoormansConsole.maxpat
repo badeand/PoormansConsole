@@ -404,7 +404,7 @@
    {
     "box": {
      "maxclass": "fpic",
-     "pic": "poormansconsole-logo.png",
+     "pic": "poormansconsole-logo-bare.png",
      "autofit": 1,
      "forceaspect": 1,
      "ignoreclick": 1,
@@ -414,17 +414,17 @@
       "jit_matrix"
      ],
      "patching_rect": [
-      604,
-      607,
-      162,
-      51
+      608,
+      614,
+      154,
+      34
      ],
      "presentation": 1,
      "presentation_rect": [
-      4,
-      7,
-      162,
-      51
+      8,
+      14,
+      154,
+      34
      ],
      "id": "obj-9"
     }
@@ -8034,12 +8034,6 @@
     "name": "pmc_console.js",
     "bootpath": ".",
     "type": "TEXT",
-    "implicit": 1
-   },
-   {
-    "name": "poormansconsole-logo.png",
-    "bootpath": ".",
-    "type": "PNG ",
     "implicit": 1
    },
    {

@@ -65,7 +65,7 @@ var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
 // The frameless logo on a transparent background, poormansconsole-logo-bare.png (embedded by
-// the build at 304 px wide, so it stays sharp scaled down), sits in the master column's MIX
+// the build at 308 px wide, so it stays sharp scaled down), sits in the master column's MIX
 // section, where the other columns have sends.
 var logo = null;
 try {

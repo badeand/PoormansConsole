@@ -195,21 +195,19 @@ def remote_slots(pr):
 for pr in profiles:
     pr["remote"] = remote_slots(pr)
 
-# =============================================================== logos
-# docs/assets/*.svg rendered to PNGs (Max's own SVG renderer drops the logo's text, filters and
-# patterns): the framed logo for the device panel, at twice its size there (sharp on Retina
-# screens), and the frameless one, on a transparent background, for the console window's
-# master column (the jsui scales it to fit; 4x its size there).
-ASSETS = os.path.join(os.path.dirname(ROOT), "docs", "assets")
-LOGO_PNG, BARE_PNG = "poormansconsole-logo.png", "poormansconsole-logo-bare.png"
-LOGO_RECT = [4, 7, 162, 51]           # 540 x 170 logo scaled to the panel's inner width
+# =============================================================== logo
+# docs/assets/poormansconsole-logo-bare.svg (the fader emblem and wordmark on a transparent
+# background) rendered to a PNG, since Max's own SVG renderer drops its text. It's shown on
+# the device panel (LOGO_RECT, at twice that size: sharp on Retina screens) and in the console
+# window's master column, which the jsui scales it down to.
+LOGO_SVG = os.path.join(os.path.dirname(ROOT), "docs", "assets", "poormansconsole-logo-bare.svg")
+LOGO_PNG = "poormansconsole-logo-bare.png"
+LOGO_RECT = [8, 14, 154, 34]          # 396 x 86 logo, inside the panel's border
 if not shutil.which("rsvg-convert"):
-    sys.exit("rsvg-convert not found (brew install librsvg): it renders the logos")
+    sys.exit("rsvg-convert not found (brew install librsvg): it renders the logo")
 os.makedirs(CODE, exist_ok=True)
-for svg, png, w in (("poormansconsole-logo.svg", LOGO_PNG, 2 * LOGO_RECT[2]),
-                    ("poormansconsole-logo-bare.svg", BARE_PNG, 304)):
-    subprocess.run(["rsvg-convert", "-w", str(w), "-o", os.path.join(CODE, png),
-                    os.path.join(ASSETS, svg)], check=True)
+subprocess.run(["rsvg-convert", "-w", str(2 * LOGO_RECT[2]), "-o", os.path.join(CODE, LOGO_PNG),
+                LOGO_SVG], check=True)
 
 tmpl = open(os.path.join(HERE, "pmc_console_template.js"), encoding="utf-8").read()
 os.makedirs(CODE, exist_ok=True)
@@ -512,7 +510,7 @@ P.link(mira_m, 0, mira_pc, 0)
 P.link(mira_pc, 0, remotewin, 0)
 P.link(remotewin, 0, win, 0)       # "remote <kind> <slot> <v>" -> jsui
 
-EMBED = [("pmc_console.js", "TEXT"), (LOGO_PNG, "PNG "), (BARE_PNG, "PNG ")]
+EMBED = [("pmc_console.js", "TEXT"), (LOGO_PNG, "PNG ")]
 main = {"patcher": patcher_dict(
     P, [80, 80, 1200, 800], openrect=[0.0, 0.0, float(DEVICE_W), float(DEVICE_H)],
     devicewidth=float(DEVICE_W), toolbarvisible=1,
