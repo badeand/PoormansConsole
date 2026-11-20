@@ -22,7 +22,7 @@ A Max for Live audio effect that hosts the licensed VM FG-2A VST3, Slate Digital
 
 ![FG2A in PoormansConsole](console.png)
 
-One console column: the track header and meter, the device, and the track's MIX section.
+The device as it shows in its track's column in PoormansConsole.
 
 ## Features
 

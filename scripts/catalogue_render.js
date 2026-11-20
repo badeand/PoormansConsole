@@ -10,7 +10,9 @@
 //          Live API holding a fake Live Set ({"tracks": [{"name", "color", "devices": [{
 //          "class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max", "quant",
 //          "value", "def"}]}]}]}), calls init() and paint(), and writes what it draws. A device
-//          with "fold": true is folded to its title bar, as a click on it would.
+//          with "fold": true is folded to its title bar, as a click on it would. With
+//          "crop": "device" the picture shows only the device block of a one-device set,
+//          without the track header, track meter and MIX section.
 // strip:   draws a wrapper's panel as Live shows it: the presentation view of its generated
 //          .maxpat (panels, comments, live.text, live.meter~), with the dials painted by its
 //          own cs_knob.js and the GR meter by its own cs_grmeter.js, inside a Live-style
@@ -125,9 +127,11 @@ class MG {
 	svg() { return this.out.join("\n"); }
 }
 
-function svgDoc(w, h, body) {
+// (x, y): the drawing's point at the picture's top left, to show only part of it
+function svgDoc(w, h, body, x, y) {
 	return '<svg xmlns="http://www.w3.org/2000/svg" width="' + n2(w) + '" height="' + n2(h) +
-		'" viewBox="0 0 ' + n2(w) + " " + n2(h) + '" font-family="Arial, Helvetica, sans-serif">\n' +
+		'" viewBox="' + n2(x || 0) + " " + n2(y || 0) + " " + n2(w) + " " + n2(h) +
+		'" font-family="Arial, Helvetica, sans-serif">\n' +
 		body + "\n</svg>\n";
 }
 
@@ -243,6 +247,12 @@ function renderConsole(job) {
 	const h = vm.runInContext("totalH", ctx);
 	mg.size = [w, h];
 	ctx.paint();
+	if (job.crop === "device") {
+		if (strips.length !== 1) throw new Error("crop: device needs a set with one device, not " + strips.length);
+		const st = strips[0], pad = vm.runInContext("PAD", ctx), sw = vm.runInContext("STRIP_W", ctx);
+		// the block runs from st.y to st.y + st.h, a PAD gap at its bottom; give it the same on top
+		return svgDoc(sw + 2 * pad, st.h + pad, mg.svg(), 0, st.y - pad);
+	}
 	return svgDoc(w, h, mg.svg());
 }
 

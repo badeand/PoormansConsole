@@ -21,7 +21,7 @@ Live's own Glue Compressor. PoormansConsole adds no panel of its own, so there i
 
 ![Glue Compressor in PoormansConsole](console.png)
 
-One console column: the track header and meter, the device, and the track's MIX section.
+The device as it shows in its track's column in PoormansConsole.
 
 ## Features
 

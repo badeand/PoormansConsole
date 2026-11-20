@@ -7,7 +7,8 @@ Builds the device catalogue in docs/devices/: one page per device PoormansConsol
   docs/devices/console.png             the console with one track per device
   docs/devices/<profile id>/device.yaml   metadata, written by hand (the source of the page)
   docs/devices/<profile id>/README.md     generated from device.yaml and the profile
-  docs/devices/<profile id>/console.png   the device's column in PoormansConsole
+  docs/devices/<profile id>/console.png   the device as PoormansConsole shows it (no track
+                                          header, meter or MIX section)
   docs/devices/<profile id>/live.png      the device as Live shows it (VST3 wrappers only)
 
 The pictures are rendered from the sources, not captured in Live (scripts/catalogue_render.js):
@@ -337,10 +338,15 @@ def draw(pictures):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def console_job(tracks):
-    """A console picture of [(track name, track colour, [fake_device(...), ...]), ...]."""
-    return {"kind": "console", "console_js": CONSOLE_JS, "tracks": [
+def console_job(tracks, crop=None):
+    """A console picture of [(track name, track colour, [fake_device(...), ...]), ...].
+    crop="device": only the device block of a one-device set, without the track header,
+    track meter and MIX section."""
+    job = {"kind": "console", "console_js": CONSOLE_JS, "tracks": [
         {"name": n, "color": c, "devices": ds} for n, c, ds in tracks]}
+    if crop:
+        job["crop"] = crop
+    return job
 
 
 def strip_job(maxpat, title, texts=None):
@@ -362,7 +368,8 @@ def render(devs):
 
     for i, d in enumerate(devs):
         pr = d["profile"]
-        pictures.append((console_job([column(d, i)]), os.path.join(d["dir"], "console.png")))
+        pictures.append((console_job([column(d, i)], crop="device"),
+                         os.path.join(d["dir"], "console.png")))
         if not pr.get("native"):
             pictures.append((strip_job(profile_source(pr), wrapper_name(pr)),
                              os.path.join(d["dir"], "live.png")))
@@ -407,7 +414,7 @@ def device_page(d):
         out += ["![%s in Live](live.png)" % m["name"], ""]
     out += ["## In PoormansConsole", "",
             "![%s in PoormansConsole](console.png)" % m["name"], "",
-            "One console column: the track header and meter, the device, and the track's MIX section.", ""]
+            "The device as it shows in its track's column in PoormansConsole.", ""]
 
     for key, title in (("features", "Features"), ("requirements", "Requirements")):
         if m.get(key):

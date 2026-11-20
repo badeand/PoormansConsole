@@ -22,7 +22,7 @@ A Max for Live audio effect that hosts the licensed VM FG-401 VST3, Slate Digita
 
 ![FG401 in PoormansConsole](console.png)
 
-One console column: the track header and meter, the device, and the track's MIX section.
+The device as it shows in its track's column in PoormansConsole.
 
 ## Features
 
