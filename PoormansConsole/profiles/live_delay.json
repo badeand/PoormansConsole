@@ -1,0 +1,13 @@
+{
+ "id": "live_delay",
+ "label": "Delay",
+ "native": ["Delay"],
+ "sections": [
+  {"name": "DELAY", "enable": "Device On", "rows": [
+   [{"knob": "L 16th", "label": "TIME", "cap": "grey"},
+    {"knob": "Feedback", "label": "FDBK", "cap": "grey"}],
+   [{"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"button": "Device On", "label": "ON", "led": "red"}]
+  ]}
+ ]
+}

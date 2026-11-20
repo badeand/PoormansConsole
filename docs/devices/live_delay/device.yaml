@@ -1,0 +1,18 @@
+# Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
+name: Delay
+type: native
+summary: Live's Delay, with time, feedback and mix in a console column.
+category: Delay
+live_device: Delay
+description: >
+  Live's built-in Delay. PoormansConsole shows the left delay time (synced, in 16ths),
+  feedback and dry/wet in a console column. The right channel, link, ping pong, filter,
+  modulation and freeze stay in Live's own device.
+features:
+  - Delay time (left channel, synced 16ths) and feedback
+  - Dry/wet
+  - ON switches the device; its controls dim while it's off
+  - Double-click the title bar to show the device in Device View
+requirements:
+  - Live 12 with Max for Live
+  - PoormansConsole on the Master track

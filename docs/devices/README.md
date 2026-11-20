@@ -25,6 +25,7 @@ All built devices are in `dist/PoormansConsole/`. Add that folder to Live's brow
 |---|---|---|---|
 | [Channel EQ](live_channeleq/README.md) | Channel EQ | EQ | Live's console-style three-band EQ, in a console column. |
 | [Compressor](live_compressor/README.md) | Compressor | Compressor | Live's own Compressor, with its main controls in a console column. |
+| [Delay](live_delay/README.md) | Delay | Delay | Live's Delay, with time, feedback and mix in a console column. |
 | [Echo](live_echo/README.md) | Echo | Delay | Live's Echo delay, with time, feedback, reverb and mix in a console column. |
 | [EQ Eight](live_eq8/README.md) | EQ Eight | EQ | Live's eight-band EQ, with every band's gain and frequency in a console column. |
 | [Glue Compressor](live_glue/README.md) | Glue Compressor | Bus compressor | Live's bus compressor, with its main controls in a console column. |

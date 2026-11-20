@@ -128,6 +128,7 @@ Live's own devices get a column too, each with the track's meter and MIX section
 | `live_channeleq` | Channel EQ (`ChannelEq`) | high, mid gain and frequency, low, HPF, output |
 | `live_eq8` | EQ Eight (`Eq8`) | gain and frequency of the bands switched on (A curve), output, scale |
 | `live_utility` | Utility (`StereoGain`) | gain, width, balance, mono, L/R phase |
+| `live_delay` | Delay (`Delay`) | left delay time (synced, 16ths), feedback, mix, on |
 | `live_echo` | Echo (`Echo`) | left delay time (synced, 16ths), feedback, reverb, mix, on |
 | `live_saturator` | Saturator (`Saturator`) | drive, type, output, mix, on |
 | `live_reverb` | Reverb (`Reverb`) | predelay, size, decay, mix, width, freeze |
