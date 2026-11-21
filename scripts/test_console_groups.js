@@ -146,13 +146,14 @@ const tests = {
 			track("Kick", ["fg2a"], { group: "Drums" })
 		]);
 		assert.deepStrictEqual(r.live.unobservable, [], "Live can't observe fold_state (\"property cannot be listened to\")");
-		r.get("var rescans = 0; requestScan = function () { rescans++; scan(); };");
+		// pollFolds() is the 250 ms poll's whole job. It must rescan by itself: a debounced
+		// requestScan() would be pushed back by every poll and never run.
 		const gid = r.get("bars[0].g.id");
+		const before = r.get("cols[0]");
 		r.ctx.pollFolds();
-		assert.strictEqual(r.get("rescans"), 0, "no change, no rescan");
+		assert.strictEqual(r.get("cols[0]"), before, "no change, no rescan");
 		r.live.objs[gid].fold_state = 1;            // folded in Live
 		r.ctx.pollFolds();
-		assert.strictEqual(r.get("rescans"), 1);
 		assert.deepStrictEqual(r.cols(), ["Drums", "Master"]);
 		r.live.objs[gid].fold_state = 0;            // unfolded in Live
 		r.ctx.pollFolds();

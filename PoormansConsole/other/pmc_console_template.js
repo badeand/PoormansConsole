@@ -589,13 +589,14 @@ function toggleGroup(g) {
 }
 
 // a group folded or unfolded in Live: Live can't notify us of fold_state, so it's read a few
-// times a second; a change rescans
+// times a second, and a change rescans at once. Not through requestScan(): its 400 ms wait
+// starts over on every call, and the next poll would come first and push it back for ever.
 function pollFolds() {
 	if (!scanned) return;
 	for (var i = 0; i < groups.length; i++) {
 		var g = groups[i], f;
 		try { f = nget(cursor("id " + g.id), "fold_state") ? 1 : 0; } catch (e) { continue; }
-		if (f != g.fold) { requestScan(); return; }
+		if (f != g.fold) { scanTask.cancel(); scan(); return; }
 	}
 }
 var foldTask = new Task(function () { pollFolds(); }, this);
