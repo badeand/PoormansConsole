@@ -4,7 +4,7 @@
  "native": ["Reverb"],
  "sections": [
   {"name": "REVERB", "enable": "Device On", "rows": [
-   [{"knob": "PreDelay", "label": "PREDELAY", "cap": "grey"},
+   [{"knob": "Predelay", "label": "PREDELAY", "cap": "grey"},
     {"knob": "Room Size", "label": "SIZE", "cap": "grey"}],
    [{"knob": "Decay Time", "label": "DECAY", "cap": "grey"},
     {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
