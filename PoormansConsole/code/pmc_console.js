@@ -24,6 +24,10 @@
 //         processing order (chain order, racks depth-first) between its meter and MIX.
 //         The return tracks and the master track always have a column (after the other
 //         tracks, as in Live's mixer), even without a strip on them.
+//         Live's group tracks: a bar in the group's colour with its name runs above the
+//         headers of the group's columns (one row of bars per nesting level). While a group
+//         is folded in Live, its tracks' columns are hidden, and the group track has a
+//         column of its own (if any of its tracks has a strip) to show the folded group.
 //         A row whose item names "show" (EQ Eight's band switches) is hidden while that
 //         parameter is off, and its device block shrinks to fit.
 //
@@ -33,6 +37,7 @@
 //        while a device is off (its "Device On"), its controls are dimmed and ignore the mouse
 //        and the remote, except an ON button for "Device On" itself
 //        click a track header = select the track
+//        click a group bar = fold the group in Live, or unfold it
 //        click a device title bar = fold the device to its title bar, or unfold it (and select
 //        the track); a double-click on it leaves the fold state as it was
 //        click the wrench at the right of a device title bar (or double-click the track header,
@@ -61,6 +66,7 @@ var KNOB_D = 28;
 var MAX_WIN_W = 1800, MAX_WIN_H = 1200, MIN_W = 260, MIN_H = 160;
 var GR_STEPS = [1, 2, 3, 4, 6, 8, 10, 14, 20];
 var VU_H = 66;                       // track meter band under the header
+var GRP_H = 14;                      // one row of group bars above the headers
 var PAN_H = 28, PAN_W = 60;          // pan slider cell; the thumb travels PAN_W
 var FADER_H = 120, FADER_PAD = 8;    // fader cell; the thumb travels FADER_H - 2 * FADER_PAD
 var NEEDLE_MAX = 20, NEEDLE_LAG = 0.376;   // dB at full scale; share of the distance per 33 ms frame (70 ms lag)
@@ -240,7 +246,8 @@ for (_i = 0; _i < PROFILES.length; _i++) {
 // column. Its cells are relative to the section top: the send knobs, two to a row (one per
 // return track, so the same in every column), then the pan slider, then SOLO and MUTE,
 // then the fader.
-var TOP_Y = HEAD_H + VU_H + PAD;     // first device block
+var GRP_Y = 0;                       // the group bars' rows above the headers (0: no groups)
+var TOP_Y = HEAD_H + VU_H + PAD;     // first device block (below the group bars)
 var mixY = TOP_Y, totalH = MIN_H;
 var MIX_SEC = { name: "MIX", h: 0 };
 var MIX_CELLS = [];
@@ -267,6 +274,7 @@ mixLayout(0);
 var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y, h}
 var cols = [];          // one per track: {track, strips (processing order), h}
 var returns = [];       // the return tracks, in order (send i goes to returns[i])
+var bars = [];          // group bars: {g (group track), level, c0, c1 (first, last column)}
 var byDev = {};         // device id -> strip
 var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
 var lastTitle = null;   // last title-bar click {dev, edit, before (fold state), t}, for double-clicks
@@ -357,6 +365,7 @@ function teardown() {
 	strips = [];
 	cols = [];
 	returns = [];
+	bars = [];
 	byDev = {};
 	drag = null;
 	rem.st = null;
@@ -433,7 +442,7 @@ function scanDevice(did, track, found, depth) {
 function scan() {
 	if (!ready) return;
 	teardown();
-	var found = [], tids = [], trs = [];
+	var found = [], tids = [], trs = [], byTrack = {};
 	diag = [];
 	try {
 		var song = cursor("live_set");
@@ -445,9 +454,22 @@ function scan() {
 				id: tids[t], name: sget(ta, "name"), color: nget(ta, "color"), watched: 0,
 				master: tids[t] == master[0], ret: rids.indexOf(tids[t]) >= 0, api: null,
 				mute: 0, solo: 0, viaSolo: 0, vol: null, pan: null, sends: [],
-				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0
+				meter: 0, mL: 0, mR: 0, pkL: 0, pkR: 0, tL: 0, tR: 0,
+				group: null, isGroup: 0, fold: 0, hidden: 0, content: 0
 			};
 			trs.push(track);
+			byTrack[track.id] = track;
+			// a group track (is_foldable) and its fold state; the group a track is in
+			// (group_track: tracks come after their group in Live's list, so it's known)
+			try {
+				if (!track.master && !track.ret) {
+					track.isGroup = nget(ta, "is_foldable") ? 1 : 0;
+					if (track.isGroup) track.fold = nget(ta, "fold_state") ? 1 : 0;
+					var gt = ids(ta.get("group_track"));
+					if (gt.length && byTrack[gt[0]]) track.group = byTrack[gt[0]];
+				}
+			} catch (e) { post("PoormansConsole: group of " + track.name + ": " + e + "\n"); }
+			track.hidden = track.group ? (track.group.hidden || track.group.fold) : 0;
 			if (track.ret) returns.push(track);
 			var devs = ids(ta.get("devices"));
 			for (var d = 0; d < devs.length; d++) {
@@ -462,6 +484,7 @@ function scan() {
 	watchStruct("live_set", "tracks");
 	watchStruct("live_set", "return_tracks");
 	for (t = 0; t < tids.length; t++) watchStruct("id " + tids[t], "devices");
+	for (t = 0; t < trs.length; t++) if (trs[t].isGroup) watchStruct("id " + trs[t].id, "fold_state");
 	obs("live_set view", "selected_track", function (v) {
 		var s = ids(v);
 		selTrack = s.length ? s[0] : 0;
@@ -476,6 +499,9 @@ function scan() {
 
 	for (var i = 0; i < found.length; i++) {
 		var f = found[i];
+		// a strip makes its track and every group around it worth a column
+		for (var g = f.track; g && !g.content; g = g.group) g.content = 1;
+		if (f.track.hidden) continue;      // in a folded group: no column, nothing to watch
 		var st = { track: f.track, dev: f.dev, prof: f.prof, p: {}, gr: 0 };
 		for (var name in f.prof.names) {
 			if (f.pids[name]) st.p[name] = watchParam(f.pids[name], f.prof, name);
@@ -494,12 +520,14 @@ function scan() {
 		(onTrack[strips[i].track.id] = onTrack[strips[i].track.id] || []).push(strips[i]);
 	for (t = 0; t < trs.length; t++) {
 		var tr = trs[t], ss = onTrack[tr.id] || [];
-		if (!ss.length && !tr.ret && !tr.master) continue;
+		if (tr.hidden) continue;
+		if (!ss.length && !tr.ret && !tr.master && !(tr.isGroup && tr.fold && tr.content)) continue;
 		watchTrack(tr);
 		var col = { track: tr, strips: ss, h: TOP_Y, i: cols.length };
 		for (var k = 0; k < ss.length; k++) ss[k].col = col.i;
 		cols.push(col);
 	}
+	groupBars();
 	mixLayout(returns.length);
 	layout();
 	remoteRetarget();
@@ -510,6 +538,44 @@ function scan() {
 	outlet(0, "set", strips.length + (strips.length == 1 ? " strip" : " strips"));
 	fitBox();
 	dirty = 1;
+}
+
+// the group bars: each column's groups, outermost first (a group track's own column is in
+// its group too), one row per nesting level; neighbouring columns in the same group at a
+// level share one bar
+function groupBars() {
+	var depth = 0, i, k, chains = [];
+	for (i = 0; i < cols.length; i++) {
+		var chain = [], tr = cols[i].track;
+		for (var g = tr.isGroup ? tr : tr.group; g; g = g.group) chain.unshift(g);
+		chains.push(chain);
+		depth = Math.max(depth, chain.length);
+	}
+	for (k = 0; k < depth; k++) {
+		var bar = null;
+		for (i = 0; i < cols.length; i++) {
+			var gk = chains[i][k] || null;
+			if (bar && gk === bar.g && bar.c1 == i - 1) { bar.c1 = i; continue; }
+			bar = gk ? { g: gk, level: k, c0: i, c1: i } : null;
+			if (bar) bars.push(bar);
+			if (gk && !gk.watched && !gk.barWatched) watchGroupName(gk);
+		}
+	}
+	GRP_Y = depth * GRP_H;
+	TOP_Y = GRP_Y + HEAD_H + VU_H + PAD;
+}
+
+// a group's name and colour for its bar, when it has no column of its own (watchTrack)
+function watchGroupName(g) {
+	g.barWatched = 1;
+	obs("id " + g.id, "name", function (v) { g.name = strOf(v); dirty = 1; });
+	obs("id " + g.id, "color", function (v) { g.color = Number(v[0]); dirty = 1; });
+}
+
+// fold or unfold a group track in Live; its fold_state observer rescans
+function toggleGroup(g) {
+	try { cursor("id " + g.id).set("fold_state", g.fold ? 0 : 1); }
+	catch (e) { post("PoormansConsole: fold " + g.name + ": " + e + "\n"); }
 }
 
 // stack each column's device blocks (a folded one is its title bar only) and put MIX below
@@ -1170,7 +1236,7 @@ function drawBar(x, y, w, h, v, pk) {
 }
 
 function drawVU(x0, tr) {
-	var y = HEAD_H, h = VU_H - 4, bw = 9, cx = x0 + STRIP_W / 2;
+	var y = GRP_Y + HEAD_H, h = VU_H - 4, bw = 9, cx = x0 + STRIP_W / 2;
 	rgba(C.well);
 	mgraphics.rectangle_rounded(x0 + 2, y, STRIP_W - 4, h, 5, 5);
 	mgraphics.fill();
@@ -1337,12 +1403,12 @@ function drawColumn(i) {
 
 	// header: track colour, name
 	rgba(tr.id == selTrack ? C.headSel : C.head);
-	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, HEAD_H - 4, 5, 5);
+	mgraphics.rectangle_rounded(x0 + 1, GRP_Y + 2, STRIP_W - 2, HEAD_H - 4, 5, 5);
 	mgraphics.fill();
 	rgba(trackRGB(tr.color));
-	mgraphics.rectangle_rounded(x0 + 1, 2, STRIP_W - 2, 6, 3, 3);
+	mgraphics.rectangle_rounded(x0 + 1, GRP_Y + 2, STRIP_W - 2, 6, 3, 3);
 	mgraphics.fill();
-	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, 25, 9, C.text);
+	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, GRP_Y + 25, 9, C.text);
 	drawVU(x0, tr);
 	for (var s = 0; s < n; s++) drawStrip(col.strips[s], x0, n > 1 ? s + 1 : 0);
 	drawMix(x0, tr);
@@ -1446,12 +1512,36 @@ function paint() {
 		return;
 	}
 	for (var i = 0; i < cols.length; i++) drawColumn(i);
+	for (i = 0; i < bars.length; i++) drawGroupBar(bars[i]);
 	if (!strips.length) {      // only the master column: say how to get strips, beside it
 		var hx = PAD + cols.length * STRIP_W, hw = sz[0] - hx;
 		textC("No channel strips found.", hx + hw / 2, sz[1] / 2 - 6, 11, C.text);
 		textC(fitText("Add SSL4KG, Compressor, EQ Eight...", hw - 8, 9), hx + hw / 2, sz[1] / 2 + 10, 9, C.dim, false);
 	}
 	drawPopup();
+}
+
+// a group bar: the group's colour, a fold triangle (pointing right while folded) and its name
+function drawGroupBar(b) {
+	var x = PAD + b.c0 * STRIP_W + 1, w = (b.c1 - b.c0 + 1) * STRIP_W - 2, y = b.level * GRP_H + 1, h = GRP_H - 2;
+	var c = trackRGB(b.g.color);
+	rgba(c, 0.85);
+	mgraphics.rectangle_rounded(x, y, w, h, 4, 4);
+	mgraphics.fill();
+	var ink = (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) > 0.55 ? [0.08, 0.08, 0.08, 1] : [0.95, 0.95, 0.95, 1];
+	rgba(ink);
+	var tx = x + 6, ty = y + h / 2;
+	if (b.g.fold) {
+		mgraphics.move_to(tx, ty - 3.5); mgraphics.line_to(tx + 6, ty); mgraphics.line_to(tx, ty + 3.5);
+	} else {
+		mgraphics.move_to(tx - 0.5, ty - 2.5); mgraphics.line_to(tx + 6.5, ty - 2.5); mgraphics.line_to(tx + 3, ty + 3);
+	}
+	mgraphics.close_path();
+	mgraphics.fill();
+	mgraphics.select_font_face("Arial Bold");
+	mgraphics.set_font_size(8);
+	mgraphics.move_to(tx + 11, ty + 3);
+	mgraphics.show_text(fitText(b.g.name, w - 22, 8));
 }
 
 // ------------------------------------------------------------------ mouse
@@ -1463,14 +1553,19 @@ function hitCells(cells, st, tr, i, oy, lx, ly) {
 	return null;
 }
 
-// -> {st, tr, i (column), head: 1, dev: 1 (a device title bar), edit: 1 (its wrench)}
+// -> {bar} (a group bar), {st, tr, i (column), head: 1, dev: 1 (a device title bar), edit: 1 (its wrench)}
 //    or {st, tr, i, cell, oy (cell y offset)}; st is undefined on the header and MIX of a
 //    column without strips (the master track's)
 function hit(x, y) {
 	var i = Math.floor((x - PAD) / STRIP_W);
 	if (i < 0 || i >= cols.length) return null;
 	var col = cols[i], lx = x - PAD - i * STRIP_W;
-	if (y < HEAD_H) return { st: col.strips[0], tr: col.track, i: i, head: 1 };
+	if (y < GRP_Y) {
+		for (var b = 0; b < bars.length; b++)
+			if (bars[b].level == Math.floor(y / GRP_H) && i >= bars[b].c0 && i <= bars[b].c1) return { bar: bars[b] };
+		return null;
+	}
+	if (y < GRP_Y + HEAD_H) return { st: col.strips[0], tr: col.track, i: i, head: 1 };
 	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], col.track, i, mixY, lx, y - mixY);
 	for (var s = 0; s < col.strips.length; s++) {
 		var st = col.strips[s];
@@ -1485,6 +1580,7 @@ function hit(x, y) {
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 	var h = hit(x, y);
 	if (!h) return;
+	if (h.bar) { toggleGroup(h.bar.g); return; }
 	if (h.head) {
 		if (h.dev) titleClick(h.st, h.edit);
 		selectTrack(h.tr.id);
@@ -1524,7 +1620,7 @@ function ondrag(x, y, but, cmd, shift) {
 
 function ondblclick(x, y) {
 	var h = hit(x, y);
-	if (!h) return;
+	if (!h || h.bar) return;
 	if (h.head) {
 		if (h.dev) {
 			// a double-click on the title bar does nothing: undo the fold its first click did

@@ -89,11 +89,13 @@ The device only works on the Master track, and only inside Live.
 
 Each **column** is one track. The columns are in the order of the tracks in Live. A track
 gets one when it has a supported device; the return tracks and the Master track always get
-one, after the other tracks as in Live's mixer. A column has, from top to bottom:
+one, after the other tracks as in Live's mixer. Tracks in a Live group are marked by a
+**group bar** above their headers (see [Group tracks](#group-tracks)). A column has, from
+top to bottom:
 
 ![One column: SSL4KG on a track](../devices/ssl4kg/console.png)
 
-- **Track header**: the track's name and colour, and how many devices it has.
+- **Track header**: the track's name and colour.
 - **Track meter**: Live's output meter for the track. It turns amber near full level and
   red near clipping, and holds its peak for 1.5 s. A MIDI track without an instrument
   shows NO AUDIO.
@@ -144,6 +146,19 @@ Each step of a knob drag is a separate undo step in Live.
   - for a native Live device, Live selects the device and shows it in Device View.
 
   On a track with one device, double-clicking the track header does the same.
+
+### Group tracks
+
+A Live group shows as a bar in the group's colour, with its name, across the top of its
+tracks' columns. A group inside another group gets a second row of bars under the first.
+The group track itself gets a column only when it has a supported device.
+
+- **Click a group bar** to fold the group, as clicking its triangle in Live does: the
+  group's tracks disappear from the console, and the group track gets a column of its own
+  with its meter and MIX. The bar's triangle then points right. Click the bar again to
+  unfold the group.
+- Folding or unfolding a group in Live does the same in the console.
+- A folded group without any supported device on its tracks doesn't show at all.
 
 ### Rescanning
 

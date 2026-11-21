@@ -7,14 +7,17 @@
 // job = {"jobs": [ {"kind": "console", ...} | {"kind": "strip", ...} ]}
 //
 // console: runs the generated PoormansConsole/code/pmc_console.js as it is, against a mock
-//          Live API holding a fake Live Set ({"tracks": [{"name", "color", "sends"?: [0..1, ...],
-//          "devices": [{"class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max",
-//          "quant", "value", "def"}]}]}], "returns"?: [same as tracks], "master"?: {"devices"}})
-//          with a master track, calls init() and paint(), and writes what it draws. Every track and return track
-//          has one send per return track (at its "sends" level, else off); the master has
-//          none. A device with "fold": true is folded to its title bar, as a click on it would. With
-//          "crop": "device" the picture shows only the device block of a one-device set,
-//          without the track header, track meter and MIX section.
+//          Live API holding a fake Live Set, calls init() and paint(), and writes what it
+//          draws. The set: {"tracks": [{"name", "color", "sends"?: [0..1, ...], "devices":
+//          [{"class_name", "name", "gr", "fold"?, "params": [{"name", "min", "max", "quant",
+//          "value", "def"}]}], "foldable"?, "fold"?, "group"?}], "returns"?: [same as tracks],
+//          "master"?: {"devices"}}, and it always has a master track. Every track and return
+//          track has one send per return track (at its "sends" level, else off); the master
+//          has none. A track with "foldable": true is a group track ("fold": true while it's
+//          folded), and "group": "<a group track's name>" puts a track in that group, which
+//          comes before it. A device with "fold": true is folded to its title bar, as a click
+//          on it would. With "crop": "device" the picture shows only the device block of a
+//          one-device set, without the track header, track meter and MIX section.
 // strip:   draws a wrapper's panel as Live shows it: the presentation view of its generated
 //          .maxpat (panels, comments, live.text, live.meter~, fpic), with the dials painted by its
 //          own cs_knob.js and the GR meter by its own cs_grmeter.js, inside a Live-style
@@ -184,13 +187,19 @@ function fakeLive(set) {
 		}
 		return devIds;
 	}
+	const groupId = {};
 	for (const t of set.tracks.concat(set.returns || [])) {
 		const devIds = devices(t);
 		const sends = [];
 		for (let i = 0; i < nSends; i++)
 			sends.push(add({ name: "Send " + String.fromCharCode(65 + i), min: 0, max: 1, is_quantized: 0,
 				value: (t.sends || [])[i] || 0, default_value: 0 }));
-		(trackIds.length < set.tracks.length ? trackIds : returnIds).push(track(t.name, t.color, devIds, sends));
+		const tid = track(t.name, t.color, devIds, sends);
+		if (t.group && !groupId[t.group]) throw new Error("fake Live: " + t.name + "'s group " + t.group + " isn't a group track before it");
+		Object.assign(objs[tid], { is_foldable: t.foldable ? 1 : 0, fold_state: t.fold ? 1 : 0,
+			group_track: t.group ? [groupId[t.group]] : [] });
+		if (t.foldable) groupId[t.name] = tid;
+		(trackIds.length < set.tracks.length ? trackIds : returnIds).push(tid);
 	}
 	// the master track: its devices, a volume and a pan, no sends
 	const masterId = track("Master", 0x5D5D5D, devices(set.master || {}), []);
@@ -220,9 +229,13 @@ function fakeLive(set) {
 		this._prop = "";
 		observers.push(this);
 	}
+	// as in Live, an observer is called with the property's value as soon as it's set
 	Object.defineProperty(LiveAPI.prototype, "property", {
 		get: function () { return this._prop; },
-		set: function (v) { this._prop = v; }
+		set: function (v) {
+			this._prop = v;
+			if (this._cb && v && v in this._o) this._cb([v].concat(this.get(v)));
+		}
 	});
 	LiveAPI.prototype.get = function (prop) {
 		const v = this._o[prop];
@@ -233,7 +246,13 @@ function fakeLive(set) {
 		}
 		return [v === undefined ? 0 : v];
 	};
-	LiveAPI.prototype.set = function () {};
+	// set a property ("id <n>" for an object) and call its observers, as Live does
+	LiveAPI.prototype.set = function (prop) {
+		const a = Array.prototype.slice.call(arguments, 1);
+		this._o[prop] = a[0] === "id" ? [Number(a[1])] : a[0];
+		for (const o of observers)
+			if (o._cb && o._o === this._o && o._prop === prop) o._cb([prop].concat(this.get(prop)));
+	};
 	LiveAPI.prototype.call = function (fn, v) {
 		if (fn !== "str_for_value") return 0;
 		if (this._o._str) return this._o._str;
@@ -246,10 +265,12 @@ function fakeLive(set) {
 		for (const o of observers)
 			if (o._cb && o.id === id && o._prop === prop) o._cb([prop, v]);
 	}
-	return { LiveAPI, fire, grOf, foldIds };
+	return { LiveAPI, fire, grOf, foldIds, objs, allIds };
 }
 
-function renderConsole(job) {
+// the console's script running against the fake Live Set of `job`, after init(): {ctx (its
+// globals), live (fakeLive's), log (what it posted), strips}
+function runConsole(job) {
 	const log = [];
 	const live = fakeLive(job);
 	const mg = new MG(10, 10);
@@ -266,8 +287,21 @@ function renderConsole(job) {
 	vm.createContext(ctx);
 	vm.runInContext(fs.readFileSync(job.console_js, "utf8"), ctx, { filename: job.console_js });
 	ctx.init();
-	const strips = vm.runInContext("strips", ctx);
-	const want = job.tracks.concat(job.returns || [], [job.master || {}]).reduce((n, t) => n + (t.devices || []).length, 0);
+	return { ctx, live, log, strips: vm.runInContext("strips", ctx) };
+}
+
+function renderConsole(job) {
+	const { ctx, live, log, strips } = runConsole(job);
+	const mg = ctx.mgraphics;
+	// every device has a strip, except those on tracks in a folded group
+	const hidden = {}, byName = {};
+	for (const t of job.tracks) {
+		const g = t.group ? byName[t.group] : null;
+		hidden[t.name] = !!(g && (hidden[g.name] || g.fold));
+		byName[t.name] = t;
+	}
+	const want = job.tracks.filter(t => !hidden[t.name]).concat(job.returns || [], [job.master || {}])
+		.reduce((n, t) => n + (t.devices || []).length, 0);
 	if (strips.length !== want)
 		throw new Error("the console found " + strips.length + " of " + want + " devices:\n  " + log.join("\n  "));
 	// a signal on every track, return and the master (the peak a little above the level), and GR on the
@@ -453,6 +487,8 @@ function renderStrip(job) {
 }
 
 // ------------------------------------------------------------------ main
+module.exports = { runConsole };
+if (require.main !== module) return;
 const spec = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 for (const job of spec.jobs) {
 	try {

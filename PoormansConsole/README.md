@@ -45,6 +45,11 @@ console knobs.
   moves up or down to sit below the tallest column. Folds are kept through rescans but
   not when the Live Set is reloaded. A double-click opens the editor and leaves the fold
   as it was.
+- Live's **group tracks**: a bar in the group's colour with its name runs above the
+  headers of the group's columns, one row of bars per nesting level. Click a bar to fold
+  the group in Live (`fold_state`), or to unfold it. While a group is folded, its tracks'
+  columns are hidden and the group track has a column of its own, if any of its tracks has
+  a strip. Otherwise a group track has a column only when it has a strip itself.
 - The console rescans automatically when tracks or devices are added, removed or moved.
   **RESCAN** forces a rescan. Strips inside racks are found up to 4 levels deep, but a
   change inside a rack chain needs RESCAN.
