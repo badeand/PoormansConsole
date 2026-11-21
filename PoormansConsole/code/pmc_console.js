@@ -1604,7 +1604,16 @@ function hit(x, y) {
 	return null;
 }
 
+// the track whose MIX section is under (x, y), or null
+function mixTrack(x, y) {
+	var i = Math.floor((x - PAD) / STRIP_W);
+	return y >= mixY && i >= 0 && i < cols.length ? cols[i].track : null;
+}
+
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
+	// a click anywhere in a track's MIX section (a control or the space between) selects it
+	var mt = mixTrack(x, y);
+	if (mt) selectTrack(mt.id);
 	var h = hit(x, y);
 	if (!h) return;
 	if (h.bar) { toggleGroup(h.bar.g); return; }
