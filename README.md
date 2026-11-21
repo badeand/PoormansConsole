@@ -88,6 +88,11 @@ You also need:
 
 The [user manual](docs/manual/README.md) covers each step in detail.
 
+## This software is vibe coded
+
+This software has been generated (vibe- coded) by AI. I am a software developer, but I do not have the available spare time to implement software of this scope and complexity. I understand that this may affend some people and fully respect that. If that is the case, please do not use this software. Please use [SSL 360 Plugin Mixer](https://solidstatelogic.com/products/ssl-360) or similar. It provides most of the same functionality, is of high quality and is free.
+
+
 ## Learn more
 
 - [User manual](docs/manual/README.md): installing, the console window, the Mira remote,
