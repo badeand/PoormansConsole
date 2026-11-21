@@ -124,24 +124,39 @@ const tests = {
 		assert.deepStrictEqual(r.bars(), [["Band", 0, 0, 0, 1]]);
 	},
 
-	"a click on a group bar folds the group in Live, and the change rescans"() {
+	"a click on a group bar folds the group in Live and shows it at once"() {
 		const r = run([
 			track("Drums", [], { foldable: true }),
 			track("Kick", ["fg2a"], { group: "Drums" }),
 			track("Snare", ["fg2a"], { group: "Drums" })
 		]);
-		r.get("var rescans = 0; requestScan = function () { rescans++; };");
 		const gid = r.get("bars[0].g.id");
 		r.ctx.onclick(r.get("PAD + STRIP_W + 10"), r.get("GRP_H / 2"), 1);
 		assert.strictEqual(r.live.objs[gid].fold_state, 1, "fold_state set in Live");
-		assert.strictEqual(r.get("rescans"), 1, "the fold_state observer asked for a rescan");
-		r.ctx.scan();
 		assert.deepStrictEqual(r.cols(), ["Drums", "Master"]);
 		// and a click on the folded bar unfolds it
 		r.ctx.onclick(r.get("PAD + 10"), r.get("GRP_H / 2"), 1);
 		assert.strictEqual(r.live.objs[gid].fold_state, 0);
-		r.ctx.scan();
 		assert.deepStrictEqual(r.cols(), ["Kick", "Snare", "Master"]);
+	},
+
+	"a group folded or unfolded in Live is found by polling, not by observing fold_state"() {
+		const r = run([
+			track("Drums", [], { foldable: true }),
+			track("Kick", ["fg2a"], { group: "Drums" })
+		]);
+		assert.deepStrictEqual(r.live.unobservable, [], "Live can't observe fold_state (\"property cannot be listened to\")");
+		r.get("var rescans = 0; requestScan = function () { rescans++; scan(); };");
+		const gid = r.get("bars[0].g.id");
+		r.ctx.pollFolds();
+		assert.strictEqual(r.get("rescans"), 0, "no change, no rescan");
+		r.live.objs[gid].fold_state = 1;            // folded in Live
+		r.ctx.pollFolds();
+		assert.strictEqual(r.get("rescans"), 1);
+		assert.deepStrictEqual(r.cols(), ["Drums", "Master"]);
+		r.live.objs[gid].fold_state = 0;            // unfolded in Live
+		r.ctx.pollFolds();
+		assert.deepStrictEqual(r.cols(), ["Kick", "Master"]);
 	},
 
 	"the headers and controls are hit below the bars"() {

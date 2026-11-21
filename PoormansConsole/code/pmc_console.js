@@ -37,7 +37,8 @@
 //        while a device is off (its "Device On"), its controls are dimmed and ignore the mouse
 //        and the remote, except an ON button for "Device On" itself
 //        click a track header = select the track
-//        click a group bar = fold the group in Live, or unfold it
+//        click a group bar = fold the group in Live, or unfold it (Live can't notify a fold,
+//        so the console reads the groups' fold_state every 250 ms to follow folds made in Live)
 //        click a device title bar = fold the device to its title bar, or unfold it (and select
 //        the track); a double-click on it leaves the fold state as it was
 //        click the wrench at the right of a device title bar (or double-click the track header,
@@ -275,6 +276,7 @@ var strips = [];        // {track, dev, prof, p: {longname: param}, gr, col, y, 
 var cols = [];          // one per track: {track, strips (processing order), h}
 var returns = [];       // the return tracks, in order (send i goes to returns[i])
 var bars = [];          // group bars: {g (group track), level, c0, c1 (first, last column)}
+var groups = [];        // every group track, for pollFolds()
 var byDev = {};         // device id -> strip
 var folded = {};        // device id -> 1 when folded to its title bar; kept across rescans
 var lastTitle = null;   // last title-bar click {dev, edit, before (fold state), t}, for double-clicks
@@ -366,6 +368,7 @@ function teardown() {
 	cols = [];
 	returns = [];
 	bars = [];
+	groups = [];
 	byDev = {};
 	drag = null;
 	rem.st = null;
@@ -484,7 +487,9 @@ function scan() {
 	watchStruct("live_set", "tracks");
 	watchStruct("live_set", "return_tracks");
 	for (t = 0; t < tids.length; t++) watchStruct("id " + tids[t], "devices");
-	for (t = 0; t < trs.length; t++) if (trs[t].isGroup) watchStruct("id " + trs[t].id, "fold_state");
+	// a group's fold_state can't be observed ("property cannot be listened to"): pollFolds()
+	// reads it instead
+	for (t = 0; t < trs.length; t++) if (trs[t].isGroup) groups.push(trs[t]);
 	obs("live_set view", "selected_track", function (v) {
 		var s = ids(v);
 		selTrack = s.length ? s[0] : 0;
@@ -572,11 +577,31 @@ function watchGroupName(g) {
 	obs("id " + g.id, "color", function (v) { g.color = Number(v[0]); dirty = 1; });
 }
 
-// fold or unfold a group track in Live; its fold_state observer rescans
+// fold or unfold a group track in Live, and show it at once
 function toggleGroup(g) {
-	try { cursor("id " + g.id).set("fold_state", g.fold ? 0 : 1); }
-	catch (e) { post("PoormansConsole: fold " + g.name + ": " + e + "\n"); }
+	var want = g.fold ? 0 : 1;
+	try {
+		var a = cursor("id " + g.id);
+		a.set("fold_state", want);
+		if (nget(a, "fold_state") != want) post("PoormansConsole: Live didn't " + (want ? "fold " : "unfold ") + g.name + "\n");
+	} catch (e) { post("PoormansConsole: fold " + g.name + ": " + e + "\n"); }
+	scanTask.cancel();
+	scan();
 }
+
+// a group folded or unfolded in Live: Live can't notify us of fold_state, so it's read a few
+// times a second; a change rescans
+function pollFolds() {
+	if (!scanned) return;
+	for (var i = 0; i < groups.length; i++) {
+		var g = groups[i], f;
+		try { f = nget(cursor("id " + g.id), "fold_state") ? 1 : 0; } catch (e) { continue; }
+		if (f != g.fold) { requestScan(); return; }
+	}
+}
+var foldTask = new Task(function () { pollFolds(); }, this);
+foldTask.interval = 250;
+foldTask.repeat();
 
 // stack each column's device blocks (a folded one is its title bar only) and put MIX below
 // the tallest column
@@ -807,6 +832,7 @@ redrawTask.repeat();
 
 function notifydeleted() {
 	redrawTask.cancel();
+	foldTask.cancel();
 	scanTask.cancel();
 	teardown();
 }

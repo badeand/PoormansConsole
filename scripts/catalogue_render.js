@@ -229,10 +229,13 @@ function fakeLive(set) {
 		this._prop = "";
 		observers.push(this);
 	}
-	// as in Live, an observer is called with the property's value as soon as it's set
+	// as in Live, an observer is called with the property's value as soon as it's set; a
+	// property Live can't observe isn't, and is noted in `unobservable`
+	const UNOBSERVABLE = { fold_state: 1 }, unobservable = [];
 	Object.defineProperty(LiveAPI.prototype, "property", {
 		get: function () { return this._prop; },
 		set: function (v) {
+			if (UNOBSERVABLE[v]) { unobservable.push(v); v = ""; }
 			this._prop = v;
 			if (this._cb && v && v in this._o) this._cb([v].concat(this.get(v)));
 		}
@@ -265,7 +268,7 @@ function fakeLive(set) {
 		for (const o of observers)
 			if (o._cb && o.id === id && o._prop === prop) o._cb([prop, v]);
 	}
-	return { LiveAPI, fire, grOf, foldIds, objs, allIds };
+	return { LiveAPI, fire, grOf, foldIds, objs, allIds, unobservable };
 }
 
 // the console's script running against the fake Live Set of `job`, after init(): {ctx (its
