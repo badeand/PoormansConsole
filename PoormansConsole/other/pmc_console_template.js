@@ -1339,7 +1339,8 @@ function drawSection(x0, y, h, name, pal) {
 }
 
 function drawMix(x0, tr) {
-	drawSection(x0, mixY, MIX_SEC.h, fitText(tr.name, STRIP_W - 12, 7.5));   // labelled with the track's name
+	drawSection(x0, mixY, MIX_SEC.h, "");
+	drawMixTitle(x0, tr);
 	if (tr.master) drawMasterLogo(x0);
 	for (var c = 0; c < MIX_CELLS.length; c++) {
 		var cell = MIX_CELLS[c];
@@ -1356,6 +1357,22 @@ function drawMix(x0, tr) {
 			mgraphics.stroke();
 		}
 	}
+}
+
+// the MIX section's title, as the column header shows the track: a band in the section's
+// grey (lighter on the selected track, as the header) with a strip in the track's colour
+// along its top, and the track's name
+function drawMixTitle(x0, tr) {
+	var x = x0 + 3, w = STRIP_W - 6, y = mixY + 1;
+	rgba(tr.id == selTrack ? C.headSel : C.section);
+	mgraphics.rectangle_rounded(x, y, w, SEC_HEAD, 5, 5);
+	mgraphics.fill();
+	mgraphics.rectangle(x, y + SEC_HEAD / 2, w, SEC_HEAD / 2);   // square bottom corners
+	mgraphics.fill();
+	rgba(trackRGB(tr.color));
+	mgraphics.rectangle_rounded(x, y, w, 3, 3, 3);
+	mgraphics.fill();
+	textC(fitText(tr.name, STRIP_W - 12, 7.5), x0 + STRIP_W / 2, mixY + 11, 7.5, C.text);
 }
 
 // the pan slider: a horizontal slot with a centre tick (the default) and a thumb, the
