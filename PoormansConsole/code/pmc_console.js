@@ -218,6 +218,7 @@ function palette(cols) {
 	};
 }
 var DEFAULT_PAL = palette(null);
+var SEL_PAL = palette({ section: "#474d55" });   // the selected track's MIX section: C.headSel
 for (_i = 0; _i < PROFILES.length; _i++) {
 	PROFILES[_i].pal = palette(PROFILES[_i].colors);
 	var _v = PROFILES[_i].variants;
@@ -1340,7 +1341,8 @@ function drawSection(x0, y, h, name, pal) {
 }
 
 function drawMix(x0, tr) {
-	drawSection(x0, mixY, MIX_SEC.h, "");
+	// lighter grey on the selected track, as its header
+	drawSection(x0, mixY, MIX_SEC.h, "", tr.id == selTrack ? SEL_PAL : DEFAULT_PAL);
 	drawMixTitle(x0, tr);
 	if (tr.master) drawMasterLogo(x0);
 	for (var c = 0; c < MIX_CELLS.length; c++) {
@@ -1360,16 +1362,10 @@ function drawMix(x0, tr) {
 	}
 }
 
-// the MIX section's title, as the column header shows the track: a band in the section's
-// grey (lighter on the selected track, as the header) with a strip in the track's colour
-// along its top, and the track's name
+// the MIX section's title, as the column header shows the track: a strip in the track's
+// colour along the section's top, and the track's name
 function drawMixTitle(x0, tr) {
 	var x = x0 + 3, w = STRIP_W - 6, y = mixY + 1;
-	rgba(tr.id == selTrack ? C.headSel : C.section);
-	mgraphics.rectangle_rounded(x, y, w, SEC_HEAD, 5, 5);
-	mgraphics.fill();
-	mgraphics.rectangle(x, y + SEC_HEAD / 2, w, SEC_HEAD / 2);   // square bottom corners
-	mgraphics.fill();
 	rgba(trackRGB(tr.color));
 	mgraphics.rectangle_rounded(x, y, w, 3, 3, 3);
 	mgraphics.fill();
