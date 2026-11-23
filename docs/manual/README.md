@@ -138,7 +138,8 @@ Knob colours follow the device's own where it has them. Two more marks are the s
 every device, in the console, on the Mira remote and on the wrapper panels:
 
 - A **ring** round the cap marks the signal path: **orange** for input level, **blue** for
-  output and makeup, **green** for mix (dry/wet).
+  output and makeup, **green** for mix (dry/wet). Rings are shaded darker towards the lower
+  right, like the caps, so every knob looks lit from the upper left.
 - On compressors and gates, the **needle** shows what a knob does: **red** for threshold
   (how much), **light blue** for ratio, range and knee, **green** for attack and **yellow**
   for release. Needles are drawn light on dark caps and dark on light caps.
@@ -255,6 +256,9 @@ the panel and its console column change to that model's colours. The track plays
 moment while the new plug-in loads, and an open plug-in editor closes. On the 4K E the EQ
 gains stop at ±15 dB, and E/G-TYPE is off: set the 4K E's EQ colour (brown, black or orange)
 in its editor.
+
+Before 0.6.0 this wrapper was called **SSL4KG**. A Live Set that uses it can't find the
+device under its new name: replace it with SSL4KGE and set the panel again.
 [Every control and its console column →](../devices/ssl4kge/README.md)
 
 ### SSL4KB: SSL 4K B channel strip
@@ -383,12 +387,19 @@ supported device, with a picture of its console column and a list of its control
 |---|---|
 | A track is missing from the console | The track has no supported device, or the device sits inside a rack chain that changed: press **RESCAN**. After each scan, the Max Console (open PoormansConsole in the Max editor, then **Window → Max Console**) lists each Max device that matched no profile, and the parameters it was missing. |
 | A wrapper is silent or shows no knobs moving | Check that the plug-in is installed and licensed. Then reload the device. |
-| The SSL passes audio unprocessed at first | The SSL 4K G does that until its licence check completes, which takes a moment after loading. |
+| The SSL passes audio unprocessed at first | The SSL plug-ins do that until their licence check completes, which takes a moment after loading. |
+| A Set says SSL4KG.amxd is missing | The SSL4KG wrapper is called SSL4KGE since 0.6.0. Replace the device with SSL4KGE and set the panel again. |
 | A wrapper's column has no GR meter reading, or its editor won't open from the console | The device was built before the console link was added. Replace it with the one in `dist/PoormansConsole/`. |
 | A control in a column is dimmed | The device or section is switched off (ON, EQ IN, DYN IN…). For a native device, it can also mean this Live version doesn't have that parameter. |
 | PoormansConsole does nothing | It must be on the **Master track**, inside Live. It doesn't work in standalone Max. |
 
 ## Changes
+
+### 0.6.0
+
+#### Features
+- Knob rings are shaded darker towards the lower right, like the caps, so every knob looks lit from the upper left on the wrapper panels and in the console
+- The SSL wrapper, renamed from SSL4KG to SSL4KGE, switches between the SSL 4K G and the SSL 4K E from a model selector on the panel, the console and Mira, with each model's colours; the SSL 4K B and SSL Native Channel Strip 2 are wrapped as their own devices, SSL4KB and SSLCS2. Live Sets that use the old SSL4KG device need it replaced with SSL4KGE
 
 ### 0.5.0
 

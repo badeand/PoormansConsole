@@ -2,9 +2,9 @@
 
 # SSL4KGE
 
-The SSL 4K G channel strip in a Live panel, with the plug-in's own GR meter.
+The SSL 4K G and 4K E channel strips in one switchable Live panel, with the plug-in's own GR meter.
 
-A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst3host~ external, with a console-style panel: input, filters, a 4-band EQ with E/G colour, the compressor and gate, and output, all on one 802 px panel. The dials use the plug-in's real units and tapers, and the GR meter shows the gain reduction the plug-in itself reports (compressor and gate together).
+A Max for Live audio effect that hosts the licensed SSL 4K G or SSL 4K E VST3 inside the vst3host~ external and swaps between them from a model selector, with a console-style panel: input, filters, a 4-band EQ with E/G colour, the compressor and gate, and output, all on one 802 px panel. The dials use the plug-in's real units and tapers, and the GR meter shows the gain reduction the plug-in itself reports (compressor and gate together).
 
 ## In Live
 
@@ -16,6 +16,8 @@ A Max for Live audio effect that hosts the licensed SSL 4K G VST3 inside the vst
 
 ## Features
 
+- SSL Model selector: 4K G or 4K E, also on the console and Mira; colours follow the model
+- Panel settings and Bypass carry over when the model changes; on the 4K E the EQ gains stop at ±15 dB and E/G-TYPE is off
 - Input trim, mic gain, polarity and PRE; HPF and LPF with FLT IN
 - 4-band EQ (LF, LMF and HMF with Q, HF), BELL switches, EQ IN, E/G-TYPE and DYN PRE
 - Compressor (ratio, threshold, release, mix, fast attack, auto make-up) and gate/expander (range, threshold, release, EXP, fast attack)
