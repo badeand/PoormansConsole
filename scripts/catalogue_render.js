@@ -84,6 +84,20 @@ class MG {
 	parentpaint() { throw new Error("parentpaint: the script fell back to the default drawing"); }
 	set_source_rgba(r, g, b, a) { this.rgba = [r, g, b, a === undefined ? 1 : a]; }
 	set_line_width(w) { this.lw = w; }
+	new_path() { this.d = ""; this.cur = null; }
+	// Max/Cairo: angles in radians, increasing clockwise on screen; joins the current point
+	arc(cx, cy, r, a0, a1) {
+		while (a1 < a0) a1 += 2 * Math.PI;
+		const pt = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+		const [x0, y0] = pt(a0);
+		this.d += (this.cur ? "L" : "M") + n2(x0) + " " + n2(y0);
+		for (let a = a0; a < a1 - 1e-9;) {
+			const b = Math.min(a1, a + Math.PI), [x, y] = pt(b);
+			this.d += "A" + n2(r) + " " + n2(r) + " 0 0 1 " + n2(x) + " " + n2(y);
+			a = b;
+		}
+		this.cur = pt(a1);
+	}
 	move_to(x, y) { this.d += "M" + n2(x) + " " + n2(y); this.cur = [x, y]; }
 	line_to(x, y) { this.d += "L" + n2(x) + " " + n2(y); this.cur = [x, y]; }
 	close_path() { this.d += "Z"; }
@@ -425,16 +439,19 @@ function renderStrip(job) {
 			break;
 		}
 		case "live.tab": {
-			const labels = vo.parameter_enum || [], cw = w / (labels.length || 1), size = attr(b, "fontsize", 8);
+			// num_lines_presentation rows, the entries filling each row left to right
+			const labels = vo.parameter_enum || [], size = attr(b, "fontsize", 8);
+			const rows = Math.max(1, Math.min(labels.length, attr(b, "num_lines_presentation", 1)));
+			const cols = Math.ceil((labels.length || 1) / rows), cw = w / cols, rh = h / rows;
 			g.select_font_face(attr(b, "fontname", "Arial Bold")); g.set_font_size(size);
 			labels.forEach((s, i) => {
-				const on = i === init;
+				const on = i === init, x = (i % cols) * cw, y = Math.floor(i / cols) * rh;
 				g.set_source_rgba(...attr(b, on ? "bgoncolor" : "bgcolor", [0.12, 0.12, 0.12, 1]));
-				g.rectangle(i * cw, 0, cw, h); g.fill();
+				g.rectangle(x, y, cw, rh); g.fill();
 				g.set_source_rgba(...attr(b, "bordercolor", [0.35, 0.35, 0.35, 1])); g.set_line_width(1);
-				g.rectangle(i * cw + 0.5, 0.5, cw - 1, h - 1); g.stroke();
+				g.rectangle(x + 0.5, y + 0.5, cw - 1, rh - 1); g.stroke();
 				g.set_source_rgba(...attr(b, on ? "textoncolor" : "textcolor", [0.8, 0.8, 0.8, 1]));
-				g.move_to(textAt(g, s, i * cw, cw, 1, size), h / 2 + size * 0.36); g.show_text(s);
+				g.move_to(textAt(g, s, x, cw, 1, size), y + rh / 2 + size * 0.36); g.show_text(s);
 			});
 			break;
 		}
