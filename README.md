@@ -1,6 +1,6 @@
 # PoormansConsole
 
-**A mixing console for Ableton Live, built from the plug-ins you already own. Free.**
+A mixing console for Ableton Live, built from the plug-ins you already own.
 
 ![PoormansConsole with one track for every supported device](docs/devices/console.png)
 
@@ -65,7 +65,7 @@ gain reduction meter. **EDIT** opens the plug-in's window.*
 
 ## Free, with your own plug-ins
 
-PoormansConsole costs nothing: no licence, no subscription, no account. Open source.
+PoormansConsole is open source. It costs nothing: no licence, no subscription, no account.
 
 PoormansConsole doesn't process audio itself. The sound comes from the plug-ins and Live
 devices on your tracks, so **each wrapper needs the plug-in it hosts, installed and
