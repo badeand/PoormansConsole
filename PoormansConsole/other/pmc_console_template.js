@@ -1212,6 +1212,20 @@ function fitText(s, maxw, size) {
 	return s + "..";
 }
 
+// Shadow on the lower right of the ring (light from the upper left, as for the cap's
+// highlight): overlapping translucent arcs round 45 degrees, darkest in the middle and
+// fading towards 7:30 and 1:30. No gradients, so it stays portable. Same as cs_knob.js.
+function ringShade(cx, cy, rs, rc, alpha) {
+	var deg = Math.PI / 180, spans = [90, 60, 30], k;
+	mgraphics.set_line_width(rs - rc + 1);
+	mgraphics.set_source_rgba(0, 0, 0, 0.14 * alpha);
+	for (k = 0; k < spans.length; k++) {
+		mgraphics.new_path();
+		mgraphics.arc(cx, cy, (rs + rc) / 2 - 0.5, (45 - spans[k]) * deg, (45 + spans[k]) * deg);
+		mgraphics.stroke();
+	}
+}
+
 // ring, needle: names in RING and NEEDLE, or null for the dark rim and the plain needle
 // (light on a dark cap, dark on a light one)
 function drawKnob(cx, cy, d, n, cap, alpha, tick, ring, needle) {
@@ -1235,6 +1249,7 @@ function drawKnob(cx, cy, d, n, cap, alpha, tick, ring, needle) {
 	mgraphics.ellipse(cx - rs, cy - rs, rs * 2, rs * 2);
 	mgraphics.fill();
 	var rc = rs * 0.78;
+	ringShade(cx, cy, rs, rc, alpha);
 	mgraphics.set_source_rgba(cap[0], cap[1], cap[2], alpha);
 	mgraphics.ellipse(cx - rc, cy - rc, rc * 2, rc * 2);
 	mgraphics.fill();

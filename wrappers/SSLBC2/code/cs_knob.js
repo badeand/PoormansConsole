@@ -107,8 +107,20 @@ function drawknob() {
 	mgraphics.ellipse(cx - rs, cy - rs, rs * 2, rs * 2);
 	mgraphics.fill();
 
-	// coloured cap
+	// shadow on the lower right of the ring (light from the upper left, as for the cap's
+	// highlight): overlapping translucent arcs round 45 degrees, darkest in the middle.
+	// Same as ringShade in pmc_console_template.js.
 	var rc = rs * 0.78;
+	var spans = [90, 60, 30], k;
+	mgraphics.set_line_width(rs - rc + 1);
+	mgraphics.set_source_rgba(0, 0, 0, 0.14);
+	for (k = 0; k < spans.length; k++) {
+		mgraphics.new_path();
+		mgraphics.arc(cx, cy, (rs + rc) / 2 - 0.5, (45 - spans[k]) * deg, (45 + spans[k]) * deg);
+		mgraphics.stroke();
+	}
+
+	// coloured cap
 	mgraphics.set_source_rgba(cap[0], cap[1], cap[2], 1);
 	mgraphics.ellipse(cx - rc, cy - rc, rc * 2, rc * 2);
 	mgraphics.fill();
