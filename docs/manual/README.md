@@ -6,17 +6,22 @@ window. It has two parts:
 - **PoormansConsole**: a Max for Live device for the Master track. It opens the console
   window and a [Mira](https://cycling74.com/products/mira) remote for the iPad.
 - **The wrappers**: Max for Live devices that host a licensed VST3 plug-in (SSL 4K G,
-  VM FG-Stress, VM FG-2A, VM FG-401, the Virtual Tube Collection) behind a Live panel, with the plug-in's own gain-reduction
-  meter. Live's own Compressor, Glue Compressor, EQ Eight, Channel EQ, Utility, Echo and
-  Saturator also appear in the console, with no wrapper needed.
+  SSL Native Bus Compressor 2, VM FG-Stress, VM FG-2A, VM FG-401, VM FG-116, VM FG-Dynamics,
+  the Virtual Tube Collection) behind a Live panel, with the plug-in's own gain-reduction
+  meter. Live's own Compressor, Glue Compressor, EQ Eight, Channel EQ, Utility, Echo,
+  Delay, Reverb and Saturator also appear in the console, with no wrapper needed.
 
 The console changes nothing in the audio path. Every knob on it edits the device's own
 Live parameter. The device panel, automation, undo and the console therefore always agree.
 
-![The console window for a five-track Live Set](session.png)
+![The console window for a Live Set with five tracks, two return tracks and the Master track](session.png)
 
-*The console window for a Live Set with five tracks and two devices on each. On the Keys
-track, EQ Eight is folded.*
+*The console window for a Live Set with five tracks and two devices on each, two return
+tracks (A Reverb and B Delay) and SSLBC2 on the Master track. On the Keys track, EQ Eight
+is folded.*
+
+The whole user documentation (the project README, this manual and the device catalogue) is
+also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
 
 ---
 
@@ -61,6 +66,9 @@ devices alone.
    `dist/PoormansConsole/`. In Live's browser, choose **Places → Add Folder…**
    and pick that folder.
 
+The wrappers carry the `vst3host~` Max external that hosts the plug-ins inside them, so
+there's nothing else to install.
+
 
 ## Quick start
 
@@ -69,7 +77,7 @@ devices alone.
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
 3. Click **OPEN CONSOLE**. A window opens, with one column for each track that has a
-   supported device.
+   supported device, plus the return tracks and the Master track.
 4. Drag a knob. The device on the track moves with it.
 
 ## The PoormansConsole device
@@ -103,8 +111,13 @@ top to bottom:
   through them (devices inside racks included). Each one has a title bar with its position
   in the chain, its name and a wrench, followed by its sections, e.g. INPUT, EQ, COMP and
   OUTPUT.
-- **MIX**: the track's **sends**, **pan slider**, **SOLO**, **MUTE** and **volume fader**. These control
-  the Live track, not a device.
+- **Mix section**: labelled with the track's name, it has the track's **sends**,
+  **pan slider**, **SOLO**, **MUTE** and **volume fader**. These control the Live track,
+  not a device.
+
+A return track or the Master track without a supported device gets a column with just
+its header, meter and mix section. The Master track's column shows the PoormansConsole
+logo where the other columns have their sends.
 
 ### Knobs and buttons
 
@@ -119,7 +132,7 @@ top to bottom:
 
 Each step of a knob drag is a separate undo step in Live.
 
-### The MIX section
+### The mix section
 
 - **SOLO** and **MUTE** work like Live's own. Solo from the console adds to the tracks
   already soloed, like Cmd-click in Live. A **red outline** on MUTE means another track's
@@ -138,7 +151,7 @@ Each step of a knob drag is a separate undo step in Live.
 
 - **Click a track header** to select that track in Live.
 - **Click a device's title bar** to fold the device to just its title bar (the triangle
-  then points right). Click it again to unfold it. The MIX row moves to sit below the
+  then points right). Click it again to unfold it. The mix section moves to sit below the
   tallest column. The console keeps folds when it rescans, but not when you reopen the Live
   Set.
 - **Double-click a title bar** (or the wrench) to open the device's editor:
@@ -155,7 +168,7 @@ The group track itself gets a column only when it has a supported device.
 
 - **Click a group bar** to fold the group, as clicking its triangle in Live does: the
   group's tracks disappear from the console, and the group track gets a column of its own
-  with its meter and MIX. The bar's triangle then points right. Click the bar again to
+  with its meter and mix section. The bar's triangle then points right. Click the bar again to
   unfold the group.
 - Folding or unfolding a group in Live does the same in the console.
 - A folded group without any supported device on its tracks doesn't show at all.
@@ -184,7 +197,7 @@ track's first strip. Select a track or device in Live, and the remote follows.
 | Header | The track name and the device, e.g. `(2 of 3)` on a track with three devices. |
 | Knobs | Up to 18, in the console's layout and colours, each with its label and value. |
 | Buttons | Up to 8, in a row below the knobs. Each lights in its LED colour when on. |
-| MIX column | The GR bar (wrappers), the track meter, the volume fader, SOLO and MUTE. |
+| MIX column | The GR bar (wrappers), the track meter, the volume fader, SOLO and MUTE (not on the Master track). |
 | Sends (bottom row) | The track's send knobs A, B, ... (up to 12), in the return tracks' colours. |
 | **PREV** / **NEXT** (bottom right) | The previous or next device on the same track. |
 | **PREV TRK** / **NEXT TRK** (top right) | The previous or next track that has a strip. |
@@ -195,7 +208,7 @@ parameters. Navigation buttons only show when there's somewhere to go.
 ## The wrappers
 
 Each wrapper is a Max for Live audio effect that runs a licensed VST3 plug-in inside Live,
-behind a Live panel. All three work the same way:
+behind a Live panel. They all work the same way:
 
 - **The panel** has the plug-in's main controls, in its real units (dB, Hz, ratios).
   Every panel control is a Live parameter, so you can automate it, map it to a controller
@@ -309,9 +322,11 @@ These Live devices appear in the console with no setup. Drop them on a track as 
 |---|---|---|
 | Channel EQ | high, mid gain and frequency, low, HPF, output | [Channel EQ](../devices/live_channeleq/README.md) |
 | Compressor | threshold, ratio, attack, release, knee, mix, auto release, output, makeup | [Compressor](../devices/live_compressor/README.md) |
+| Delay | left delay time, feedback, mix | [Delay](../devices/live_delay/README.md) |
 | Echo | left delay time, feedback, reverb, mix | [Echo](../devices/live_echo/README.md) |
 | EQ Eight | gain and frequency of the bands switched on, output, scale | [EQ Eight](../devices/live_eq8/README.md) |
 | Glue Compressor | threshold, ratio, attack, release, range, mix, soft clip, makeup | [Glue Compressor](../devices/live_glue/README.md) |
+| Reverb | predelay, size, decay, mix, width, freeze | [Reverb](../devices/live_reverb/README.md) |
 | Saturator | drive, type, output, mix | [Saturator](../devices/live_saturator/README.md) |
 | Utility | gain, width, balance, mono, left and right phase | [Utility](../devices/live_utility/README.md) |
 
@@ -323,7 +338,7 @@ supported device, with a picture of its console column and a list of its control
 
 | Problem | What to do |
 |---|---|
-| The console window is empty, or a track is missing | The track has no supported device, or the device sits inside a rack chain that changed: press **RESCAN**. After each scan, the Max Console (open PoormansConsole in the Max editor, then **Window → Max Console**) lists each Max device that matched no profile, and the parameters it was missing. |
+| A track is missing from the console | The track has no supported device, or the device sits inside a rack chain that changed: press **RESCAN**. After each scan, the Max Console (open PoormansConsole in the Max editor, then **Window → Max Console**) lists each Max device that matched no profile, and the parameters it was missing. |
 | A wrapper is silent or shows no knobs moving | Check that the plug-in is installed and licensed. Then reload the device. |
 | The SSL passes audio unprocessed at first | The SSL 4K G does that until its licence check completes, which takes a moment after loading. |
 | A wrapper's column has no GR meter reading, or its editor won't open from the console | The device was built before the console link was added. Replace it with the one in `dist/PoormansConsole/`. |
