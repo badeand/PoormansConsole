@@ -69,6 +69,30 @@ Filters are not bands: high-pass and low-pass knobs are `white`. A plug-in that 
 | Mode selectors (`TYPE`, `MODEL`) | `grey`, or the device's own colour |
 | Send knobs (console mixer) | Not set by hand: each send is capped in its return track's colour |
 
+## Needle colours on compressors and gates
+
+On a compressor or gate, the needle (the indicator line on the knob) shows what a control does, whatever its cap. This lets you find threshold, ratio, attack and release at a glance on any dynamics device, even one where every knob has the same cap.
+
+| Needle | Hex | Controls |
+|---|---|---|
+| Red | `#e8402c` | How much compression or gating: threshold, gate threshold, peak reduction (FG2A `PEAK RED`), and an input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) |
+| Light blue | `#6cc4f0` | How strong the effect is: ratio, range, knee |
+| Green | `#7cc84a` | How fast it starts: attack |
+| Yellow | `#f0e040` | How it lets go: release, hold |
+
+Every other knob, including makeup, mix, output and sidechain filters, keeps the default needle: light on dark caps, and dark on light caps on the remote. Use these colours only on dynamics controls, so a red needle always means threshold.
+
+For example, a dynamics section with grey caps:
+
+| Knob | Cap | Needle |
+|---|---|---|
+| `THRESH` | `grey` | red |
+| `RATIO` | `grey` | light blue |
+| `ATTACK` | `grey` | green |
+| `RELEASE` | `grey` | yellow |
+
+The builders don't draw these colours yet: the console and the Mira remote use a fixed needle colour, and each wrapper panel uses one needle colour for every knob. The needle colours have to be added to `shared/strip.py` (the dial's `needlecolor`) and to the console's `drawKnob` and `rdialColor` in `pmc_console_template.js`, and profiles need a way to set them, before devices follow this section.
+
 ## Devices with one knob colour
 
 Many plug-ins use one knob colour throughout: FG401 (black), SSLBC2 (navy), FG116 (white for Vintage, black for Modern). Use that cap for every knob, including the console's `IN dB`/`OUT dB` readouts. Don't introduce band or section colours that the device doesn't have.
