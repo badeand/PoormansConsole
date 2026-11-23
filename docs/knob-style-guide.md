@@ -92,7 +92,7 @@ Every other knob keeps the default dark rim. Some examples:
 
 An input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) gets both the orange ring and the red needle from the next section.
 
-In a profile, set it on the knob item as `"ring": "input"`, `"output"` or `"mix"`. A wrapper's panel takes its rings and needles from its console profile (`profile_roles` in `shared/strip.py`), and `cs_knob.js` draws the ring from the dial's `dialcolor`. On the Mira remote the ring is the dial's outline.
+In a profile, set it on the knob item as `"ring": "input"`, `"output"` or `"mix"`. A wrapper's panel takes its rings and needles from its console profile (`profile_roles` in `shared/strip.py`), and `cs_knob.js` draws the ring from the dial's `dialcolor`. In the console and on the wrapper panels, the ring (and the default rim) is shaded darker towards the lower right, as if lit from the upper left like the cap's highlight; the hex values above are the unshaded colour. On the Mira remote the ring is the dial's outline.
 
 ## Needle colours on compressors and gates
 
