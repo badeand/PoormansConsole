@@ -20,3 +20,8 @@ tea issues close "$ISSUE"
 echo "Closed issue #$ISSUE."
 
 ./scripts/mergetomain.sh
+
+# Merge succeeded (set -e would have stopped us otherwise): drop the branch.
+git branch -d "$BRANCH"
+git push origin --delete "$BRANCH" || echo "Could not delete remote branch origin/$BRANCH."
+echo "Deleted branch $BRANCH."

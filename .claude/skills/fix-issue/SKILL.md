@@ -95,4 +95,4 @@ Write for someone reading the issue later, not for the user in this session. Don
 
 ## 5. Hand back
 
-Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment. Remind the user that once they've checked it, `scripts/closeissue.sh` pushes the branch, closes the issue and merges it to `main`.
+Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment. Remind the user that once they've checked it, `scripts/closeissue.sh` pushes the branch, closes the issue, merges it to `main` and deletes the branch.
