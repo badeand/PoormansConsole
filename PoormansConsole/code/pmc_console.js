@@ -32,6 +32,9 @@
 //         parameter is off, and its device block shrinks to fit.
 //
 // mouse: drag a knob or the fader up/down, the pan slider sideways (shift = fine)
+//        when the window is too short for every device, the device blocks scroll between the
+//        meters and MIX (which stay put): drag the scroll bar right of the columns, or use
+//        the mouse wheel
 //        double-click a knob, the pan slider or the fader = default
 //        click a button = toggle
 //        while a device is off (its "Device On"), its controls are dimmed and ignore the mouse
@@ -244,13 +247,23 @@ for (_i = 0; _i < PROFILES.length; _i++) {
 	for (var _k = 0; _k < _n.length; _k++) NATIVE[_n[_k]] = PROFILES[_i];
 }
 
-// MIX section: below the tallest column (mixY, set by scan), so it lines up across every
-// column. Its cells are relative to the section top: the send knobs, two to a row (one per
-// return track, so the same in every column), then the pan slider, then SOLO and MUTE,
-// then the fader.
+// MIX section: below the tallest column, so it lines up across every column. Its cells are
+// relative to the section top: the send knobs, two to a row (one per return track, so the
+// same in every column), then the pan slider, then SOLO and MUTE, then the fader.
+//
+// Scrolling: the group bars, headers and meters (above TOP_Y) stay at the top of the window
+// and MIX at its bottom; when the window is shorter than the content, only the device blocks
+// between them scroll (scrollY), with a scroll bar in a gutter right of the columns.
 var GRP_Y = 0;                       // the group bars' rows above the headers (0: no groups)
 var TOP_Y = HEAD_H + VU_H + PAD;     // first device block (below the group bars)
-var mixY = TOP_Y, totalH = MIN_H;
+var devEnd = TOP_Y;                  // below the tallest column's device blocks (content y)
+var mixY = TOP_Y, totalH = MIN_H;    // MIX section's top in the window; the unscrolled height
+var viewH = 0;                       // the jsui's height (0: not sized yet)
+var winH = 0;                        // the console window's height when last seen (0: unknown)
+var scrollY = 0, scrollMax = 0;      // device area offset, and its largest value
+var SCROLL_W = 10;                   // the scroll bar's gutter (only while the devices scroll)
+var MIN_DEV_H = 3 * ROW_H.knob;      // the device area never shrinks below this to fit a window
+var WHEEL_PX = 40;                   // pixels per mouse wheel step
 var MIX_SEC = { name: "MIX", h: 0 };
 var MIX_CELLS = [];
 function mixLayout(nSends) {
@@ -606,9 +619,9 @@ foldTask.interval = 250;
 foldTask.repeat();
 
 // stack each column's device blocks (a folded one is its title bar only) and put MIX below
-// the tallest column
+// the tallest column (fitBox then fits it to the window)
 function layout() {
-	mixY = TOP_Y;
+	devEnd = TOP_Y;
 	for (var i = 0; i < cols.length; i++) {
 		var col = cols[i], y = TOP_Y;
 		for (var s = 0; s < col.strips.length; s++) {
@@ -618,9 +631,32 @@ function layout() {
 			y += st.h;
 		}
 		col.h = y;
-		mixY = Math.max(mixY, y);
+		devEnd = Math.max(devEnd, y);
 	}
-	totalH = mixY + MIX_SEC.h + PAD;
+	totalH = devEnd + MIX_SEC.h + PAD;
+	placeMix();
+}
+
+// MIX right under the devices, or at the bottom of a shorter jsui, with the devices
+// scrolling above it
+function placeMix() {
+	var bottom = viewH ? viewH - MIX_SEC.h - PAD : devEnd;
+	mixY = Math.min(devEnd, Math.max(TOP_Y + MIN_DEV_H, bottom));
+	scrollMax = devEnd - mixY;
+	scrollTo(scrollY);
+}
+
+function scrollTo(y) {
+	y = Math.max(0, Math.min(scrollMax, Math.round(y)));
+	if (y != scrollY) { scrollY = y; dirty = 1; }
+}
+
+// the scroll bar: its trough beside the device area, and the thumb in it (null: no scrolling)
+function scrollBar() {
+	if (scrollMax <= 0) return null;
+	var x = PAD + cols.length * STRIP_W + 2, y = TOP_Y, h = mixY - TOP_Y - 2;
+	var th = Math.max(16, h * (mixY - TOP_Y) / (devEnd - TOP_Y));
+	return { x: x, y: y, w: SCROLL_W - 4, h: h, ty: y + (h - th) * scrollY / scrollMax, th: th };
 }
 
 // a "show" parameter changed (an EQ Eight band switched on or off): lay out again every strip
@@ -797,12 +833,19 @@ function list() {
 	dirty = 1;
 }
 
+// the jsui's size: as wide as its columns (and the scroll bar, while the devices scroll), as
+// tall as everything or as the window (winH), whichever is less, but never so short that the
+// device area shrinks below MIN_DEV_H (the window scrolls the rest)
 function contentSize() {
-	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD), cols.length ? totalH : MIN_H];
+	if (!cols.length) { viewH = MIN_H; placeMix(); return [MIN_W, MIN_H]; }
+	viewH = winH ? Math.max(Math.min(totalH, winH), TOP_Y + MIN_DEV_H + MIX_SEC.h + PAD) : totalH;
+	placeMix();
+	return [Math.max(MIN_W, cols.length * STRIP_W + 2 * PAD + (scrollMax > 0 ? SCROLL_W : 0)), viewH];
 }
 
-// the jsui box follows the strip count; the window itself is only sized on "fit", which the
-// OPEN button sends after opening it (a closed window has no valid window object)
+// the jsui box follows the strip count and the window's height; the window itself is only
+// sized on "fit", which the OPEN button sends after opening it (a closed window has no valid
+// window object)
 function fitBox() {
 	var s = contentSize();
 	try { this.box.rect = [0, 0, s[0], s[1]]; } catch (e) {}
@@ -812,13 +855,29 @@ function fitBox() {
 }
 
 function fit() {
+	winH = 0;                          // the unscrolled size first, to size the window to
 	var s = fitBox();
 	try {
 		var w = this.patcher.wind;
 		w.size = [Math.min(s[0], MAX_WIN_W), Math.min(s[1], MAX_WIN_H)];
 		w.title = "Poormans Console";
+		winH = w.size[1];
 	} catch (e) {}
+	fitBox();
 }
+
+// follow the window's height as it's resized by hand (Max tells a jsui nothing about its window)
+function watchWindow() {
+	var h = 0;
+	try {
+		var w = this.patcher.wind;
+		if (w && w.visible) h = Number(w.size[1]) || 0;
+	} catch (e) {}
+	if (h && h != winH) { winH = h; fitBox(); }
+}
+var windowTask = new Task(function () { watchWindow(); }, this);
+windowTask.interval = 200;
+windowTask.repeat();
 
 function anything() {}     // ignore pcontrol / unknown messages
 
@@ -1450,8 +1509,24 @@ function drawColumn(i) {
 	mgraphics.fill();
 	textC(fitText(tr.name, STRIP_W - 8, 9), x0 + STRIP_W / 2, GRP_Y + 25, 9, C.text);
 	drawVU(x0, tr);
-	for (var s = 0; s < n; s++) drawStrip(col.strips[s], x0, n > 1 ? s + 1 : 0);
 	drawMix(x0, tr);
+}
+
+// a column's device blocks, at their content y (paint shifts them by scrollY)
+function drawDevices(i) {
+	var col = cols[i], x0 = PAD + i * STRIP_W, n = col.strips.length;
+	for (var s = 0; s < n; s++) drawStrip(col.strips[s], x0, n > 1 ? s + 1 : 0);
+}
+
+function drawScrollBar() {
+	var b = scrollBar();
+	if (!b) return;
+	rgba(C.well);
+	mgraphics.rectangle_rounded(b.x, b.y, b.w, b.h, 3, 3);
+	mgraphics.fill();
+	rgba(drag && drag.scroll ? C.thumb : C.btnBorder);
+	mgraphics.rectangle_rounded(b.x + 1, b.ty + 1, b.w - 2, b.th - 2, 2, 2);
+	mgraphics.fill();
 }
 
 // one device block at st.y; num = its position in the chain (0 = only device on the track)
@@ -1551,8 +1626,20 @@ function paint() {
 		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
-	for (var i = 0; i < cols.length; i++) drawColumn(i);
+	// the device blocks scroll; the headers and meters above them and MIX below cover the
+	// blocks scrolled out of the device area
+	mgraphics.save();
+	mgraphics.translate(0, -scrollY);
+	for (var i = 0; i < cols.length; i++) drawDevices(i);
+	mgraphics.restore();
+	rgba(C.bg);
+	mgraphics.rectangle(0, 0, sz[0], TOP_Y);
+	mgraphics.fill();
+	mgraphics.rectangle(0, mixY, sz[0], sz[1] - mixY);
+	mgraphics.fill();
+	for (i = 0; i < cols.length; i++) drawColumn(i);
 	for (i = 0; i < bars.length; i++) drawGroupBar(bars[i]);
+	drawScrollBar();
 	if (!strips.length) {      // only the master column: say how to get strips, beside it
 		var hx = PAD + cols.length * STRIP_W, hw = sz[0] - hx;
 		textC("No channel strips found.", hx + hw / 2, sz[1] / 2 - 6, 11, C.text);
@@ -1607,14 +1694,32 @@ function hit(x, y) {
 	}
 	if (y < GRP_Y + HEAD_H) return { st: col.strips[0], tr: col.track, i: i, head: 1 };
 	if (y >= mixY) return hitCells(MIX_CELLS, col.strips[0], col.track, i, mixY, lx, y - mixY);
+	if (y < TOP_Y) return null;          // the meter band
+	y += scrollY;                        // the device area scrolls
 	for (var s = 0; s < col.strips.length; s++) {
 		var st = col.strips[s];
 		if (y < st.y || y >= st.y + st.h) continue;
 		if (y < st.y + DEV_H) return { st: st, tr: col.track, i: i, head: 1, dev: 1, edit: lx >= STRIP_W - 2 - WRENCH_W ? 1 : 0 };
 		if (folded[st.dev]) return null;
-		return hitCells(st.lay.cells, st, col.track, i, st.y, lx, y - st.y);
+		return hitCells(st.lay.cells, st, col.track, i, st.y - scrollY, lx, y - st.y);
 	}
 	return null;
+}
+
+// a click on the scroll bar: drag the thumb, or (in the trough) jump it there first
+function scrollClick(x, y) {
+	var b = scrollBar();
+	if (!b || x < b.x - 2 || x >= b.x + b.w + 2 || y < b.y || y >= b.y + b.h) return 0;
+	if (y < b.ty || y >= b.ty + b.th) scrollTo((y - b.y - b.th / 2) / (b.h - b.th) * scrollMax);
+	drag = { scroll: 1, y0: y, s0: scrollY, rate: scrollMax / Math.max(1, b.h - b.th) };
+	dirty = 1;
+	return 1;
+}
+
+// the mouse wheel (or trackpad) scrolls the device area
+function onwheel(x, y, dx, dy) {
+	if (scrollMax <= 0 || drag) return;
+	scrollTo(scrollY - dy * WHEEL_PX);
 }
 
 // the track whose MIX section is under (x, y), or null
@@ -1624,6 +1729,7 @@ function mixTrack(x, y) {
 }
 
 function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
+	if (scrollClick(x, y)) return;
 	// a click anywhere in a track's MIX section (a control or the space between) selects it
 	var mt = mixTrack(x, y);
 	if (mt) selectTrack(mt.id);
@@ -1656,6 +1762,7 @@ function onclick(x, y, but, cmd, shift, caps, opt, ctrl) {
 function ondrag(x, y, but, cmd, shift) {
 	if (!drag) return;
 	if (!but) { drag = null; dirty = 1; return; }
+	if (drag.scroll) { scrollTo(drag.s0 + (y - drag.y0) * drag.rate); return; }
 	var d = drag.horiz ? x - drag.x : drag.y - y;   // the pan slider moves sideways
 	drag.x = x;
 	drag.y = y;
