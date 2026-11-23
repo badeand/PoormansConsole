@@ -1,6 +1,6 @@
 ---
 name: close-milestone
-description: "Write release notes into a Gitea milestone from its issues, close it, and tag main with its name. Usage: /close-milestone <name>"
+description: "Write release notes into a Gitea milestone from its issues, update the user manual, close the milestone, tag main and publish a release with the dist zip. Usage: /close-milestone <name>"
 disable-model-invocation: true
 ---
 
@@ -54,7 +54,18 @@ One line per closed issue, grouped by label, in the order Features, Fixes, Other
 
 Write the full new description to `<scratchpad>/milestone-<name>.md`.
 
-## 4. Update and close
+## 4. Update the user manual
+
+The manual is [docs/manual/README.md](../../../docs/manual/README.md), written by hand for musicians using the devices in Live. The tag in step 6 must include this commit, so do this step before closing and tagging.
+
+1. **New functionality.** For each Features line, and each Fixes line that changes behaviour the manual describes, edit the section that covers it: add or correct the explanation, the Contents list, the intro's device list, and any Troubleshooting row the change makes stale. Write in the manual's existing voice and terms. A new wrapper gets its own `###` section under "The wrappers", like the others.
+2. **Summary of changes.** Keep a `## Changes` section as the manual's last section, after Troubleshooting and before the closing `---` note about pictures, and listed last in Contents. Add a `### <name>` subsection at its top (newest first) holding the notes' Features / Fixes / Other lists from step 3, as `####` headings, with the `(#<index>)` references dropped. If a `### <name>` subsection already exists, replace it.
+3. **Rebuild.** If a change alters what `docs/manual/*.png` shows, run `python3 scripts/build_manual.py`. Then always run `scripts/build_pdf.sh` so `dist/PoormansConsole-UserDocumentation.pdf` carries the new manual.
+4. **Commit.** Be on `main` with `origin/main` pulled; if on another branch, stop and ask. Commit the manual, its pictures and the PDF with the message `Manual for <name>`, and push to `origin main`.
+
+Done when every Features line is reflected in the manual (or you have told the user why one isn't), the `### <name>` changes subsection is in place, and `git rev-parse HEAD` equals `git rev-parse origin/main`.
+
+## 5. Update and close
 
 ```sh
 jq -n --rawfile d <scratchpad>/milestone-<name>.md '{description: $d}' > <scratchpad>/milestone-<name>.json
@@ -70,7 +81,7 @@ tea api 'repos/{owner}/{repo}/milestones/<id>' | jq '{state, description}'
 
 Done when it shows `state: "closed"` and the new description.
 
-## 5. Tag the release
+## 6. Tag the release
 
 Tag the tip of `main` on the server with the milestone name, using the notes as the tag message. Creating it through the API tags `origin/main` whatever branch is checked out locally.
 
@@ -89,6 +100,32 @@ git fetch --tags origin
 
 Done when `git rev-parse <name>^{commit}` equals `git rev-parse origin/main`.
 
-## 6. Hand back
+## 7. Publish the release
 
-Report that the milestone is closed, the tag name and the short hash it points at, and show the notes as written.
+Zip the contents of `dist/` (the `PoormansConsole/` device folder and the user documentation PDF), leaving out Finder litter:
+
+```sh
+rm -f <scratchpad>/PoormansConsole-<name>.zip
+(cd dist && zip -r -X <scratchpad>/PoormansConsole-<name>.zip . -x '.DS_Store' '*/.DS_Store')
+unzip -l <scratchpad>/PoormansConsole-<name>.zip
+```
+
+Check the listing holds every `.amxd` in `dist/PoormansConsole/` and the PDF.
+
+```sh
+tea api 'repos/{owner}/{repo}/releases/tags/<name>' | jq -r '.id // empty'
+```
+
+If that prints an id, a release already exists: say so and ask whether to replace its zip. Otherwise:
+
+```sh
+tea releases create --tag <name> --title <name> \
+  --note-file <scratchpad>/milestone-<name>.md \
+  --asset <scratchpad>/PoormansConsole-<name>.zip
+```
+
+Done when `tea api 'repos/{owner}/{repo}/releases/tags/<name>' | jq '{tag_name, assets: [.assets[].name]}'` shows the tag and `PoormansConsole-<name>.zip`.
+
+## 8. Hand back
+
+Report that the milestone is closed, the tag name and the short hash it points at, the release link, which manual sections you changed, and show the notes as written.
