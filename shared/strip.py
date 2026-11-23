@@ -42,10 +42,10 @@ CAP = {
 # on dynamics controls the needle's colour marks what it does. cs_knob.js draws the ring from
 # the dial's dialcolor and the needle from its needlecolor.
 RIM = rgba("#202224")                      # no ring: the default dark rim
-RING = {"input": rgba("#e07b22"), "output": rgba("#2c6cd0"), "mix": rgba("#2fa84c")}
+RING = {"input": rgba("#b35f14"), "output": rgba("#1f4f9e"), "mix": rgba("#227a37")}
 NEEDLE_DEFAULT = rgba("#f7f7f2")
-NEEDLE = {"threshold": rgba("#e8402c"), "ratio": rgba("#6cc4f0"), "attack": rgba("#7cc84a"),
-          "release": rgba("#f0e040")}
+NEEDLE = {"threshold": rgba("#b8301f"), "ratio": rgba("#3d93bf"), "attack": rgba("#5a9a30"),
+          "release": rgba("#c4b42a")}
 LED = {"red": rgba("#e0362c"), "green": rgba("#35c25a"), "amber": rgba("#e8a81e"),
        "white": rgba("#f0eee6")}
 UNIT = {"int": 0, "float": 1, "time": 2, "hz": 3, "db": 4, "pct": 5, "custom": 9}

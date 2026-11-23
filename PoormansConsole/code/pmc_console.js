@@ -103,9 +103,9 @@ var CAP = {
 };
 // docs/knob-style-guide.md: a ring round the cap marks an input, output or mix knob; on
 // dynamics controls the needle's colour says what the knob does
-var RING = { input: hex("#e07b22"), output: hex("#2c6cd0"), mix: hex("#2fa84c") };
+var RING = { input: hex("#b35f14"), output: hex("#1f4f9e"), mix: hex("#227a37") };
 var RIM = [0.12, 0.12, 0.13, 1];
-var NEEDLE = { threshold: hex("#e8402c"), ratio: hex("#6cc4f0"), attack: hex("#7cc84a"), release: hex("#f0e040") };
+var NEEDLE = { threshold: hex("#b8301f"), ratio: hex("#3d93bf"), attack: hex("#5a9a30"), release: hex("#c4b42a") };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
 // Every Live device, native or Max for Live, has this parameter (its on/off switch). It's

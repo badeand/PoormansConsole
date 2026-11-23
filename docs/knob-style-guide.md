@@ -75,9 +75,9 @@ A knob that sets the level going in, the level coming out, or the dry/wet balanc
 
 | Ring | Hex | Controls |
 |---|---|---|
-| Orange | `#e07b22` | Input level: `INPUT`, `IN`, `IN dB`, input trim, mic/preamp gain |
-| Blue | `#2c6cd0` | Output level: `OUTPUT`, `OUT`, `OUT dB`, makeup gain |
-| Green | `#2fa84c` | Dry/wet: `MIX` |
+| Orange | `#b35f14` | Input level: `INPUT`, `IN`, `IN dB`, input trim, mic/preamp gain |
+| Blue | `#1f4f9e` | Output level: `OUTPUT`, `OUT`, `OUT dB`, makeup gain |
+| Green | `#227a37` | Dry/wet: `MIX` |
 
 Every other knob keeps the default dark rim. Some examples:
 
@@ -100,10 +100,10 @@ On a compressor or gate, the needle (the indicator line on the knob) shows what 
 
 | Needle | Hex | Controls |
 |---|---|---|
-| Red | `#e8402c` | How much compression or gating: threshold, gate threshold, peak reduction (FG2A `PEAK RED`), and an input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) |
-| Light blue | `#6cc4f0` | How strong the effect is: ratio, range, knee |
-| Green | `#7cc84a` | How fast it starts: attack |
-| Yellow | `#f0e040` | How it lets go: release, hold |
+| Red | `#b8301f` | How much compression or gating: threshold, gate threshold, peak reduction (FG2A `PEAK RED`), and an input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) |
+| Light blue | `#3d93bf` | How strong the effect is: ratio, range, knee |
+| Green | `#5a9a30` | How fast it starts: attack |
+| Yellow | `#c4b42a` | How it lets go: release, hold |
 
 Every other knob, including makeup, mix, output and sidechain filters, keeps the default needle: light on dark caps, and dark on light caps on the remote. Use these colours only on dynamics controls, so a red needle always means threshold.
 
