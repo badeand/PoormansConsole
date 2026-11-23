@@ -42,10 +42,12 @@ Keep `--no-track`: without it the new branch tracks `origin/main`, and a later p
 
 Call the Skill tool with "diagnosing-bugs" for a bug, or "tdd" where a test seam exists. Done when the wrong behaviour from step 1 is gone, shown by a test, a script, or a run of the device, not by reading the diff.
 
-The devices are generated. Edit the sources: the generators and templates (`wrappers/*/other/*.py`, `wrappers/*/other/*_template.js`, `PoormansConsole/other/*`), `PoormansConsole/profiles/*.json`, the shared strip builder `shared/strip.py`, and the hand-written `wrappers/*/code/cs_knob.js`, `cs_grmeter.js` and `cs_needlemeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `wrappers/SSL4KGE/code/ssl_map.js`, `wrappers/FGStress/code/fgstress_map.js`, `wrappers/FG2A/code/fg2a_map.js`, `wrappers/FG401/code/fg401_map.js`, `wrappers/VTC/code/vtc_map.js`, `wrappers/FG116/code/fg116_map.js`, `wrappers/SSLBC2/code/sslbc2_map.js`, `wrappers/FGDyn/code/fgdyn_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strips come first when they changed, because the console reads them:
+The devices are generated. Edit the sources: the generators and templates (`wrappers/*/other/*.py`, `wrappers/*/other/*_template.js`, `PoormansConsole/other/*`), `PoormansConsole/profiles/*.json`, the shared strip builder `shared/strip.py`, and the hand-written `wrappers/*/code/cs_knob.js`, `cs_grmeter.js` and `cs_needlemeter.js`. Never edit the generated outputs (`*.amxd`, `patchers/*.maxpat`, `wrappers/SSL4KGE/code/ssl_map.js`, `wrappers/SSL4KB/code/ssl4kb_map.js`, `wrappers/SSLCS2/code/sslcs2_map.js`, `wrappers/FGStress/code/fgstress_map.js`, `wrappers/FG2A/code/fg2a_map.js`, `wrappers/FG401/code/fg401_map.js`, `wrappers/VTC/code/vtc_map.js`, `wrappers/FG116/code/fg116_map.js`, `wrappers/SSLBC2/code/sslbc2_map.js`, `wrappers/FGDyn/code/fgdyn_map.js`, `PoormansConsole/code/pmc_console.js`). Rebuild after every change. The strips come first when they changed, because the console reads them:
 
 ```sh
 python3 wrappers/SSL4KGE/other/build_device.py
+python3 wrappers/SSL4KB/other/build_device.py
+python3 wrappers/SSLCS2/other/build_device.py
 python3 wrappers/FGStress/other/build_device.py
 python3 wrappers/FG2A/other/build_device.py
 python3 wrappers/FG401/other/build_device.py

@@ -45,6 +45,8 @@ Live Set.
 | Wrapper | Plug-in |
 |---|---|
 | SSL4KGE | SSL 4K G and SSL 4K E channel strips (Solid State Logic) |
+| SSL4KB | SSL 4K B channel strip (Solid State Logic) |
+| SSLCS2 | SSL Native Channel Strip 2 (Solid State Logic) |
 | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) |
 | FGStress | VM FG-Stress compressor (Slate Digital) |
 | FG2A | VM FG-2A optical leveler (Slate Digital) |

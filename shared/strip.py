@@ -84,7 +84,7 @@ def raw_table(params, index, scale=1.0, inf=None):
     for v, s in params[index]["display"]:
         s = s.strip()
         m = NUM.match(s)
-        if s in ("∞", "inf") and inf is not None:
+        if s.lower() in ("∞", "inf") and inf is not None:
             pts.append((v, float(inf)))
         elif m:
             num = m.group(1)

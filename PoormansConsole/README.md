@@ -98,7 +98,7 @@ strips, the remote keeps the last one.
 - Every built device, this one and the strips, is written to `dist/PoormansConsole/` at the
   repo root. Add that folder to Live's browser (**Places → Add Folder…**).
 - Strips must be built with the PoormansConsole link (current `SSL4KGE.amxd`,
-  `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` or `FGDyn.amxd`). Older
+  `SSL4KB.amxd`, `SSLCS2.amxd`, `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` or `FGDyn.amxd`). Older
   strip builds still appear and can be edited from the console, but they don't send GR
   and can't open their editor from it.
 - This device only works inside Live. The Live API isn't available in standalone Max.
@@ -152,6 +152,8 @@ native device's title bar to select it and show it in Device View.
 ## Rebuilding
 ```
 python3 wrappers/SSL4KGE/other/build_device.py       # first, if a strip changed (profile source)
+python3 wrappers/SSL4KB/other/build_device.py
+python3 wrappers/SSLCS2/other/build_device.py
 python3 wrappers/FGStress/other/build_device.py
 python3 wrappers/FG2A/other/build_device.py
 python3 wrappers/FG401/other/build_device.py

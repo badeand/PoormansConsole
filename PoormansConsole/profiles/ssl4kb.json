@@ -1,0 +1,44 @@
+{
+ "id": "ssl4kb",
+ "label": "SSL 4K B",
+ "match": ["Comp Ratio Step", "Input Trim", "Mic Gain"],
+ "source": "../wrappers/SSL4KB/patchers/SSL4KB.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#1b1c1f", "section": "#24262a", "border": "#3a3d42",
+            "text": "#e8e6df", "dim": "#a9a8a2", "tick": "#e0e0db"},
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"},
+    {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}],
+   [{"knob": "Input Trim", "label": "INPUT", "cap": "grey", "ring": "input"},
+    {"knob": "Mic Gain", "label": "MIC", "cap": "red", "ring": "input"}],
+   [{"knob": "HPF", "label": "HPF", "cap": "grey"},
+    {"knob": "LPF", "label": "LPF", "cap": "grey"}],
+   [{"button": "Polarity", "label": "Ø", "led": "amber"},
+    {"button": "Filters In", "label": "FLT IN", "led": "green"}]
+  ]},
+  {"name": "EQ", "enable": "EQ In", "rows": [
+   [{"knob": "HF Gain", "label": "HF", "cap": "navy"},
+    {"knob": "HF Freq", "label": "kHz", "cap": "grey"}],
+   [{"knob": "HMF Gain", "label": "HMF", "cap": "navy"},
+    {"knob": "HMF Freq", "label": "kHz", "cap": "grey"}],
+   [{"knob": "LMF Gain", "label": "LMF", "cap": "navy"},
+    {"knob": "LMF Freq", "label": "kHz", "cap": "grey"}],
+   [{"knob": "LF Gain", "label": "LF", "cap": "navy"},
+    {"knob": "LF Freq", "label": "Hz", "cap": "grey"}],
+   [{"button": "EQ In", "label": "EQ IN", "led": "green"}]
+  ]},
+  {"name": "COMP", "enable": "Dynamics In", "rows": [
+   [{"knob": "Comp Ratio Step", "label": "RATIO", "cap": "grey", "needle": "ratio"},
+    {"knob": "Comp Threshold", "label": "THRESH", "cap": "grey", "needle": "threshold"}],
+   [{"knob": "Comp Release Step", "label": "RELEASE", "cap": "grey", "needle": "release"},
+    {"knob": "Comp Mix", "label": "MIX", "cap": "grey", "ring": "mix"}],
+   [{"button": "Dynamics In", "label": "DYN IN", "led": "red"},
+    {"button": "Auto Makeup", "label": "AUTO", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output Trim", "label": "OUTPUT", "cap": "grey", "ring": "output"}]
+  ]}
+ ]
+}

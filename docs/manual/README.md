@@ -6,7 +6,7 @@ window. It has two parts:
 - **PoormansConsole**: a Max for Live device for the Master track. It opens the console
   window and a [Mira](https://cycling74.com/products/mira) remote for the iPad.
 - **The wrappers**: Max for Live devices that host a licensed VST3 plug-in (SSL 4K G or E,
-  SSL Native Bus Compressor 2, VM FG-Stress, VM FG-2A, VM FG-401, VM FG-116, VM FG-Dynamics,
+  SSL 4K B, SSL Native Channel Strip 2, SSL Native Bus Compressor 2, VM FG-Stress, VM FG-2A, VM FG-401, VM FG-116, VM FG-Dynamics,
   the Virtual Tube Collection) behind a Live panel, with the plug-in's own gain-reduction
   meter. Live's own Compressor, Glue Compressor, EQ Eight, Channel EQ, Utility, Echo,
   Delay, Reverb and Saturator also appear in the console, with no wrapper needed.
@@ -53,6 +53,8 @@ also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
   | VTC | VM New York, VM London and VM Hollywood (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM New York.vst3`, `VM London.vst3`, `VM Hollywood.vst3` |
   | FG116 | VM FG-116 Vintage and VM FG-116 Modern (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-116 Vintage.vst3`, `VM FG-116 Modern.vst3` |
+  | SSL4KB | SSL 4K B (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL 4K B.vst3` |
+  | SSLCS2 | SSL Native Channel Strip 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Channel Strip 2.vst3` |
   | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL Native Bus Compressor 2.vst3` |
   | FGDyn | VM FG-Dynamics (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Dynamics.vst3` |
 
@@ -73,7 +75,7 @@ there's nothing else to install.
 
 ## Quick start
 
-1. Drag **SSL4KGE**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116**, **SSLBC2** or **FGDyn** from the PoormansConsole folder in Live's
+1. Drag **SSL4KGE**, **SSL4KB**, **SSLCS2**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116**, **SSLBC2** or **FGDyn** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -254,6 +256,25 @@ moment while the new plug-in loads, and an open plug-in editor closes. On the 4K
 gains stop at ±15 dB, and E/G-TYPE is off: set the 4K E's EQ colour (brown, black or orange)
 in its editor.
 [Every control and its console column →](../devices/ssl4kge/README.md)
+
+### SSL4KB: SSL 4K B channel strip
+
+The SSL 4K B on the same layout: input and mic gain (+20 to +70 dB), polarity and PRE,
+high- and low-pass filters, a four-band EQ (±15 dB, blue gain knobs as on the plug-in),
+DYN PRE, the compressor and gate/expander, and output with the analogue VCA switch. As on
+the plug-in, the compressor ratio (out, 2, 4, 10:1, ds), its release (ds to 1.6 s, auto)
+and the gate release step between positions. The GR meter's bottom light shows DYN IN.
+In the editor: width, pan, fader, make-up offset and sidechain routing.
+[Every control and its console column →](../devices/ssl4kb/README.md)
+
+### SSLCS2: SSL Native Channel Strip 2
+
+SSL's Native Channel Strip 2 on the same layout: input trim and polarity (it has no mic
+preamp), high-pass up to 500 Hz and low-pass from 3 kHz, a four-band EQ with G/E type,
+DYN PRE, the compressor with fast attack, peak detection and auto make-up, the gate/expander
+with hold and fast attack, and output. The GR meter's bottom light shows DYN IN. In the
+editor: width, pan, fader, make-up offset and sidechain routing.
+[Every control and its console column →](../devices/sslcs2/README.md)
 
 ### FGStress: VM FG-Stress compressor
 

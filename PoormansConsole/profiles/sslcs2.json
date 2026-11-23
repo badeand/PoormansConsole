@@ -1,0 +1,44 @@
+{
+ "id": "sslcs2",
+ "label": "SSL CS 2",
+ "match": ["Comp Peak", "Gate Hold"],
+ "source": "../wrappers/SSLCS2/patchers/SSLCS2.maxpat",
+ "meter": "gr",
+ "colors": {"bg": "#4f4e52", "section": "#5a595d", "border": "#737277",
+            "text": "#f0eee8", "dim": "#d0cec8", "tick": "#e0e0db"},
+ "sections": [
+  {"name": "INPUT", "rows": [
+   [{"button": "Device On", "label": "ON", "led": "red"}],
+   [{"knob": "Input Trim", "label": "INPUT", "cap": "black", "ring": "input"}],
+   [{"knob": "HPF", "label": "HPF", "cap": "white"},
+    {"knob": "LPF", "label": "LPF", "cap": "white"}],
+   [{"button": "Polarity", "label": "Ø", "led": "amber"},
+    {"button": "Filters In", "label": "FLT IN", "led": "green"}]
+  ]},
+  {"name": "EQ", "enable": "EQ In", "rows": [
+   [{"knob": "HF Gain", "label": "HF", "cap": "red"},
+    {"knob": "HF Freq", "label": "kHz", "cap": "red"}],
+   [{"knob": "HMF Gain", "label": "HMF", "cap": "green"},
+    {"knob": "HMF Freq", "label": "kHz", "cap": "green"}],
+   [{"knob": "LMF Gain", "label": "LMF", "cap": "blue"},
+    {"knob": "LMF Freq", "label": "kHz", "cap": "blue"}],
+   [{"knob": "LF Gain", "label": "LF", "cap": "black"},
+    {"knob": "LF Freq", "label": "Hz", "cap": "black"}],
+   [{"button": "EQ In", "label": "EQ IN", "led": "green"},
+    {"button": "EQ Type", "label": "E-TYPE", "off": "G-TYPE", "led": "white"}]
+  ]},
+  {"name": "COMP", "enable": "Dynamics In", "rows": [
+   [{"knob": "Comp Ratio", "label": "RATIO", "cap": "white", "needle": "ratio"},
+    {"knob": "Comp Threshold", "label": "THRESH", "cap": "white", "needle": "threshold"}],
+   [{"knob": "Comp Release", "label": "RELEASE", "cap": "white", "needle": "release"},
+    {"knob": "Comp Mix", "label": "MIX", "cap": "white", "ring": "mix"}],
+   [{"button": "Dynamics In", "label": "DYN IN", "led": "red"},
+    {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}],
+   [{"button": "Comp Peak", "label": "PEAK", "led": "amber"}],
+   [{"meter": "gr", "label": "GR"}]
+  ]},
+  {"name": "OUTPUT", "rows": [
+   [{"knob": "Output Trim", "label": "OUTPUT", "cap": "black", "ring": "output"}]
+  ]}
+ ]
+}

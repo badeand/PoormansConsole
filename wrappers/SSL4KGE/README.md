@@ -88,7 +88,7 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/SSL4KGE.amxd,
 ```
 Edit `other/ssl_map_template.js`, not `code/ssl_map.js`. The generic strip builder
 (tapers, control factories, host wiring, `.amxd` writing) is `../../shared/strip.py`, shared
-with `FGStress`, `FG2A`, `FG401`, `VTC`, `FG116`, `SSLBC2` and `FGDyn`. `code/cs_knob.js` and
+with `SSL4KB`, `SSLCS2`, `FGStress`, `FG2A`, `FG401`, `VTC`, `FG116`, `SSLBC2` and `FGDyn`. `code/cs_knob.js` and
 `code/cs_grmeter.js` come from `~/dev/ClassicStrip/code`. The meter only gained a
 `label` message.
 
