@@ -20,7 +20,7 @@ import json, sys
 sys.path.insert(0, "scripts")
 import build_catalogue as cat
 prs = {d["profile"]["id"]: d["profile"] for d in cat.load_devices()}
-print(json.dumps({k: cat.fake_device(prs[k]) for k in ("ssl4kg", "fg2a", "live_compressor")}))
+print(json.dumps({k: cat.fake_device(prs[k]) for k in ("ssl4kge", "fg2a", "live_compressor")}))
 `], { cwd: REPO, encoding: "utf8" }));
 
 function track(name, devs) {
@@ -31,7 +31,7 @@ function track(name, devs) {
 function run(winH) {
 	const r = runConsole({
 		console_js: CONSOLE_JS,
-		tracks: [track("Vox", ["ssl4kg", "fg2a", "live_compressor"]), track("Bass", ["fg2a"])],
+		tracks: [track("Vox", ["ssl4kge", "fg2a", "live_compressor"]), track("Bass", ["fg2a"])],
 		returns: [{ name: "Rev", devices: [] }, { name: "Dly", devices: [] }]
 	});
 	const get = expr => vm.runInContext(expr, r.ctx);

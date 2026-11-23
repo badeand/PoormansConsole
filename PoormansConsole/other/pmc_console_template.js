@@ -142,7 +142,7 @@ function prepareProfile(pr) {
 		}
 	}
 	// GR meter rows go to the top of the device, in a headerless panel under the title bar.
-	// Each keeps its own section as cell.sec, so a section switch (SSL4KG's DYN IN) still dims it.
+	// Each keeps its own section as cell.sec, so a section switch (SSL4KGE's DYN IN) still dims it.
 	for (s = 0; s < pr.sections.length; s++) {
 		var rows = pr.sections[s].rows;
 		for (r = rows.length - 1; r >= 0; r--)
@@ -1657,7 +1657,7 @@ function paint() {
 	mgraphics.fill();
 	if (!cols.length) {
 		textC(scanned ? "No channel strips found." : "Waiting for Live...", sz[0] / 2, sz[1] / 2 - 6, 11, C.text);
-		if (scanned) textC("Add a supported device (SSL4KG, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
+		if (scanned) textC("Add a supported device (SSL4KGE, Compressor, EQ Eight...) to a track.", sz[0] / 2, sz[1] / 2 + 10, 9, C.dim, false);
 		return;
 	}
 	// the device blocks scroll; the headers and meters above them and MIX below cover the
@@ -1677,7 +1677,7 @@ function paint() {
 	if (!strips.length) {      // only the master column: say how to get strips, beside it
 		var hx = PAD + cols.length * STRIP_W, hw = sz[0] - hx;
 		textC("No channel strips found.", hx + hw / 2, sz[1] / 2 - 6, 11, C.text);
-		textC(fitText("Add SSL4KG, Compressor, EQ Eight...", hw - 8, 9), hx + hw / 2, sz[1] / 2 + 10, 9, C.dim, false);
+		textC(fitText("Add SSL4KGE, Compressor, EQ Eight...", hw - 8, 9), hx + hw / 2, sz[1] / 2 + 10, 9, C.dim, false);
 	}
 	drawPopup();
 }

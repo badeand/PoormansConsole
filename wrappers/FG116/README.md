@@ -86,7 +86,7 @@ python3 ../../PoormansConsole/other/build_console.py
 ```
 Edit `other/fg116_map_template.js`, not `code/fg116_map.js`. The build checks the parameter
 indices against the dump's titles and fails if an update moved them. `code/cs_knob.js` and
-`code/cs_grmeter.js` are copies of `SSL4KG`'s.
+`code/cs_grmeter.js` are copies of `SSL4KGE`'s.
 
 To test in standalone Max, open `patchers/FG116_test.maxpat` with `dist/PoormansConsole` in
 Max's search path. It hosts the device in `amxd~`, because `plugin~`/`plugout~` are silent

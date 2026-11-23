@@ -97,7 +97,7 @@ strips, the remote keeps the last one.
 - Live 12 with Max for Live.
 - Every built device, this one and the strips, is written to `dist/PoormansConsole/` at the
   repo root. Add that folder to Live's browser (**Places → Add Folder…**).
-- Strips must be built with the PoormansConsole link (current `SSL4KG.amxd`,
+- Strips must be built with the PoormansConsole link (current `SSL4KGE.amxd`,
   `FGStress.amxd`, `FG2A.amxd`, `FG401.amxd`, `VTC.amxd`, `FG116.amxd`, `SSLBC2.amxd` or `FGDyn.amxd`). Older
   strip builds still appear and can be edited from the console, but they don't send GR
   and can't open their editor from it.
@@ -123,7 +123,7 @@ Caps: red, green, blue, black, brown, grey, white, gate, orange, navy, lightblue
 
 To make a new device send meters, send `<its Live device id> <value>` to the global
 `pmc_meter` receive. To let it open its editor, handle `editor <id>` from `[r pmc_cmd]`.
-See `init`, `msg_float` and `editor` in `wrappers/SSL4KG/other/ssl_map_template.js`.
+See `init`, `msg_float` and `editor` in `wrappers/SSL4KGE/other/ssl_map_template.js`.
 
 ## Native Live devices
 Live's own devices get a column too, each with the track's meter and MIX section:
@@ -151,7 +151,7 @@ native device's title bar to select it and show it in Device View.
 
 ## Rebuilding
 ```
-python3 wrappers/SSL4KG/other/build_device.py       # first, if a strip changed (profile source)
+python3 wrappers/SSL4KGE/other/build_device.py       # first, if a strip changed (profile source)
 python3 wrappers/FGStress/other/build_device.py
 python3 wrappers/FG2A/other/build_device.py
 python3 wrappers/FG401/other/build_device.py

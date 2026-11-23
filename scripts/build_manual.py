@@ -28,7 +28,7 @@ CONSOLE_MAXPAT = os.path.join(cat.CONSOLE_DIR, "patchers", "PoormansConsole.maxp
 # console stacks them. The return tracks follow the tracks, then the master track, as in
 # Live's mixer.
 SESSION = [
-    ("Lead Vox", 0xFF94A6, [("ssl4kg", False), ("fg2a", False)], (0.55, 0.4)),
+    ("Lead Vox", 0xFF94A6, [("ssl4kge", False), ("fg2a", False)], (0.55, 0.4)),
     ("Bass", 0xFFA529, [("live_channeleq", False), ("live_compressor", False)], (0, 0)),
     ("Drum Bus", 0x5480E4, [("fgstress", False), ("live_saturator", False)], (0.3, 0)),
     ("Keys", 0x25FFA8, [("live_eq8", True), ("live_echo", False)], (0.45, 0.25)),

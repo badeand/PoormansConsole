@@ -1,5 +1,5 @@
 # Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
-name: SSL4KG
+name: SSL4KGE
 type: wrapper
 summary: The SSL 4K G and 4K E channel strips in one switchable Live panel, with the plug-in's own GR meter.
 category: Channel strip

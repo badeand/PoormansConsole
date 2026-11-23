@@ -1,16 +1,16 @@
 # Building a VST3 wrapper
 
-This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new wrapper goes in `wrappers/<Name>/`. `wrappers/SSL4KG/` is the first wrapper, and it's the reference for every piece below. Read its README before you start.
+This file covers the VST3 branch of [`wrap-device`](SKILL.md). The new wrapper goes in `wrappers/<Name>/`. `wrappers/SSL4KGE/` is the first wrapper, and it's the reference for every piece below. Read its README before you start.
 
 When one wrapper hosts several plug-ins behind a model selector, read [MULTI-PLUGIN.md](MULTI-PLUGIN.md) first: it names the reference wrappers and what changes in each step below.
 
 ## 0. Copy or extract
 
-`wrappers/SSL4KG/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL wrapper still has its own copy of that code.
+`wrappers/SSL4KGE/other/build_device.py` mixes code that works for any plug-in (taper extraction with `raw_table`, `simplify` and `fit_exponent`, the `ssl_dial`/`ssl_button` control factories, the PoormansConsole link, and `.amxd` writing) with the SSL panel layout. The console's build already uses `shared/m4l.py` to write its `.amxd`, but the SSL wrapper still has its own copy of that code.
 
 Ask the user which route to take:
 
-- **Extract first (recommended).** This is the second wrapper, so the generic parts can move into `shared/`, and both wrappers would build on them. The extraction is done when rebuilding `SSL4KG` produces an identical `code/ssl_map.js` and `patchers/SSL4KG.maxpat` (`git diff` is clean). The `.amxd` embeds timestamps, so it will differ.
+- **Extract first (recommended).** This is the second wrapper, so the generic parts can move into `shared/`, and both wrappers would build on them. The extraction is done when rebuilding `SSL4KGE` produces an identical `code/ssl_map.js` and `patchers/SSL4KGE.maxpat` (`git diff` is clean). The `.amxd` embeds timestamps, so it will differ.
 - **Copy and adapt.** This is quicker, but it duplicates about 300 lines that will drift apart.
 
 ## 1. Check that the plug-in can be hosted
@@ -37,7 +37,7 @@ A dial whose range runs high to low (min > max) can't be a `live.dial`. Make it 
 
 ## 3. Create the wrapper
 
-Start from `wrappers/SSL4KG/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KG` becomes `<Name>`).
+Start from `wrappers/SSL4KGE/`, with names changed to the new device's (`ssl` becomes `<id>`, `SSL4KGE` becomes `<Name>`).
 
 Change these for the new plug-in:
 - In `other/build_device.py`: `PLUGIN_NAME`, the params JSON, the panel code, the `sslhost` and `sslstate` varnames, the `pattr` longname `SSL State` (keep `parameter_invisible`), the patcher `description`, and the output file names.
@@ -61,6 +61,6 @@ The build is done when it writes `dist/PoormansConsole/<Name>.amxd` (`shared/str
 
 ## 5. README
 
-Write `wrappers/<Name>/README.md` on the model of `wrappers/SSL4KG/README.md`: the signal-flow sketch, requirements (plug-in licensed; `vst3host~.mxo` is embedded by `shared/strip.py`), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
+Write `wrappers/<Name>/README.md` on the model of `wrappers/SSL4KGE/README.md`: the signal-flow sketch, requirements (plug-in licensed; `vst3host~.mxo` is embedded by `shared/strip.py`), a table of panel controls and the parameter index each one sets, how to rebuild, the result of the GR check, latency, and notes.
 
 Then go back to step 3 of [`SKILL.md`](SKILL.md).

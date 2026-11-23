@@ -5,7 +5,7 @@ description: Wrap a new device so PoormansConsole and its Mira remote show it, e
 
 A device is **wrapped** when PoormansConsole recognises it through a **profile** (`PoormansConsole/profiles/<id>.json`) and shows it as a column and on the Mira remote. There are two branches:
 
-- **VST3 plug-in**: first build a **wrapper**, a Max for Live device that hosts the plug-in in `vst3host~` behind its own panel (`wrappers/SSL4KG/` is the reference). Then write its profile.
+- **VST3 plug-in**: first build a **wrapper**, a Max for Live device that hosts the plug-in in `vst3host~` behind its own panel (`wrappers/SSL4KGE/` is the reference). Then write its profile.
 - **Native Live device** (Compressor, Echo, …): write a native profile. No wrapper is needed.
 
 Every built `.amxd`, the console and each wrapper, goes in `dist/PoormansConsole/`, the one folder the user adds to Live. Write it there with `m4l.write_amxd(m4l.dist_path(<name>), …)` (`shared/m4l.py`), never next to the sources.
@@ -48,7 +48,7 @@ Done when it prints `profiles:` with the new id in the list. Each failure names 
 
 ## 5. Update the docs
 
-- `PoormansConsole/README.md`: add a native device as a row in the "Native Live devices" table. For a wrapper, add it to "Requirements" next to `SSL4KG.amxd` and to the rebuild commands.
+- `PoormansConsole/README.md`: add a native device as a row in the "Native Live devices" table. For a wrapper, add it to "Requirements" next to `SSL4KGE.amxd` and to the rebuild commands.
 - For a wrapper, write its own README (VST3-WRAPPER.md step 5).
 - Device catalogue: run `python3 scripts/build_catalogue.py`. For a new profile it writes a starter `docs/devices/<profile id>/device.yaml` and stops. Fill in every `TODO` (the other devices' `device.yaml` files are examples), then run it again. Done when it prints the new device count and `docs/devices/<profile id>/` has `README.md` and `console.png` (and `live.png` for a wrapper). Look at the pictures: a wrapper's `live.png` should match its panel in Live.
 

@@ -531,7 +531,7 @@ EMBED = [("pmc_console.js", "TEXT"), (LOGO_PNG, "PNG ")]
 main = {"patcher": patcher_dict(
     P, [80, 80, 1200, 800], openrect=[0.0, 0.0, float(DEVICE_W), float(DEVICE_H)],
     devicewidth=float(DEVICE_W), toolbarvisible=1,
-    description="Console window for all channel strips in the Live Set (SSL4KG, ...)",
+    description="Console window for all channel strips in the Live Set (SSL4KGE, ...)",
     dependency_cache=[{"name": n, "bootpath": ".", "type": t, "implicit": 1} for n, t in EMBED],
     autosave=0)}
 

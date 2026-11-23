@@ -3,7 +3,7 @@
 A Max for Live audio effect that hosts the licensed **VM FG-Dynamics** VST3 (Slate Digital's
 4K-style channel compressor and gate/expander) inside the `vst3host~` external. Its panel is
 in the ClassicStrip style, with the same knob painter and LED gain-reduction meter as
-`SSL4KG`, on the plug-in's near-black faceplate colour. The **GR meter shows the gain
+`SSL4KGE`, on the plug-in's near-black faceplate colour. The **GR meter shows the gain
 reduction the plug-in itself reports** through the PreSonus `IGainReductionInfo` extension.
 
 ```
@@ -19,7 +19,7 @@ The strip also appears in **PoormansConsole** (`../PoormansConsole`). The consol
 the strip through the Live API by its parameter names, so **don't rename parameter
 longnames** without updating `../PoormansConsole/profiles/fgdyn.json`. The console build
 fails if they don't match. The profile matches on `Comp Knee` and `Expander`, which no
-other strip has (`SSL4KG` shares several `Comp …`/`Gate …` names, but not these). The
+other strip has (`SSL4KGE` shares several `Comp …`/`Gate …` names, but not these). The
 profile also holds the strip's colours (`colors`).
 
 ## Requirements
@@ -49,7 +49,7 @@ made in the editor to panel parameters move the panel knobs.
 `fgdyn_map.js` maps each continuous parameter with a piecewise-linear taper taken from its
 display strings in `other/fgdyn_params.json`. Comp Threshold runs from +4 dB (left) to
 −26 dB (right) as on the plug-in. A `live.dial` can't have min > max, so it is an enum of
-61 steps of 0.5 dB, and the map script converts index ↔ dB (as `SSL4KG` does). The
+61 steps of 0.5 dB, and the map script converts index ↔ dB (as `SSL4KGE` does). The
 switches are on/off. The bottom LED of the GR meter (**IN**) is lit unless the plug-in is
 bypassed in its editor.
 
@@ -61,7 +61,7 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/FGDyn.amxd, c
 Edit `other/fgdyn_map_template.js`, not `code/fgdyn_map.js`. The build checks the
 parameter indices against the dump's titles and fails if an update moved them. The generic
 strip builder is `../../shared/strip.py`. `code/cs_knob.js` and `code/cs_grmeter.js` are
-copies of `SSL4KG`'s.
+copies of `SSL4KGE`'s.
 
 To test in standalone Max, open `patchers/FGDyn_test.maxpat` with `dist/PoormansConsole`
 in Max's search path. It hosts the device in `amxd~`, because `plugin~`/`plugout~` are

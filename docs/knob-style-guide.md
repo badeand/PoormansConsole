@@ -24,7 +24,7 @@ Keep a device to a few caps. Colour marks what a knob belongs to (a band, a sect
 | `lightblue` | `#5fa8dc` | dark | EQ Eight band 5 |
 | `blue` | `#2c5fb0` | light | EQ low-mid band (LMF) |
 | `navy` | `#00558a` | light | Plug-ins with navy knobs (SSLBC2) |
-| `gate` | `#3f7d4f` | light | Gate/expander section (SSL4KG) |
+| `gate` | `#3f7d4f` | light | Gate/expander section (SSL4KGE) |
 | `brown` | `#6b4a32` | light | Mix/output section on a device that colours it brown (FGDyn). EQ Eight band 2 |
 | `black` | `#1d1d1f` | light | EQ low band (LF). Plug-ins with black knobs |
 | `grey` | `#9a9c9e` | dark | Default: level, dynamics, time, mix, output |
@@ -50,7 +50,7 @@ Colour a band's knobs by where the band sits in the spectrum, highest band first
 | 1 (a single tone knob) | `grey` |
 | 2 | `red`, `black` |
 | 3 | `red`, `green`, `black` (Channel EQ) |
-| 4 | `red`, `green`, `blue`, `black` (SSL4KG: HF, HMF, LMF, LF) |
+| 4 | `red`, `green`, `blue`, `black` (SSL4KGE: HF, HMF, LMF, LF) |
 | 8 | `red`, `orange`, `green`, `lightblue`, `blue`, `grey`, `brown`, `black` (EQ Eight, band 8 down to band 1) |
 
 For 5–7 bands, keep `red` at the top and `black` at the bottom, and fill the middle in the EQ Eight order (`orange`, `green`, `lightblue`, `blue`, `grey`, `brown`), dropping colours from the end.
@@ -61,7 +61,7 @@ Filters are not bands: high-pass and low-pass knobs are `white`. A plug-in that 
 
 | Section | Cap |
 |---|---|
-| Input gain, mic/preamp gain | `orange` for gain that adds colour or drive (SSL4KG `MIC`), otherwise `grey`. Always with an orange ring (see below) |
+| Input gain, mic/preamp gain | `orange` for gain that adds colour or drive (SSL4KGE `MIC`), otherwise `grey`. Always with an orange ring (see below) |
 | Drive, saturation | `orange` (Saturator `DRIVE`) |
 | Compressor (threshold, ratio, attack, release, makeup) | `grey` |
 | Gate or expander | `gate` where it sits next to a compressor, `green` if the device's own panel uses green (FGDyn) |
@@ -116,7 +116,7 @@ For example, a dynamics section with grey caps:
 | `ATTACK` | `grey` | green |
 | `RELEASE` | `grey` | yellow |
 
-In a profile, set it on the knob item as `"needle": "threshold"` (red), `"ratio"` (light blue, also range and knee), `"attack"` (green) or `"release"` (yellow, also hold). `cs_knob.js` draws the needle from the dial's `needlecolor` on a dark cap and its `activeneedlecolor` on a light one, choosing when it paints, since a model switch (FG116, VTC) can recolour the caps. A wrapper knob the console doesn't show (SSL4KG's gate) gets its role in the wrapper's `build_device.py`.
+In a profile, set it on the knob item as `"needle": "threshold"` (red), `"ratio"` (light blue, also range and knee), `"attack"` (green) or `"release"` (yellow, also hold). `cs_knob.js` draws the needle from the dial's `needlecolor` on a dark cap and its `activeneedlecolor` on a light one, choosing when it paints, since a model switch (FG116, VTC) can recolour the caps. A wrapper knob the console doesn't show (SSL4KGE's gate) gets its role in the wrapper's `build_device.py`.
 
 ## Devices with one knob colour
 

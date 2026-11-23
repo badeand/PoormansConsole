@@ -1,4 +1,4 @@
-# SSL4KG: ClassicStrip panel for the real SSL 4K G and SSL 4K E
+# SSL4KGE: ClassicStrip panel for the real SSL 4K G and SSL 4K E
 
 A Max for Live audio effect that hosts the licensed **SSL 4K G** or **SSL 4K E** VST3 inside
 the `vst3host~` external, with a panel in the ClassicStrip style: same layout, knob painter
@@ -19,7 +19,7 @@ GR ─► ssl_map.js ─► [send pmc_meter] "<device id> <dB>"   ◄─ [r pmc_
 The strip also appears in **PoormansConsole** (`../PoormansConsole`), the console window
 for the Master track. The console finds the strip through the Live API by its parameter
 names, so **don't rename parameter longnames** without updating
-`../PoormansConsole/profiles/ssl4kg.json`. The console build fails if they don't match.
+`../PoormansConsole/profiles/ssl4kge.json`. The console build fails if they don't match.
 
 ## Requirements
 - To rebuild the device: `vst3host~.mxo`, built with `vst3host~/build.sh` at the repository
@@ -28,7 +28,7 @@ names, so **don't rename parameter longnames** without updating
   `SSL 4K E.vst3`). Only the selected one has to be present.
 
 ## Install
-Drag `SSL4KG.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`,
+Drag `SSL4KGE.amxd` from `dist/PoormansConsole/` onto an audio track. It is frozen with `cs_knob.js`,
 `cs_grmeter.js` and `ssl_map.js` embedded. `vst3host~.mxo` is
 embedded too, so it needn't be installed.
 
@@ -84,7 +84,7 @@ saved before the selector existed open on the 4K G.
 ## Rebuilding
 ```
 tools/build_dump.sh            # only after an SSL update: re-dumps other/ssl4kg_params.json and ssl4ke_params.json
-python3 other/build_device.py  # writes ../../dist/PoormansConsole/SSL4KG.amxd, code/ssl_map.js, patchers/*.maxpat
+python3 other/build_device.py  # writes ../../dist/PoormansConsole/SSL4KGE.amxd, code/ssl_map.js, patchers/*.maxpat
 ```
 Edit `other/ssl_map_template.js`, not `code/ssl_map.js`. The generic strip builder
 (tapers, control factories, host wiring, `.amxd` writing) is `../../shared/strip.py`, shared
@@ -92,7 +92,7 @@ with `FGStress`, `FG2A`, `FG401`, `VTC`, `FG116`, `SSLBC2` and `FGDyn`. `code/cs
 `code/cs_grmeter.js` come from `~/dev/ClassicStrip/code`. The meter only gained a
 `label` message.
 
-To test in standalone Max, open `patchers/SSL4KG_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device
+To test in standalone Max, open `patchers/SSL4KGE_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device
 in `amxd~`, because `plugin~`/`plugout~` are silent outside Live.
 
 ## Tools

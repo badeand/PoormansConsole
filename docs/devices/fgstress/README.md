@@ -4,7 +4,7 @@
 
 Slate Digital's Distressor-style VM FG-Stress compressor in a Live panel.
 
-A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's Distressor-style compressor, inside the vst3host~ external, with a console-style panel: the same knobs and LED gain-reduction meter as SSL4KG. The GR meter shows the gain reduction the plug-in itself reports.
+A Max for Live audio effect that hosts the licensed VM FG-Stress VST3, Slate Digital's Distressor-style compressor, inside the vst3host~ external, with a console-style panel: the same knobs and LED gain-reduction meter as SSL4KGE. The GR meter shows the gain reduction the plug-in itself reports.
 
 ## In Live
 

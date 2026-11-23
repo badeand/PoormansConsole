@@ -1,7 +1,7 @@
 // LED gain-reduction meter (jsui) — from ClassicStrip's cs_grmeter.js
-// inlet 0: gain reduction in dB (sign ignored). In SSL4KG this is the value the
+// inlet 0: gain reduction in dB (sign ignored). In SSL4KGE this is the value the
 //          SSL 4K G reports through PreSonus IGainReductionInfo (compressor + gate).
-// inlet 1: bottom LED state (0..1). SSL4KG feeds DYNAMICS IN here.
+// inlet 1: bottom LED state (0..1). SSL4KGE feeds DYNAMICS IN here.
 // messages: "label <text>" sets the bottom LED's caption (default "G").
 //           "ink <r> <g> <b>" sets the text colour (default light, for a dark panel).
 

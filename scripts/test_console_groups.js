@@ -19,7 +19,7 @@ import json, sys
 sys.path.insert(0, "scripts")
 import build_catalogue as cat
 prs = {d["profile"]["id"]: d["profile"] for d in cat.load_devices()}
-print(json.dumps({k: cat.fake_device(prs[k]) for k in ("ssl4kg", "fg2a", "live_compressor")}))
+print(json.dumps({k: cat.fake_device(prs[k]) for k in ("ssl4kge", "fg2a", "live_compressor")}))
 `], { cwd: REPO, encoding: "utf8" }));
 
 function track(name, devs, more) {
@@ -38,7 +38,7 @@ function run(tracks) {
 
 const tests = {
 	"no groups: no bars, the headers at the top"() {
-		const r = run([track("Vox", ["ssl4kg"]), track("Bass", ["fg2a"])]);
+		const r = run([track("Vox", ["ssl4kge"]), track("Bass", ["fg2a"])]);
 		assert.deepStrictEqual(r.cols(), ["Vox", "Bass", "Master"]);
 		assert.deepStrictEqual(r.bars(), []);
 		assert.strictEqual(r.get("GRP_Y"), 0);
@@ -46,7 +46,7 @@ const tests = {
 
 	"an open group: one bar over its tracks' columns, the group track without a strip has none"() {
 		const r = run([
-			track("Vox", ["ssl4kg"]),
+			track("Vox", ["ssl4kge"]),
 			track("Drums", [], { foldable: true }),
 			track("Kick", ["fg2a"], { group: "Drums" }),
 			track("Snare", ["live_compressor"], { group: "Drums" }),
@@ -60,7 +60,7 @@ const tests = {
 
 	"a group track with a strip has a column inside its own bar"() {
 		const r = run([
-			track("Drums", ["ssl4kg"], { foldable: true }),
+			track("Drums", ["ssl4kge"], { foldable: true }),
 			track("Kick", ["fg2a"], { group: "Drums" })
 		]);
 		assert.deepStrictEqual(r.cols(), ["Drums", "Kick", "Master"]);
@@ -95,8 +95,8 @@ const tests = {
 			track("Drums", [], { foldable: true, group: "Band" }),
 			track("Kick", ["fg2a"], { group: "Drums" }),
 			track("Snare", ["fg2a"], { group: "Drums" }),
-			track("Gtr", ["ssl4kg"], { group: "Band" }),
-			track("Vox", ["ssl4kg"])
+			track("Gtr", ["ssl4kge"], { group: "Band" }),
+			track("Vox", ["ssl4kge"])
 		]);
 		assert.deepStrictEqual(r.cols(), ["Kick", "Snare", "Gtr", "Vox", "Master"]);
 		assert.deepStrictEqual(r.bars(), [["Band", 0, 0, 2, 0], ["Drums", 1, 0, 1, 0]]);
@@ -108,7 +108,7 @@ const tests = {
 			track("Band", [], { foldable: true }),
 			track("Drums", [], { foldable: true, fold: true, group: "Band" }),
 			track("Kick", ["fg2a"], { group: "Drums" }),
-			track("Gtr", ["ssl4kg"], { group: "Band" })
+			track("Gtr", ["ssl4kge"], { group: "Band" })
 		]);
 		assert.deepStrictEqual(r.cols(), ["Drums", "Gtr", "Master"]);
 		assert.deepStrictEqual(r.bars(), [["Band", 0, 0, 1, 0], ["Drums", 1, 0, 0, 1]]);
@@ -117,7 +117,7 @@ const tests = {
 	"a folded outer group hides the groups inside it"() {
 		const r = run([
 			track("Band", [], { foldable: true, fold: true }),
-			track("Drums", ["ssl4kg"], { foldable: true, group: "Band" }),
+			track("Drums", ["ssl4kge"], { foldable: true, group: "Band" }),
 			track("Kick", ["fg2a"], { group: "Drums" })
 		]);
 		assert.deepStrictEqual(r.cols(), ["Band", "Master"]);

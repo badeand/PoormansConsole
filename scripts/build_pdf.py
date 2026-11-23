@@ -118,7 +118,7 @@ def read(rel):
 
 
 def doc_id(rel):
-    """An HTML id for a page: docs/devices/ssl4kg/README.md -> devices-ssl4kg."""
+    """An HTML id for a page: docs/devices/ssl4kge/README.md -> devices-ssl4kge."""
     if rel == README:
         return "readme"
     parts = rel.split("/")[1:-1] if rel.startswith("docs/") else rel.split("/")[:-1]

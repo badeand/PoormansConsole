@@ -36,7 +36,7 @@
   "boxanimatetime": 200,
   "enablehscroll": 1,
   "enablevscroll": 1,
-  "description": "Console window for all channel strips in the Live Set (SSL4KG, ...)",
+  "description": "Console window for all channel strips in the Live Set (SSL4KGE, ...)",
   "digest": "",
   "tags": "",
   "style": "",

@@ -2,7 +2,7 @@
 
 A Max for Live audio effect that hosts the licensed **VM FG-Stress** VST3 (Slate Digital's
 Distressor-style compressor) inside the `vst3host~` external, with a panel in the
-ClassicStrip style: same knob painter and LED gain-reduction meter as `SSL4KG`. The
+ClassicStrip style: same knob painter and LED gain-reduction meter as `SSL4KGE`. The
 **GR meter shows the gain reduction the plug-in itself reports** through the PreSonus
 `IGainReductionInfo` extension.
 
@@ -58,8 +58,8 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/FGStress.amxd
 ```
 Edit `other/fgstress_map_template.js`, not `code/fgstress_map.js`. The build checks the
 parameter indices against the dump's titles and fails if an update moved them. The generic
-strip builder is `../../shared/strip.py`, shared with `SSL4KG`. `code/cs_knob.js` and
-`code/cs_grmeter.js` are copies of `SSL4KG`'s.
+strip builder is `../../shared/strip.py`, shared with `SSL4KGE`. `code/cs_knob.js` and
+`code/cs_grmeter.js` are copies of `SSL4KGE`'s.
 
 To test in standalone Max, open `patchers/FGStress_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device
 in `amxd~`, because `plugin~`/`plugout~` are silent outside Live.

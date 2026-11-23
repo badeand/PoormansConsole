@@ -2,7 +2,7 @@
 
 A Max for Live audio effect that hosts the licensed **VM FG-401** VST3 (Slate Digital's
 VCA compressor) inside the `vst3host~` external. Its panel is in the ClassicStrip style,
-with the same knob painter and LED gain-reduction meter as `SSL4KG`, on the plug-in's red
+with the same knob painter and LED gain-reduction meter as `SSL4KGE`, on the plug-in's red
 faceplate colour. The **GR meter shows the gain reduction the plug-in itself reports**
 through the PreSonus `IGainReductionInfo` extension.
 
@@ -58,8 +58,8 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/FG401.amxd, c
 ```
 Edit `other/fg401_map_template.js`, not `code/fg401_map.js`. The build checks the
 parameter indices against the dump's titles and fails if an update moved them. The generic
-strip builder is `../../shared/strip.py`, shared with `SSL4KG`, `FGStress` and `FG2A`.
-`code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KG`'s.
+strip builder is `../../shared/strip.py`, shared with `SSL4KGE`, `FGStress` and `FG2A`.
+`code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KGE`'s.
 
 To test in standalone Max, open `patchers/FG401_test.maxpat` with `dist/PoormansConsole`
 in Max's search path. It hosts the device in `amxd~`, because `plugin~`/`plugout~` are

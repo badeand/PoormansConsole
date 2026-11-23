@@ -1,6 +1,6 @@
 # A wrapper that switches between plug-ins
 
-Read this when one wrapper hosts several plug-ins and a selector swaps between them (a product line in several finishes or models). `wrappers/FG116/` is the reference with a GR meter, and `wrappers/VTC/` is the reference without one. Start from the one that matches, in place of `SSL4KG`, and follow [VST3-WRAPPER.md](VST3-WRAPPER.md) with the changes below.
+Read this when one wrapper hosts several plug-ins and a selector swaps between them (a product line in several finishes or models). `wrappers/FG116/` is the reference with a GR meter, and `wrappers/VTC/` is the reference without one. Start from the one that matches, in place of `SSL4KGE`, and follow [VST3-WRAPPER.md](VST3-WRAPPER.md) with the changes below.
 
 ## Check that one map fits every plug-in
 

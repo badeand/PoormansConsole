@@ -29,7 +29,7 @@
    {
     "box": {
      "maxclass": "comment",
-     "text": "SSL4KG test host - plugin~/plugout~ are silent outside Live, so the device is hosted in amxd~ here.",
+     "text": "SSL4KGE test host - plugin~/plugout~ are silent outside Live, so the device is hosted in amxd~ here.",
      "numinlets": 1,
      "numoutlets": 0,
      "patching_rect": [
@@ -99,7 +99,7 @@
    {
     "box": {
      "maxclass": "newobj",
-     "text": "amxd~ SSL4KG.amxd",
+     "text": "amxd~ SSL4KGE.amxd",
      "numinlets": 3,
      "numoutlets": 4,
      "outlettype": [
@@ -127,10 +127,10 @@
      "viewvisibility": 1,
      "saved_object_attributes": {
       "parameter_enable": 1,
-      "patchername": "SSL4KG.amxd",
-      "patchername_fallback": "SSL4KG.amxd"
+      "patchername": "SSL4KGE.amxd",
+      "patchername_fallback": "SSL4KGE.amxd"
      },
-     "varname": "ssl4kg",
+     "varname": "ssl4kge",
      "id": "t-dev"
     }
    },

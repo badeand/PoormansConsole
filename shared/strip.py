@@ -1,6 +1,6 @@
 """
 Shared builder for VST3 strips: a ClassicStrip-style Max for Live panel on top of a VST3
-plug-in hosted by the vst3host~ external (SSL4KG, FGStress).
+plug-in hosted by the vst3host~ external (SSL4KGE, FGStress).
 
   plugin~ -> vst3host~ "<plug-in>" -> plugout~
                  |  GR outlet (dB, PreSonus IGainReductionInfo) -> cs_grmeter.js LED meter

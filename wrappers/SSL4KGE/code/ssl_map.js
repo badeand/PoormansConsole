@@ -1,4 +1,4 @@
-// SSL4KG – maps the panel's live.* controls to SSL 4K G or SSL 4K E parameters (via vst3host~)
+// SSL4KGE – maps the panel's live.* controls to SSL 4K G or SSL 4K E parameters (via vst3host~)
 // and swaps the hosted plug-in when the SSL Model selector changes.
 // GENERATED into code/ssl_map.js by other/build_device.py – edit other/ssl_map_template.js.
 //

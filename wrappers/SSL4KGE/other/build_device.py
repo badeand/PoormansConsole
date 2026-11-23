@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds SSL4KG.amxd (Max for Live audio effect) + patchers/SSL4KG.maxpat
+Builds SSL4KGE.amxd (Max for Live audio effect) + patchers/SSL4KGE.maxpat
 
 A ClassicStrip-style panel on top of the real SSL 4K G or SSL 4K E VST3, hosted one at a time by
 the vst3host~ external. The SSL Model selector swaps the plug-in behind the panel:
@@ -20,8 +20,8 @@ carries, per model, the plug-in index and taper (matched by title in other/ssl4k
 The model names, colours and knob caps live in the console profile (variants).
 
 Usage: python3 other/build_device.py
-  writes dist/PoormansConsole/SSL4KG.amxd (frozen), code/ssl_map.js,
-  patchers/SSL4KG.maxpat and patchers/SSL4KG_test.maxpat
+  writes dist/PoormansConsole/SSL4KGE.amxd (frozen), code/ssl_map.js,
+  patchers/SSL4KGE.maxpat and patchers/SSL4KGE_test.maxpat
 """
 import os, sys
 
@@ -33,7 +33,7 @@ from strip import CAP, Strip, profile_roles, load_params, raw_table, simplify, n
 
 # The panel is saved in the first model's faceplate (4K G: mid grey, issue #22). The palettes
 # live in the console profile, so PoormansConsole draws this device's block in the same colours.
-PROFILE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "PoormansConsole", "profiles", "ssl4kg.json")
+PROFILE = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "PoormansConsole", "profiles", "ssl4kge.json")
 VARIANTS = json.load(open(PROFILE, encoding="utf-8"))["variants"]["items"]
 COLORS = VARIANTS[0]["colors"]
 BG = rgba(COLORS["bg"])
@@ -48,7 +48,7 @@ PARAMS = load_params(os.path.join(HERE, "ssl4kg_params.json"))
 # per model (variant order): that plug-in's parameter table
 MODEL_PARAMS = {"SSL 4K G": PARAMS, "SSL 4K E": load_params(os.path.join(HERE, "ssl4ke_params.json"))}
 if [v["label"] for v in VARIANTS] != list(MODEL_PARAMS):
-    sys.exit("ssl4kg.json variants %s: expected %s" % ([v["label"] for v in VARIANTS], list(MODEL_PARAMS)))
+    sys.exit("ssl4kge.json variants %s: expected %s" % ([v["label"] for v in VARIANTS], list(MODEL_PARAMS)))
 # 4K G parameters the other model doesn't have in the same form. 4K E's EQ Colour has three
 # settings (Brown, Black, Orange), so the two-state E/G-TYPE button is off on 4K E.
 NOT_ON = {"SSL 4K E": {"EQ Colour"}}
@@ -56,7 +56,7 @@ NOT_ON = {"SSL 4K E": {"EQ Colour"}}
 DEVICE_W, DEVICE_H = 668, 169
 
 # knob rings and needles as in the console profile, plus the gate, which the console leaves out
-ROLES = dict(profile_roles("ssl4kg"), **{"Gate Threshold": {"needle": "threshold"},
+ROLES = dict(profile_roles("ssl4kge"), **{"Gate Threshold": {"needle": "threshold"},
                                          "Gate Range": {"needle": "ratio"},
                                          "Gate Release": {"needle": "release"}})
 s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, roles=ROLES)
@@ -280,7 +280,7 @@ EXTRA_JS = ("\nvar MODELS = " + json.dumps(models, separators=(",", ":")) + ";"
             "\nvar THEME = " + json.dumps(theme, separators=(",", ":")) + ";")
 
 # =============================================================== write
-s.write(ROOT, "SSL4KG", os.path.join(HERE, "ssl_map_template.js"), "ssl_map.js", DEVICE_W, DEVICE_H,
+s.write(ROOT, "SSL4KGE", os.path.join(HERE, "ssl_map_template.js"), "ssl_map.js", DEVICE_W, DEVICE_H,
         "ClassicStrip-style panel for the SSL 4K G and SSL 4K E VST3s (hosted by vst3host~), "
         "with a model selector and gain-reduction meter", extra_js=EXTRA_JS)
 

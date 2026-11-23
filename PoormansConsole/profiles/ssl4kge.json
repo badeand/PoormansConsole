@@ -1,8 +1,8 @@
 {
- "id": "ssl4kg",
+ "id": "ssl4kge",
  "label": "SSL 4K",
  "match": ["Input Trim", "Mic Gain", "Comp Threshold", "Dynamics In", "Analogue VCA", "EQ Type", "SSL Model"],
- "source": "../wrappers/SSL4KG/patchers/SSL4KG.maxpat",
+ "source": "../wrappers/SSL4KGE/patchers/SSL4KGE.maxpat",
  "meter": "gr",
  "colors": {"bg": "#575757", "section": "#626262", "border": "#7a7a7a",
             "text": "#f0eee8", "dim": "#d0cec8", "tick": "#e0e0db"},

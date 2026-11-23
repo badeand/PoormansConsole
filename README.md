@@ -44,7 +44,7 @@ Live Set.
 
 | Wrapper | Plug-in |
 |---|---|
-| SSL4KG | SSL 4K G and SSL 4K E channel strips (Solid State Logic) |
+| SSL4KGE | SSL 4K G and SSL 4K E channel strips (Solid State Logic) |
 | SSLBC2 | SSL Native Bus Compressor 2 (Solid State Logic) |
 | FGStress | VM FG-Stress compressor (Slate Digital) |
 | FG2A | VM FG-2A optical leveler (Slate Digital) |
@@ -58,9 +58,9 @@ and Saturator appear on the console as they are.
 
 <br clear="right">
 
-![The SSL4KG wrapper in Live](docs/devices/ssl4kg/live.png)
+![The SSL4KGE wrapper in Live](docs/devices/ssl4kge/live.png)
 
-*The SSL4KG wrapper: the SSL 4K G's main controls on a Live panel, with the plug-in's own
+*The SSL4KGE wrapper: the SSL 4K G's main controls on a Live panel, with the plug-in's own
 gain reduction meter. **EDIT** opens the plug-in's window.*
 
 ## Free, with your own plug-ins

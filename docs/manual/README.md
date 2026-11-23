@@ -47,7 +47,7 @@ also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
 
   | Wrapper | Plug-in | Where Live finds it |
   |---|---|---|
-  | SSL4KG | SSL 4K G or SSL 4K E (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3`, `SSL 4K E.vst3` |
+  | SSL4KGE | SSL 4K G or SSL 4K E (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3`, `SSL 4K E.vst3` |
   | FGStress | VM FG-Stress (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3` |
   | FG2A | VM FG-2A (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3` |
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
@@ -73,7 +73,7 @@ there's nothing else to install.
 
 ## Quick start
 
-1. Drag **SSL4KG**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116**, **SSLBC2** or **FGDyn** from the PoormansConsole folder in Live's
+1. Drag **SSL4KGE**, **FGStress**, **FG2A**, **FG401**, **VTC**, **FG116**, **SSLBC2** or **FGDyn** from the PoormansConsole folder in Live's
    browser onto an audio track. You can also use Live's Compressor, EQ Eight and the other
    [native devices](#native-live-devices) on any track.
 2. Drag **PoormansConsole** onto the **Master track**.
@@ -102,7 +102,7 @@ one, after the other tracks as in Live's mixer. Tracks in a Live group are marke
 **group bar** above their headers (see [Group tracks](#group-tracks)). A column has, from
 top to bottom:
 
-![One column: SSL4KG on a track](../devices/ssl4kg/console.png)
+![One column: SSL4KGE on a track](../devices/ssl4kge/console.png)
 
 - **Track header**: the track's name and colour.
 - **Track meter**: Live's output meter for the track. It turns amber near full level and
@@ -237,9 +237,9 @@ behind a Live panel. They all work the same way:
   The same value is sent to the console's GR meter.
 - Use **Live's device on/off switch** to bypass a wrapper.
 
-### SSL4KG: SSL 4K G and 4K E channel strip
+### SSL4KGE: SSL 4K G and 4K E channel strip
 
-![SSL4KG in Live](../devices/ssl4kg/live.png)
+![SSL4KGE in Live](../devices/ssl4kge/live.png)
 
 The full SSL 4K G channel strip: input and mic gain, polarity, high- and low-pass filters,
 a four-band EQ with E/G colour, compressor and gate/expander, and output with the analogue
@@ -253,7 +253,7 @@ the panel and its console column change to that model's colours. The track plays
 moment while the new plug-in loads, and an open plug-in editor closes. On the 4K E the EQ
 gains stop at ±15 dB, and E/G-TYPE is off: set the 4K E's EQ colour (brown, black or orange)
 in its editor.
-[Every control and its console column →](../devices/ssl4kg/README.md)
+[Every control and its console column →](../devices/ssl4kge/README.md)
 
 ### FGStress: VM FG-Stress compressor
 

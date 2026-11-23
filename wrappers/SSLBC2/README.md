@@ -52,7 +52,7 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/SSLBC2.amxd, 
 ```
 Edit `other/sslbc2_map_template.js`, not `code/sslbc2_map.js`. The build checks the
 parameter indices against the dump's titles and fails if an update moved them. The generic
-strip builder is `../../shared/strip.py`. `code/cs_knob.js` is a copy of `SSL4KG`'s.
+strip builder is `../../shared/strip.py`. `code/cs_knob.js` is a copy of `SSL4KGE`'s.
 `code/cs_needlemeter.js` is this strip's own meter.
 
 To test in standalone Max, open `patchers/SSLBC2_test.maxpat` with `dist/PoormansConsole`

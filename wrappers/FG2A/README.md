@@ -2,7 +2,7 @@
 
 A Max for Live audio effect that hosts the licensed **VM FG-2A** VST3 (Slate Digital's
 LA-2A-style optical leveler) inside the `vst3host~` external, with a panel in the
-ClassicStrip style: same knob painter and LED gain-reduction meter as `SSL4KG`. The
+ClassicStrip style: same knob painter and LED gain-reduction meter as `SSL4KGE`. The
 **GR meter shows the gain reduction the plug-in itself reports** through the PreSonus
 `IGainReductionInfo` extension.
 
@@ -56,8 +56,8 @@ python3 other/build_device.py  # writes ../../dist/PoormansConsole/FG2A.amxd, co
 ```
 Edit `other/fg2a_map_template.js`, not `code/fg2a_map.js`. The build checks the parameter
 indices against the dump's titles and fails if an update moved them. The generic strip
-builder is `../../shared/strip.py`, shared with `SSL4KG` and `FGStress`.
-`code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KG`'s.
+builder is `../../shared/strip.py`, shared with `SSL4KGE` and `FGStress`.
+`code/cs_knob.js` and `code/cs_grmeter.js` are copies of `SSL4KGE`'s.
 
 To test in standalone Max, open `patchers/FG2A_test.maxpat` with `dist/PoormansConsole` in Max's search path. It hosts the device in
 `amxd~`, because `plugin~`/`plugout~` are silent outside Live.
