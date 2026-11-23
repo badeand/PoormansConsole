@@ -1,15 +1,15 @@
 # Device catalogue metadata: scripts/build_catalogue.py makes README.md from this.
 name: Reverb
 type: native
-summary: Live's Reverb, with predelay, size, decay, mix, width and freeze in a console column.
+summary: Live's Reverb, with size, decay, mix, width and freeze in a console column.
 category: Reverb
 live_device: Reverb
 description: >
-  Live's built-in Reverb. PoormansConsole shows predelay, room size, decay time, dry/wet,
-  stereo width and the freeze switch in a console column. The input filter, early
+  Live's built-in Reverb. PoormansConsole shows room size, decay time, dry/wet, stereo
+  width and the freeze switch in a console column. Pre-delay, the input filter, early
   reflections, chorus, shelving and density stay in Live's own device.
 features:
-  - Predelay, room size and decay time
+  - Room size and decay time
   - Dry/wet and stereo width
   - FREEZE holds the reverb tail
   - ON switches the device; its controls dim while it's off

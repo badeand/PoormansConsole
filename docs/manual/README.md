@@ -36,6 +36,7 @@ also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
 7. [The wrappers](#the-wrappers)
 8. [Native Live devices](#native-live-devices)
 9. [Troubleshooting](#troubleshooting)
+10. [Changes](#changes)
 
 ---
 
@@ -111,9 +112,10 @@ top to bottom:
   through them (devices inside racks included). Each one has a title bar with its position
   in the chain, its name and a wrench, followed by its sections, e.g. INPUT, EQ, COMP and
   OUTPUT.
-- **Mix section**: labelled with the track's name, it has the track's **sends**,
-  **pan slider**, **SOLO**, **MUTE** and **volume fader**. These control the Live track,
-  not a device.
+- **Mix section**: labelled with the track's name over a strip in the track's colour, it
+  has the track's **sends**, **pan slider**, **SOLO**, **MUTE** and **volume fader**. These
+  control the Live track, not a device. The selected track's mix section is lit a lighter
+  grey.
 
 A return track or the Master track without a supported device gets a column with just
 its header, meter and mix section. The Master track's column shows the PoormansConsole
@@ -129,6 +131,15 @@ logo where the other columns have their sends.
 - Each device has an **ON** button: Live's own on/off switch for the device. While a device
   is off, its controls are dimmed and don't respond.
 - **GR** meters show the gain reduction the plug-in reports (wrappers only).
+
+Knob colours follow the device's own where it has them. Two more marks are the same on
+every device, in the console, on the Mira remote and on the wrapper panels:
+
+- A **ring** round the cap marks the signal path: **orange** for input level, **blue** for
+  output and makeup, **green** for mix (dry/wet).
+- On compressors and gates, the **needle** shows what a knob does: **red** for threshold
+  (how much), **light blue** for ratio, range and knee, **green** for attack and **yellow**
+  for release. Needles are drawn light on dark caps and dark on light caps.
 
 Each step of a knob drag is a separate undo step in Live.
 
@@ -149,7 +160,8 @@ Each step of a knob drag is a separate undo step in Live.
 
 ### Selecting, folding and opening editors
 
-- **Click a track header** to select that track in Live.
+- **Click a track header**, or anywhere in a column's mix section (fader, pan, sends,
+  SOLO/MUTE or the space between), to select that track in Live.
 - **Click a device's title bar** to fold the device to just its title bar (the triangle
   then points right). Click it again to unfold it. The mix section moves to sit below the
   tallest column. The console keeps folds when it rescans, but not when you reopen the Live
@@ -179,7 +191,10 @@ The console finds new devices by itself when you add, remove or move tracks or d
 Changes **inside a rack's chains** are the exception: press **RESCAN** after them. Devices
 are found up to four rack levels deep.
 
-If there are more columns than fit, or very tall stacks, scroll the window.
+If there are more columns than fit, scroll the window sideways. If the devices are taller
+than the window, only the device area scrolls, with the scroll bar right of the columns or
+the mouse wheel: the group bars, track headers and meters stay at the top, and the mix
+sections at the bottom.
 
 ## The Mira remote
 
@@ -326,7 +341,7 @@ These Live devices appear in the console with no setup. Drop them on a track as 
 | Echo | left delay time, feedback, reverb, mix | [Echo](../devices/live_echo/README.md) |
 | EQ Eight | gain and frequency of the bands switched on, output, scale | [EQ Eight](../devices/live_eq8/README.md) |
 | Glue Compressor | threshold, ratio, attack, release, range, mix, soft clip, makeup | [Glue Compressor](../devices/live_glue/README.md) |
-| Reverb | predelay, size, decay, mix, width, freeze | [Reverb](../devices/live_reverb/README.md) |
+| Reverb | size, decay, mix, width, freeze | [Reverb](../devices/live_reverb/README.md) |
 | Saturator | drive, type, output, mix | [Saturator](../devices/live_saturator/README.md) |
 | Utility | gain, width, balance, mono, left and right phase | [Utility](../devices/live_utility/README.md) |
 
@@ -344,6 +359,21 @@ supported device, with a picture of its console column and a list of its control
 | A wrapper's column has no GR meter reading, or its editor won't open from the console | The device was built before the console link was added. Replace it with the one in `dist/PoormansConsole/`. |
 | A control in a column is dimmed | The device or section is switched off (ON, EQ IN, DYN IN…). For a native device, it can also mean this Live version doesn't have that parameter. |
 | PoormansConsole does nothing | It must be on the **Master track**, inside Live. It doesn't work in standalone Max. |
+
+## Changes
+
+### 0.5.0
+
+#### Features
+- Live group tracks now show in the console as a bar in the group's colour above their tracks' columns; clicking the bar folds or unfolds the group, and folds made in Live are followed
+- Clicking anywhere in a column's mix section (fader, pan, sends, SOLO/MUTE, meter or the space between) selects that track in Live
+- The mix section's title carries the track's colour, and the selected track's whole mix section is lit
+- When the console window is too small, only the device area scrolls (scroll bar or mouse wheel); group bars, headers and meters stay at the top and the mix section at the bottom
+- Added a knob colour style guide (docs/knob-style-guide.md) covering cap and LED colours, EQ band colours, and rings and needles that mark a knob's role
+- Every wrapper panel, console column and Mira remote follows the style guide: input, output and mix knobs have orange, blue and green rings, and compressor and gate needles show threshold (red), ratio (light blue), attack (green) and release (yellow), drawn light on dark caps and dark on light caps
+
+#### Fixes
+- Live's Reverb shows in the console again; its profile looked for a `PreDelay` parameter that Live 12 calls `Predelay`, and the strip now leaves pre-delay out
 
 ---
 

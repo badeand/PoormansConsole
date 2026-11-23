@@ -2,9 +2,9 @@
 
 # Reverb
 
-Live's Reverb, with predelay, size, decay, mix, width and freeze in a console column.
+Live's Reverb, with size, decay, mix, width and freeze in a console column.
 
-Live's built-in Reverb. PoormansConsole shows predelay, room size, decay time, dry/wet, stereo width and the freeze switch in a console column. The input filter, early reflections, chorus, shelving and density stay in Live's own device.
+Live's built-in Reverb. PoormansConsole shows room size, decay time, dry/wet, stereo width and the freeze switch in a console column. Pre-delay, the input filter, early reflections, chorus, shelving and density stay in Live's own device.
 
 ## In Live
 
@@ -16,7 +16,7 @@ Live's own Reverb. PoormansConsole adds no panel of its own, so there is no pict
 
 ## Features
 
-- Predelay, room size and decay time
+- Room size and decay time
 - Dry/wet and stereo width
 - FREEZE holds the reverb tail
 - ON switches the device; its controls dim while it's off

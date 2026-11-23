@@ -29,7 +29,7 @@ All built devices are in `dist/PoormansConsole/`. Add that folder to Live's brow
 | [Echo](live_echo/README.md) | Echo | Delay | Live's Echo delay, with time, feedback, reverb and mix in a console column. |
 | [EQ Eight](live_eq8/README.md) | EQ Eight | EQ | Live's eight-band EQ, with every band's gain and frequency in a console column. |
 | [Glue Compressor](live_glue/README.md) | Glue Compressor | Bus compressor | Live's bus compressor, with its main controls in a console column. |
-| [Reverb](live_reverb/README.md) | Reverb | Reverb | Live's Reverb, with predelay, size, decay, mix, width and freeze in a console column. |
+| [Reverb](live_reverb/README.md) | Reverb | Reverb | Live's Reverb, with size, decay, mix, width and freeze in a console column. |
 | [Saturator](live_saturator/README.md) | Saturator | Saturation | Live's Saturator, with drive, curve type, output and mix in a console column. |
 | [Utility](live_utility/README.md) | Utility | Utility | Live's Utility (gain, width, pan, mono, phase) in a console column. |
 
