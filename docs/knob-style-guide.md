@@ -61,13 +61,38 @@ Filters are not bands: high-pass and low-pass knobs are `white`. A plug-in that 
 
 | Section | Cap |
 |---|---|
-| Input gain, mic/preamp gain | `orange` for gain that adds colour or drive (SSL4KG `MIC`), otherwise `grey` |
+| Input gain, mic/preamp gain | `orange` for gain that adds colour or drive (SSL4KG `MIC`), otherwise `grey`. Always with an orange ring (see below) |
 | Drive, saturation | `orange` (Saturator `DRIVE`) |
 | Compressor (threshold, ratio, attack, release, makeup) | `grey` |
 | Gate or expander | `gate` where it sits next to a compressor, `green` if the device's own panel uses green (FGDyn) |
-| Mix, output, width, pan | `grey` |
+| Mix, output, width, pan | `grey`. Mix and output also get a ring (see below) |
 | Mode selectors (`TYPE`, `MODEL`) | `grey`, or the device's own colour |
 | Send knobs (console mixer) | Not set by hand: each send is capped in its return track's colour |
+
+## Ring colours on input, output and mix knobs
+
+A knob that sets the level going in, the level coming out, or the dry/wet balance gets a coloured outer ring round the edge of its cap. The ring is separate from the cap: the cap keeps its usual colour, and the ring marks the knob's role. This shows the signal path across a device at a glance: in, then the processing, then out and mix.
+
+| Ring | Hex | Controls |
+|---|---|---|
+| Orange | `#e07b22` | Input level: `INPUT`, `IN`, `IN dB`, input trim, mic/preamp gain |
+| Blue | `#2c6cd0` | Output level: `OUTPUT`, `OUT`, `OUT dB`, makeup gain |
+| Green | `#2fa84c` | Dry/wet: `MIX` |
+
+Every other knob keeps the default dark rim. Some examples:
+
+| Knob | Cap | Ring |
+|---|---|---|
+| `INPUT` (light panel) | `white` | orange |
+| `INPUT` (dark panel) | `grey` | orange |
+| `IN dB` | `white` | orange |
+| `OUTPUT`, `OUT dB` | `white` | blue |
+| `MIX` | `grey` | green |
+| `MIX` on a device with blue caps | `blue` | green |
+
+An input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) gets both the orange ring and the red needle from the next section.
+
+The builders don't draw rings yet: the console's `drawKnob` and `cs_knob.js` draw a fixed dark rim. The ring colour has to be added there, and to the Mira remote's dials where they support it, and profiles need a way to set it, before devices follow this section.
 
 ## Needle colours on compressors and gates
 
