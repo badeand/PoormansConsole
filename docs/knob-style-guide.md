@@ -75,9 +75,9 @@ A knob that sets the level going in, the level coming out, or the dry/wet balanc
 
 | Ring | Hex | Controls |
 |---|---|---|
-| Orange | `#b35f14` | Input level: `INPUT`, `IN`, `IN dB`, input trim, mic/preamp gain |
-| Blue | `#1f4f9e` | Output level: `OUTPUT`, `OUT`, `OUT dB`, makeup gain |
-| Green | `#227a37` | Dry/wet: `MIX` |
+| Orange | `#7f430e` | Input level: `INPUT`, `IN`, `IN dB`, input trim, mic/preamp gain |
+| Blue | `#163870` | Output level: `OUTPUT`, `OUT`, `OUT dB`, makeup gain |
+| Green | `#185727` | Dry/wet: `MIX` |
 
 Every other knob keeps the default dark rim. Some examples:
 

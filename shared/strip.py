@@ -43,7 +43,7 @@ CAP = {
 # the dial's dialcolor, and the needle from its needlecolor on a dark cap or its
 # activeneedlecolor on a light one (luminance above 0.55), so the needle always stands out.
 RIM = rgba("#202224")                      # no ring: the default dark rim
-RING = {"input": rgba("#b35f14"), "output": rgba("#1f4f9e"), "mix": rgba("#227a37")}
+RING = {"input": rgba("#7f430e"), "output": rgba("#163870"), "mix": rgba("#185727")}
 # (on a dark cap, on a light cap)
 NEEDLE_DEFAULT = (rgba("#f7f7f2"), rgba("#121214"))
 NEEDLE = {"threshold": (rgba("#ff8a7a"), rgba("#8a1408")), "ratio": (rgba("#7fd0ff"), rgba("#0a4a75")),

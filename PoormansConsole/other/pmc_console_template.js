@@ -102,7 +102,7 @@ var CAP = {
 };
 // docs/knob-style-guide.md: a ring round the cap marks an input, output or mix knob; on
 // dynamics controls the needle's colour says what the knob does
-var RING = { input: hex("#b35f14"), output: hex("#1f4f9e"), mix: hex("#227a37") };
+var RING = { input: hex("#7f430e"), output: hex("#163870"), mix: hex("#185727") };
 var RIM = [0.12, 0.12, 0.13, 1];
 // Needles: [on a dark cap, on a light cap], so they always stand out from the cap
 var NEEDLE = {
