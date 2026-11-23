@@ -5,7 +5,7 @@ window. It has two parts:
 
 - **PoormansConsole**: a Max for Live device for the Master track. It opens the console
   window and a [Mira](https://cycling74.com/products/mira) remote for the iPad.
-- **The wrappers**: Max for Live devices that host a licensed VST3 plug-in (SSL 4K G,
+- **The wrappers**: Max for Live devices that host a licensed VST3 plug-in (SSL 4K G or E,
   SSL Native Bus Compressor 2, VM FG-Stress, VM FG-2A, VM FG-401, VM FG-116, VM FG-Dynamics,
   the Virtual Tube Collection) behind a Live panel, with the plug-in's own gain-reduction
   meter. Live's own Compressor, Glue Compressor, EQ Eight, Channel EQ, Utility, Echo,
@@ -47,7 +47,7 @@ also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
 
   | Wrapper | Plug-in | Where Live finds it |
   |---|---|---|
-  | SSL4KG | SSL 4K G (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3` |
+  | SSL4KG | SSL 4K G or SSL 4K E (Solid State Logic) | `/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3`, `SSL 4K E.vst3` |
   | FGStress | VM FG-Stress (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3` |
   | FG2A | VM FG-2A (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-2A.vst3` |
   | FG401 | VM FG-401 (Slate Digital, iLok) | `/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-401.vst3` |
@@ -237,7 +237,7 @@ behind a Live panel. They all work the same way:
   The same value is sent to the console's GR meter.
 - Use **Live's device on/off switch** to bypass a wrapper.
 
-### SSL4KG: SSL 4K G channel strip
+### SSL4KG: SSL 4K G and 4K E channel strip
 
 ![SSL4KG in Live](../devices/ssl4kg/live.png)
 
@@ -246,6 +246,13 @@ a four-band EQ with E/G colour, compressor and gate/expander, and output with th
 VCA switch. The GR meter covers compressor and gate together, and its bottom light shows
 DYN IN. In the editor: mic impedance, width, pan, fader, LMF ÷3, HMF ×3, make-up offset
 and sidechain routing.
+
+The tabs under the status choose the **SSL 4K G** (grey) or the **SSL 4K E** (dark, brown LF),
+and the console and Mira have a MODEL knob for the same choice. Your settings carry over, and
+the panel and its console column change to that model's colours. The track plays dry for a
+moment while the new plug-in loads, and an open plug-in editor closes. On the 4K E the EQ
+gains stop at ±15 dB, and E/G-TYPE is off: set the 4K E's EQ colour (brown, black or orange)
+in its editor.
 [Every control and its console column →](../devices/ssl4kg/README.md)
 
 ### FGStress: VM FG-Stress compressor

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Builds tools/vst3dump and writes other/ssl4kg_params.json.
-#   tools/build_dump.sh            # build + dump SSL 4K G
-#   VST3_SDK=... PLUGIN=... tools/build_dump.sh
+# Builds tools/vst3dump and writes other/ssl4kg_params.json (SSL 4K G) and
+# other/ssl4ke_params.json (SSL 4K E). The two tables differ in order and in some tapers, so
+# build_device.py matches the 4K E parameters to the panel by title.
+#   tools/build_dump.sh
+#   VST3_SDK=... tools/build_dump.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 SDK="${VST3_SDK:-$(dirname "$(dirname "$ROOT")")/vst3sdk}"
-PLUGIN="${PLUGIN:-/Library/Audio/Plug-Ins/VST3/SSL 4K G.vst3}"
 OUT="$HERE/build"
 mkdir -p "$OUT"
 
@@ -33,5 +34,8 @@ if [[ ! -x "$OUT/vst3dump" || "$HERE/vst3dump.cpp" -nt "$OUT/vst3dump" ]]; then
 	clang++ -std=c++17 -O1 -DRELEASE=1 -I"$SDK" -w "${SRC[@]}" -fobjc-arc -x objective-c++ "${MM[@]}" \
 		-framework Cocoa -framework CoreFoundation -o "$OUT/vst3dump"
 fi
-"$OUT/vst3dump" "$PLUGIN" 200 > "$ROOT/other/ssl4kg_params.json"
-echo "wrote $ROOT/other/ssl4kg_params.json"
+for m in G E; do
+	f="$ROOT/other/ssl4k$(echo $m | tr GE ge)_params.json"
+	"$OUT/vst3dump" "/Library/Audio/Plug-Ins/VST3/SSL 4K $m.vst3" 200 > "$f"
+	echo "wrote $f"
+done

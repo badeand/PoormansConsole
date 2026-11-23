@@ -43,7 +43,7 @@
   "enablehscroll": 1,
   "enablevscroll": 1,
   "devicewidth": 802.0,
-  "description": "ClassicStrip-style panel for the SSL 4K G VST3 (hosted by vst3host~), with gain-reduction meter",
+  "description": "ClassicStrip-style panel for the SSL 4K G and SSL 4K E VST3s (hosted by vst3host~), with a model selector and gain-reduction meter",
   "digest": "",
   "tags": "",
   "style": "",
@@ -72,7 +72,7 @@
    {
     "box": {
      "maxclass": "newobj",
-     "text": "vst3host~ \"SSL 4K G\" @grinterval 30",
+     "text": "vst3host~ @grinterval 30",
      "numinlets": 4,
      "numoutlets": 4,
      "outlettype": [
@@ -240,7 +240,8 @@
      "rounded": 0,
      "mode": 0,
      "ignoreclick": 1,
-     "id": "obj-9"
+     "id": "obj-9",
+     "varname": "sslBg"
     }
    },
    {
@@ -278,7 +279,8 @@
       0.47843137254901963,
       1.0
      ],
-     "id": "obj-10"
+     "id": "obj-10",
+     "varname": "sslSection0"
     }
    },
    {
@@ -309,7 +311,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-11"
+     "id": "obj-11",
+     "varname": "sslText0"
     }
    },
    {
@@ -347,7 +350,8 @@
       0.47843137254901963,
       1.0
      ],
-     "id": "obj-12"
+     "id": "obj-12",
+     "varname": "sslSection1"
     }
    },
    {
@@ -378,7 +382,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-13"
+     "id": "obj-13",
+     "varname": "sslText1"
     }
    },
    {
@@ -416,7 +421,8 @@
       0.47843137254901963,
       1.0
      ],
-     "id": "obj-14"
+     "id": "obj-14",
+     "varname": "sslSection2"
     }
    },
    {
@@ -447,7 +453,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-15"
+     "id": "obj-15",
+     "varname": "sslText2"
     }
    },
    {
@@ -485,7 +492,8 @@
       0.47843137254901963,
       1.0
      ],
-     "id": "obj-16"
+     "id": "obj-16",
+     "varname": "sslSection3"
     }
    },
    {
@@ -516,7 +524,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-17"
+     "id": "obj-17",
+     "varname": "sslText3"
     }
    },
    {
@@ -554,7 +563,8 @@
       0.47843137254901963,
       1.0
      ],
-     "id": "obj-18"
+     "id": "obj-18",
+     "varname": "sslSection4"
     }
    },
    {
@@ -585,7 +595,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-19"
+     "id": "obj-19",
+     "varname": "sslText4"
     }
    },
    {
@@ -616,7 +627,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-20"
+     "id": "obj-20",
+     "varname": "sslDim5"
     }
    },
    {
@@ -726,7 +738,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-22"
+     "id": "obj-22",
+     "varname": "sslDim6"
     }
    },
    {
@@ -1052,7 +1065,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-26"
+     "id": "obj-26",
+     "varname": "sslDim7"
     }
    },
    {
@@ -1162,7 +1176,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-28"
+     "id": "obj-28",
+     "varname": "sslDim8"
     }
    },
    {
@@ -1380,7 +1395,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-31"
+     "id": "obj-31",
+     "varname": "sslText9"
     }
    },
    {
@@ -1490,7 +1506,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-33"
+     "id": "obj-33",
+     "varname": "sslDim10"
     }
    },
    {
@@ -1600,7 +1617,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-35"
+     "id": "obj-35",
+     "varname": "sslText11"
     }
    },
    {
@@ -1710,7 +1728,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-37"
+     "id": "obj-37",
+     "varname": "sslDim12"
     }
    },
    {
@@ -1820,7 +1839,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-39"
+     "id": "obj-39",
+     "varname": "sslDim13"
     }
    },
    {
@@ -1930,7 +1950,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-41"
+     "id": "obj-41",
+     "varname": "sslText14"
     }
    },
    {
@@ -2040,7 +2061,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-43"
+     "id": "obj-43",
+     "varname": "sslDim15"
     }
    },
    {
@@ -2150,7 +2172,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-45"
+     "id": "obj-45",
+     "varname": "sslDim16"
     }
    },
    {
@@ -2260,7 +2283,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-47"
+     "id": "obj-47",
+     "varname": "sslText17"
     }
    },
    {
@@ -2370,7 +2394,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-49"
+     "id": "obj-49",
+     "varname": "sslDim18"
     }
    },
    {
@@ -3020,7 +3045,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-56"
+     "id": "obj-56",
+     "varname": "sslDim19"
     }
    },
    {
@@ -3131,7 +3157,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-58"
+     "id": "obj-58",
+     "varname": "sslDim20"
     }
    },
    {
@@ -3303,7 +3330,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-60"
+     "id": "obj-60",
+     "varname": "sslDim21"
     }
    },
    {
@@ -3414,7 +3442,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-62"
+     "id": "obj-62",
+     "varname": "sslDim22"
     }
    },
    {
@@ -4451,7 +4480,8 @@
       40.8,
       148
      ],
-     "id": "obj-77"
+     "id": "obj-77",
+     "varname": "grmeter"
     }
    },
    {
@@ -4482,7 +4512,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-78"
+     "id": "obj-78",
+     "varname": "sslDim28"
     }
    },
    {
@@ -4640,7 +4671,8 @@
       1.0
      ],
      "textjustification": 1,
-     "id": "obj-82"
+     "id": "obj-82",
+     "varname": "sslDim29"
     }
    },
    {
@@ -4877,32 +4909,97 @@
    },
    {
     "box": {
-     "maxclass": "comment",
-     "text": "wrapper",
+     "maxclass": "live.tab",
+     "varname": "Model",
      "numinlets": 1,
-     "numoutlets": 0,
+     "numoutlets": 3,
+     "outlettype": [
+      "",
+      "",
+      "float"
+     ],
+     "parameter_enable": 1,
+     "num_lines_patching": 2,
+     "num_lines_presentation": 2,
      "patching_rect": [
-      579,
-      720,
+      20,
+      400,
       44,
-      10
+      26
      ],
      "presentation": 1,
      "presentation_rect": [
       714.0,
       134,
-      52.8,
-      10
+      50.4,
+      26
      ],
-     "fontsize": 6.5,
-     "fontname": "Arial",
-     "textcolor": [
-      0.8156862745098039,
-      0.807843137254902,
-      0.7843137254901961,
+     "fontname": "Arial Bold",
+     "fontsize": 7.0,
+     "bgcolor": [
+      0.12156862745098039,
+      0.12941176470588237,
+      0.1411764705882353,
       1.0
      ],
-     "textjustification": 1,
+     "bgoncolor": [
+      0.9098039215686274,
+      0.6588235294117647,
+      0.11764705882352941,
+      1.0
+     ],
+     "activebgcolor": [
+      0.12156862745098039,
+      0.12941176470588237,
+      0.1411764705882353,
+      1.0
+     ],
+     "activebgoncolor": [
+      0.9098039215686274,
+      0.6588235294117647,
+      0.11764705882352941,
+      1.0
+     ],
+     "bordercolor": [
+      0.35294117647058826,
+      0.37254901960784315,
+      0.4,
+      1.0
+     ],
+     "focusbordercolor": [
+      0.5411764705882353,
+      0.5647058823529412,
+      0.6,
+      1.0
+     ],
+     "textcolor": [
+      0.6627450980392157,
+      0.6588235294117647,
+      0.6352941176470588,
+      1.0
+     ],
+     "textoncolor": [
+      0.06666666666666667,
+      0.06666666666666667,
+      0.06666666666666667,
+      1.0
+     ],
+     "saved_attribute_attributes": {
+      "valueof": {
+       "parameter_longname": "SSL Model",
+       "parameter_shortname": "Model",
+       "parameter_type": 2,
+       "parameter_mmax": 1,
+       "parameter_enum": [
+        "SSL 4K G",
+        "SSL 4K E"
+       ],
+       "parameter_initial": [
+        0
+       ],
+       "parameter_initial_enable": 1
+      }
+     },
      "id": "obj-86"
     }
    },
@@ -5624,6 +5721,24 @@
       22
      ],
      "id": "obj-126"
+    }
+   },
+   {
+    "box": {
+     "maxclass": "newobj",
+     "text": "prepend Model",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "outlettype": [
+      ""
+     ],
+     "patching_rect": [
+      1100,
+      990,
+      150,
+      22
+     ],
+     "id": "obj-127"
     }
    }
   ],
@@ -6712,6 +6827,30 @@
     "patchline": {
      "source": [
       "obj-126",
+      0
+     ],
+     "destination": [
+      "obj-5",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-86",
+      0
+     ],
+     "destination": [
+      "obj-127",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "obj-127",
       0
      ],
      "destination": [
