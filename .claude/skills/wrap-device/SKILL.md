@@ -29,7 +29,7 @@ Follow [VST3-WRAPPER.md](VST3-WRAPPER.md). Come back here when its build is clea
 
 ## 3. Write the profile
 
-Propose the console layout: sections, rows, labels, and caps that follow the device's own knob colours. Get the user's OK before writing it. The console only has room for the controls a mix engineer reaches for. The rest stays on the device or in its editor.
+Propose the console layout: sections, rows, labels, and caps that follow the device's own knob colours (`docs/knob-style-guide.md` has the palette, and the conventions for devices without their own colours, such as EQ bands). Get the user's OK before writing it. The console only has room for the controls a mix engineer reaches for. The rest stays on the device or in its editor.
 
 The README covers the format. These constraints come up most often:
 

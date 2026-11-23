@@ -117,7 +117,7 @@ Every device type is a profile in `profiles/*.json`:
 | row item | `{"knob": longname, "label", "cap"}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
 | `show` | Optional on a knob or button item: a parameter that hides the item's whole row while it's off, and the device block shrinks to fit (EQ Eight's band switches). The Mira remote keeps the row |
 
-Caps: red, green, blue, black, brown, grey, white, gate, orange, navy, lightblue. LEDs: red, green, amber, white.
+Caps: red, green, blue, black, brown, grey, white, gate, orange, navy, lightblue. LEDs: red, green, amber, white. Which cap and LED to give a control: [docs/knob-style-guide.md](../docs/knob-style-guide.md).
 
 To make a new device send meters, send `<its Live device id> <value>` to the global
 `pmc_meter` receive. To let it open its editor, handle `editor <id>` from `[r pmc_cmd]`.
