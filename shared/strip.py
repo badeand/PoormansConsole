@@ -40,12 +40,14 @@ CAP = {
 }
 # docs/knob-style-guide.md: a ring round the cap marks a knob's place in the signal path, and
 # on dynamics controls the needle's colour marks what it does. cs_knob.js draws the ring from
-# the dial's dialcolor and the needle from its needlecolor.
+# the dial's dialcolor, and the needle from its needlecolor on a dark cap or its
+# activeneedlecolor on a light one (luminance above 0.55), so the needle always stands out.
 RIM = rgba("#202224")                      # no ring: the default dark rim
 RING = {"input": rgba("#b35f14"), "output": rgba("#1f4f9e"), "mix": rgba("#227a37")}
-NEEDLE_DEFAULT = rgba("#f7f7f2")
-NEEDLE = {"threshold": rgba("#b8301f"), "ratio": rgba("#3d93bf"), "attack": rgba("#5a9a30"),
-          "release": rgba("#c4b42a")}
+# (on a dark cap, on a light cap)
+NEEDLE_DEFAULT = (rgba("#f7f7f2"), rgba("#121214"))
+NEEDLE = {"threshold": (rgba("#ff8a7a"), rgba("#8a1408")), "ratio": (rgba("#7fd0ff"), rgba("#0a4a75")),
+          "attack": (rgba("#8ee05c"), rgba("#1f5a0a")), "release": (rgba("#ffeb5a"), rgba("#5a4a00"))}
 LED = {"red": rgba("#e0362c"), "green": rgba("#35c25a"), "amber": rgba("#e8a81e"),
        "white": rgba("#f0eee6")}
 UNIT = {"int": 0, "float": 1, "time": 2, "hz": 3, "db": 4, "pct": 5, "custom": 9}
@@ -232,7 +234,8 @@ class Strip:
             "showname": 0, "shownumber": 0, "valuepopup": 1, "valuepopuplabel": 3,
             "jspainterfile": "cs_knob.js",
             "activedialcolor": CAP[cap], "dialcolor": RING[role["ring"]] if "ring" in role else RIM,
-            "needlecolor": NEEDLE[role["needle"]] if "needle" in role else NEEDLE_DEFAULT,
+            "needlecolor": NEEDLE.get(role.get("needle"), NEEDLE_DEFAULT)[0],
+            "activeneedlecolor": NEEDLE.get(role.get("needle"), NEEDLE_DEFAULT)[1],
             "tricolor": self.tick,
             "saved_attribute_attributes": {"valueof": {
                 "parameter_longname": longname, "parameter_shortname": short,

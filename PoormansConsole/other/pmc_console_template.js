@@ -104,7 +104,14 @@ var CAP = {
 // dynamics controls the needle's colour says what the knob does
 var RING = { input: hex("#b35f14"), output: hex("#1f4f9e"), mix: hex("#227a37") };
 var RIM = [0.12, 0.12, 0.13, 1];
-var NEEDLE = { threshold: hex("#b8301f"), ratio: hex("#3d93bf"), attack: hex("#5a9a30"), release: hex("#c4b42a") };
+// Needles: [on a dark cap, on a light cap], so they always stand out from the cap
+var NEEDLE = {
+	threshold: [hex("#ff8a7a"), hex("#8a1408")], ratio: [hex("#7fd0ff"), hex("#0a4a75")],
+	attack: [hex("#8ee05c"), hex("#1f5a0a")], release: [hex("#ffeb5a"), hex("#5a4a00")]
+};
+var NEEDLE_DEFAULT = [hex("#f7f7f2"), hex("#121214")];
+function isLight(c) { return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55; }
+function needleColor(needle, cap) { return (NEEDLE[needle] || NEEDLE_DEFAULT)[isLight(cap) ? 1 : 0]; }
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
 // Every Live device, native or Max for Live, has this parameter (its on/off switch). It's
@@ -1014,9 +1021,9 @@ function rshow(name, on) {
 		rShown[name] = on;
 	} catch (e) { post("PoormansConsole: remote " + name + ": " + e + "\n"); }
 }
-// knob and button colours as in the console: the cap colour as the dial's face, with a dark
-// needle on light caps unless the knob has a needle colour, and its ring as the dial's
-// outline; the LED colour as the toggle's checked colour
+// knob and button colours as in the console: the cap colour as the dial's face, the needle
+// dark on light caps and light on dark ones, and the ring as the dial's outline; the LED
+// colour as the toggle's checked colour
 function rcolor(name, attr, c) {
 	rsend(name, attr, Math.round(c[0] * 1000) / 1000, Math.round(c[1] * 1000) / 1000,
 		Math.round(c[2] * 1000) / 1000, 1);
@@ -1024,9 +1031,8 @@ function rcolor(name, attr, c) {
 var R_OUTLINE = hex("#5a5f66");      // the remote dials' outline without a ring
 function rknobColor(i, cap, ring, needle) { rdialColor("mr_kd" + i, CAP[cap] || CAP.grey, ring, needle); }
 function rdialColor(name, c, ring, needle) {
-	var light = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55;
 	rcolor(name, "bgcolor", c);
-	rcolor(name, "needlecolor", NEEDLE[needle] || (light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]));
+	rcolor(name, "needlecolor", needleColor(needle, c));
 	rcolor(name, "outlinecolor", RING[ring] || R_OUTLINE);
 }
 function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
@@ -1206,7 +1212,8 @@ function fitText(s, maxw, size) {
 	return s + "..";
 }
 
-// ring, needle: names in RING and NEEDLE, or null for the dark rim and the light needle
+// ring, needle: names in RING and NEEDLE, or null for the dark rim and the plain needle
+// (light on a dark cap, dark on a light one)
 function drawKnob(cx, cy, d, n, cap, alpha, tick, ring, needle) {
 	var R = d / 2, i, a, r0, deg = Math.PI / 180;
 	tick = tick || C.tick;
@@ -1236,7 +1243,7 @@ function drawKnob(cx, cy, d, n, cap, alpha, tick, ring, needle) {
 	mgraphics.fill();
 	a = (135 + n * 270) * deg;
 	mgraphics.set_line_width(Math.max(1.5, R * 0.12));
-	var nc = NEEDLE[needle] || [0.97, 0.97, 0.95];
+	var nc = needleColor(needle, cap);
 	mgraphics.set_source_rgba(nc[0], nc[1], nc[2], alpha);
 	mgraphics.move_to(cx + Math.cos(a) * rs * 0.15, cy + Math.sin(a) * rs * 0.15);
 	mgraphics.line_to(cx + Math.cos(a) * (rs - 1), cy + Math.sin(a) * (rs - 1));

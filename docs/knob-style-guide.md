@@ -16,7 +16,7 @@ Keep a device to a few caps. Colour marks what a knob belongs to (a band, a sect
 
 ### Knob caps
 
-| Cap | Hex | Needle on the remote | Used for |
+| Cap | Hex | Needle | Used for |
 |---|---|---|---|
 | `red` | `#c42a2a` | light | EQ high band (HF) |
 | `orange` | `#c8762a` | light | Drive, saturation, mic/preamp gain. EQ Eight band 7 |
@@ -30,7 +30,7 @@ Keep a device to a few caps. Colour marks what a knob belongs to (a band, a sect
 | `grey` | `#9a9c9e` | dark | Default: level, dynamics, time, mix, output |
 | `white` | `#e6e4dc` | dark | Filters (HPF/LPF). Plug-ins with white or cream knobs |
 
-On the Mira remote, a knob's needle is drawn dark on light caps (luminance above 0.55) and light on the others.
+Everywhere (wrapper panels, the console and the Mira remote), a knob's needle is drawn dark on light caps (luminance above 0.55) and light on the others, so it always stands out from the cap. This applies to the needle colours below too: each has a light shade for dark caps and a dark shade for light caps.
 
 ### Button LEDs
 
@@ -98,14 +98,14 @@ In a profile, set it on the knob item as `"ring": "input"`, `"output"` or `"mix"
 
 On a compressor or gate, the needle (the indicator line on the knob) shows what a control does, whatever its cap. This lets you find threshold, ratio, attack and release at a glance on any dynamics device, even one where every knob has the same cap.
 
-| Needle | Hex | Controls |
-|---|---|---|
-| Red | `#b8301f` | How much compression or gating: threshold, gate threshold, peak reduction (FG2A `PEAK RED`), and an input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) |
-| Light blue | `#3d93bf` | How strong the effect is: ratio, range, knee |
-| Green | `#5a9a30` | How fast it starts: attack |
-| Yellow | `#c4b42a` | How it lets go: release, hold |
+| Needle | On a dark cap | On a light cap | Controls |
+|---|---|---|---|
+| Red | `#ff8a7a` | `#8a1408` | How much compression or gating: threshold, gate threshold, peak reduction (FG2A `PEAK RED`), and an input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) |
+| Light blue | `#7fd0ff` | `#0a4a75` | How strong the effect is: ratio, range, knee |
+| Green | `#8ee05c` | `#1f5a0a` | How fast it starts: attack |
+| Yellow | `#ffeb5a` | `#5a4a00` | How it lets go: release, hold |
 
-Every other knob, including makeup, mix, output and sidechain filters, keeps the default needle: light on dark caps, and dark on light caps on the remote. Use these colours only on dynamics controls, so a red needle always means threshold.
+Every other knob, including makeup, mix, output and sidechain filters, keeps the default needle: `#f7f7f2` on dark caps, `#121214` on light caps. Use these colours only on dynamics controls, so a red needle always means threshold.
 
 For example, a dynamics section with grey caps:
 
@@ -116,7 +116,7 @@ For example, a dynamics section with grey caps:
 | `ATTACK` | `grey` | green |
 | `RELEASE` | `grey` | yellow |
 
-In a profile, set it on the knob item as `"needle": "threshold"` (red), `"ratio"` (light blue, also range and knee), `"attack"` (green) or `"release"` (yellow, also hold). `cs_knob.js` draws the needle from the dial's `needlecolor`. A wrapper knob the console doesn't show (SSL4KG's gate) gets its role in the wrapper's `build_device.py`.
+In a profile, set it on the knob item as `"needle": "threshold"` (red), `"ratio"` (light blue, also range and knee), `"attack"` (green) or `"release"` (yellow, also hold). `cs_knob.js` draws the needle from the dial's `needlecolor` on a dark cap and its `activeneedlecolor` on a light one, choosing when it paints, since a model switch (FG116, VTC) can recolour the caps. A wrapper knob the console doesn't show (SSL4KG's gate) gets its role in the wrapper's `build_device.py`.
 
 ## Devices with one knob colour
 
