@@ -52,6 +52,21 @@ POWER = "Device On"
 COLOR_KEYS = {"bg", "section", "border", "text", "dim", "tick"}
 CAPS = {"red", "green", "blue", "black", "brown", "grey", "white", "gate", "orange", "navy", "lightblue"}
 METER_STYLES = {"leds", "needle"}
+# docs/knob-style-guide.md: a knob's "ring" marks where it sits in the signal path, its
+# "needle" what a dynamics control does. The colours are in pmc_console_template.js.
+RINGS = {"input", "output", "mix"}
+NEEDLES = {"threshold", "ratio", "attack", "release"}
+
+
+def check_roles(path, pr):
+    for sec in pr["sections"]:
+        for row in sec["rows"]:
+            for it in row:
+                for k, ok in (("ring", RINGS), ("needle", NEEDLES)):
+                    if k in it and (not it.get("knob") or it[k] not in ok):
+                        sys.exit("%s: %s %r on %s (knobs only; one of %s)"
+                                 % (os.path.basename(path), k, it[k],
+                                    it.get("knob") or it.get("button") or "a meter", ", ".join(sorted(ok))))
 
 
 def check_colors(path, cols):
@@ -86,6 +101,7 @@ profiles = []
 for path in sorted(glob.glob(os.path.join(ROOT, "profiles", "*.json"))):
     pr = json.load(open(path, encoding="utf-8"))
     check_colors(path, pr.get("colors", {}))
+    check_roles(path, pr)
     if pr.get("native"):
         if "variants" in pr:
             sys.exit("%s: a native profile has no variants" % os.path.basename(path))
@@ -180,7 +196,8 @@ def remote_slots(pr):
     knobs, buttons = [], []
     for sec in pr["sections"]:
         for row in sec["rows"]:
-            ks = [[it["knob"], it.get("label", ""), it.get("cap", "grey")] for it in row if it.get("knob")]
+            ks = [[it["knob"], it.get("label", ""), it.get("cap", "grey"), it.get("ring"), it.get("needle")]
+                  for it in row if it.get("knob")]
             if ks:
                 knobs += ks + [None] * (2 - len(ks))
             buttons += [[it["button"], it.get("label", ""), it.get("off"), it.get("led", "red")]

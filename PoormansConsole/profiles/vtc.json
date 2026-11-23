@@ -35,12 +35,12 @@
   ]},
   {"name": "FILTER", "rows": [
    [{"knob": "HP Freq", "label": "HP FREQ", "cap": "green"},
-    {"knob": "Mix", "label": "MIX", "cap": "orange"}]
+    {"knob": "Mix", "label": "MIX", "cap": "orange", "ring": "mix"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output", "label": "OUTPUT", "cap": "blue"}],
-   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"},
-    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+   [{"knob": "Output", "label": "OUTPUT", "cap": "blue", "ring": "output"}],
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey", "ring": "input"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey", "ring": "output"}]
   ]}
  ]
 }

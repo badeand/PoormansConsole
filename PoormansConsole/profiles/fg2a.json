@@ -8,20 +8,20 @@
             "text": "#1c1e1f", "dim": "#454a47", "tick": "#2b2d2e"},
  "sections": [
   {"name": "INPUT", "rows": [
-   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey"},
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "grey", "ring": "input"},
     {"button": "Device On", "label": "ON", "led": "red"}]
   ]},
   {"name": "LEVELER", "rows": [
-   [{"knob": "Peak Reduction", "label": "PEAK RED", "cap": "black"},
-    {"knob": "Gain", "label": "GAIN", "cap": "black"}],
+   [{"knob": "Peak Reduction", "label": "PEAK RED", "cap": "black", "needle": "threshold"},
+    {"knob": "Gain", "label": "GAIN", "cap": "black", "ring": "output"}],
    [{"knob": "High Frequency Filter", "label": "HF", "cap": "grey"},
-    {"knob": "Mix", "label": "MIX", "cap": "grey"}],
+    {"knob": "Mix", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Mode", "label": "LIMIT", "led": "amber"},
     {"button": "Stereo Link", "label": "LINK", "led": "amber"}],
    [{"meter": "gr", "label": "GR"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+   [{"knob": "Output Gain", "label": "OUT dB", "cap": "grey", "ring": "output"}]
   ]}
  ]
 }

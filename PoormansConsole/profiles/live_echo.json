@@ -7,7 +7,7 @@
    [{"knob": "L 16th", "label": "TIME", "cap": "grey"},
     {"knob": "Feedback", "label": "FDBK", "cap": "grey"}],
    [{"knob": "Reverb Level", "label": "REVERB", "cap": "grey"},
-    {"knob": "Dry Wet", "label": "MIX", "cap": "grey"}],
+    {"knob": "Dry Wet", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Device On", "label": "ON", "led": "red"}]
   ]}
  ]

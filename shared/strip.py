@@ -36,11 +36,33 @@ CAP = {
     "red": rgba("#c42a2a"), "green": rgba("#2e8a45"), "blue": rgba("#2c5fb0"),
     "black": rgba("#1d1d1f"), "brown": rgba("#6b4a32"), "grey": rgba("#9a9c9e"),
     "white": rgba("#e6e4dc"), "gate": rgba("#3f7d4f"), "orange": rgba("#c8762a"),
-    "navy": rgba("#00558a"),
+    "navy": rgba("#00558a"), "lightblue": rgba("#5fa8dc"),
 }
+# docs/knob-style-guide.md: a ring round the cap marks a knob's place in the signal path, and
+# on dynamics controls the needle's colour marks what it does. cs_knob.js draws the ring from
+# the dial's dialcolor and the needle from its needlecolor.
+RIM = rgba("#202224")                      # no ring: the default dark rim
+RING = {"input": rgba("#e07b22"), "output": rgba("#2c6cd0"), "mix": rgba("#2fa84c")}
+NEEDLE_DEFAULT = rgba("#f7f7f2")
+NEEDLE = {"threshold": rgba("#e8402c"), "ratio": rgba("#6cc4f0"), "attack": rgba("#7cc84a"),
+          "release": rgba("#f0e040")}
 LED = {"red": rgba("#e0362c"), "green": rgba("#35c25a"), "amber": rgba("#e8a81e"),
        "white": rgba("#f0eee6")}
 UNIT = {"int": 0, "float": 1, "time": 2, "hz": 3, "db": 4, "pct": 5, "custom": 9}
+
+
+def profile_roles(profile_id):
+    """{longname: {"ring": ..., "needle": ...}} from the knobs of PoormansConsole/profiles/
+    <profile_id>.json, so a wrapper's panel marks the same knobs as its console column."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "PoormansConsole", "profiles", profile_id + ".json")
+    roles = {}
+    for sec in json.load(open(path, encoding="utf-8"))["sections"]:
+        for row in sec["rows"]:
+            for it in row:
+                if it.get("knob") and (it.get("ring") or it.get("needle")):
+                    roles[it["knob"]] = {k: it[k] for k in ("ring", "needle") if it.get(k)}
+    return roles
 
 
 def load_params(path):
@@ -135,12 +157,15 @@ def fit_exponent(t, mn, mx):
 # =============================================================== the patcher
 class Strip:
     def __init__(self, params, text_dim=TEXT_DIM, tick=TICK, meter_ink=None,
-                 meter_script="cs_grmeter.js"):
+                 meter_script="cs_grmeter.js", roles=None):
         """text_dim: default knob-label colour; tick: knob scale ticks; meter_ink: colour of the
         GR meter's numbers and captions (None keeps cs_grmeter.js's light default). A strip on a
         light panel passes dark ones. meter_script: the jsui that draws the GR meter, in the
-        strip's code/ folder; it takes the same inlets and "label" message as cs_grmeter.js."""
+        strip's code/ folder; it takes the same inlets and "label" message as cs_grmeter.js.
+        roles: {longname: {"ring": ..., "needle": ...}} (profile_roles), the ring and needle
+        of each knob that has one."""
         self.params = params
+        self.roles = roles or {}
         self.meter_script = meter_script
         self.text_dim, self.tick, self.meter_ink = text_dim, tick, meter_ink
         self.boxes, self.lines = [], []
@@ -196,6 +221,7 @@ class Strip:
 
     def dial(self, name, longname, short, rect, mn, mx, init, unit="float", exp=1.0, cap="grey",
              units=None):
+        role = self.roles.get(longname, {})
         b = self.add({
             "maxclass": "live.dial", "varname": name,
             "numinlets": 1, "numoutlets": 2, "outlettype": ["", "float"], "parameter_enable": 1,
@@ -205,7 +231,8 @@ class Strip:
             "appearance": 3, "fontsize": float(rect[2]),
             "showname": 0, "shownumber": 0, "valuepopup": 1, "valuepopuplabel": 3,
             "jspainterfile": "cs_knob.js",
-            "activedialcolor": CAP[cap], "dialcolor": rgba("#202224"), "needlecolor": TEXT,
+            "activedialcolor": CAP[cap], "dialcolor": RING[role["ring"]] if "ring" in role else RIM,
+            "needlecolor": NEEDLE[role["needle"]] if "needle" in role else NEEDLE_DEFAULT,
             "tricolor": self.tick,
             "saved_attribute_attributes": {"valueof": {
                 "parameter_longname": longname, "parameter_shortname": short,

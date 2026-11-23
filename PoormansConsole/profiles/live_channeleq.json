@@ -12,7 +12,7 @@
     {"button": "Highpass On", "label": "HPF", "led": "amber"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Gain", "label": "OUTPUT", "cap": "grey"}]
+   [{"knob": "Gain", "label": "OUTPUT", "cap": "grey", "ring": "output"}]
   ]}
  ]
 }

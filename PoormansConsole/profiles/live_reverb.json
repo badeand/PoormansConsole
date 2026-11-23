@@ -6,7 +6,7 @@
   {"name": "REVERB", "enable": "Device On", "rows": [
    [{"knob": "Room Size", "label": "SIZE", "cap": "grey"},
     {"knob": "Decay Time", "label": "DECAY", "cap": "grey"}],
-   [{"knob": "Dry/Wet", "label": "MIX", "cap": "grey"},
+   [{"knob": "Dry/Wet", "label": "MIX", "cap": "grey", "ring": "mix"},
     {"knob": "Stereo Image", "label": "WIDTH", "cap": "grey"}],
    [{"button": "Device On", "label": "ON", "led": "red"},
     {"button": "Freeze On", "label": "FREEZE", "led": "amber"}]

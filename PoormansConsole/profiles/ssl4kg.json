@@ -9,8 +9,8 @@
  "sections": [
   {"name": "INPUT", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
-   [{"knob": "Input Trim", "label": "INPUT", "cap": "grey"},
-    {"knob": "Mic Gain", "label": "MIC", "cap": "orange"}],
+   [{"knob": "Input Trim", "label": "INPUT", "cap": "grey", "ring": "input"},
+    {"knob": "Mic Gain", "label": "MIC", "cap": "orange", "ring": "input"}],
    [{"knob": "HPF", "label": "HPF", "cap": "white"},
     {"knob": "LPF", "label": "LPF", "cap": "white"}],
    [{"button": "Polarity", "label": "Ø", "led": "amber"},
@@ -29,16 +29,16 @@
     {"button": "EQ Type", "label": "G-TYPE", "off": "E-TYPE", "led": "white"}]
   ]},
   {"name": "COMP", "enable": "Dynamics In", "rows": [
-   [{"knob": "Comp Ratio", "label": "RATIO", "cap": "grey"},
-    {"knob": "Comp Threshold", "label": "THRESH", "cap": "grey"}],
-   [{"knob": "Comp Release", "label": "RELEASE", "cap": "grey"},
-    {"knob": "Comp Mix", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Comp Ratio", "label": "RATIO", "cap": "grey", "needle": "ratio"},
+    {"knob": "Comp Threshold", "label": "THRESH", "cap": "grey", "needle": "threshold"}],
+   [{"knob": "Comp Release", "label": "RELEASE", "cap": "grey", "needle": "release"},
+    {"knob": "Comp Mix", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Dynamics In", "label": "DYN IN", "led": "red"},
     {"button": "Comp Fast", "label": "F.ATK", "led": "amber"}],
    [{"meter": "gr", "label": "GR"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output Trim", "label": "OUTPUT", "cap": "grey"},
+   [{"knob": "Output Trim", "label": "OUTPUT", "cap": "grey", "ring": "output"},
     {"button": "Analogue VCA", "label": "ANALOG", "led": "red"}]
   ]}
  ]

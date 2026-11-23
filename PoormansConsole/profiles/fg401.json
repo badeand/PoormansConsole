@@ -9,21 +9,21 @@
  "sections": [
   {"name": "INPUT", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
-   [{"knob": "Threshold", "label": "THRESH", "cap": "black"},
-    {"knob": "Input Gain", "label": "IN dB", "cap": "black"}]
+   [{"knob": "Threshold", "label": "THRESH", "cap": "black", "needle": "threshold"},
+    {"knob": "Input Gain", "label": "IN dB", "cap": "black", "ring": "input"}]
   ]},
   {"name": "COMP", "rows": [
-   [{"knob": "Attack", "label": "ATTACK", "cap": "black"},
-    {"knob": "Release", "label": "RELEASE", "cap": "black"}],
-   [{"knob": "Ratio", "label": "RATIO", "cap": "black"},
-    {"knob": "Mix", "label": "MIX", "cap": "black"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "black", "needle": "attack"},
+    {"knob": "Release", "label": "RELEASE", "cap": "black", "needle": "release"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "black", "needle": "ratio"},
+    {"knob": "Mix", "label": "MIX", "cap": "black", "ring": "mix"}],
    [{"button": "Transformer", "label": "XFMR", "led": "amber"},
     {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}],
    [{"meter": "gr", "label": "GR"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Make-Up Gain", "label": "MAKEUP", "cap": "black"},
-    {"knob": "Output Gain", "label": "OUT dB", "cap": "black"}]
+   [{"knob": "Make-Up Gain", "label": "MAKEUP", "cap": "black", "ring": "output"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "black", "ring": "output"}]
   ]}
  ]
 }

@@ -6,8 +6,8 @@
   {"name": "SATURATOR", "enable": "Device On", "rows": [
    [{"knob": "Drive", "label": "DRIVE", "cap": "orange"},
     {"knob": "Type", "label": "TYPE", "cap": "grey"}],
-   [{"knob": "Output", "label": "OUTPUT", "cap": "grey"},
-    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Output", "label": "OUTPUT", "cap": "grey", "ring": "output"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Device On", "label": "ON", "led": "amber"}]
   ]}
  ]

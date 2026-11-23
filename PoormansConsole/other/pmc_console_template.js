@@ -100,6 +100,11 @@ var CAP = {
 	brown: hex("#6b4a32"), grey: hex("#9a9c9e"), white: hex("#e6e4dc"), gate: hex("#3f7d4f"),
 	orange: hex("#c8762a"), navy: hex("#00558a"), lightblue: hex("#5fa8dc")
 };
+// docs/knob-style-guide.md: a ring round the cap marks an input, output or mix knob; on
+// dynamics controls the needle's colour says what the knob does
+var RING = { input: hex("#e07b22"), output: hex("#2c6cd0"), mix: hex("#2fa84c") };
+var RIM = [0.12, 0.12, 0.13, 1];
+var NEEDLE = { threshold: hex("#e8402c"), ratio: hex("#6cc4f0"), attack: hex("#7cc84a"), release: hex("#f0e040") };
 var LED = { red: hex("#e0362c"), green: hex("#35c25a"), amber: hex("#e8a81e"), white: hex("#f0eee6") };
 
 // Every Live device, native or Max for Live, has this parameter (its on/off switch). It's
@@ -182,6 +187,7 @@ function layoutRow(lay, row, sec, y) {
 		var cell = {
 			kind: kind, param: it.knob || it.button || null, meter: it.meter || null,
 			label: it.label || "", off: it.off || null, cap: it.cap || "grey", led: it.led || "red",
+			ring: it.ring || null, needle: it.needle || null,
 			style: it.style || null,
 			x: span ? 0 : c * COL_W, y: y, w: span ? STRIP_W : COL_W, h: h, sec: sec
 		};
@@ -1009,16 +1015,19 @@ function rshow(name, on) {
 	} catch (e) { post("PoormansConsole: remote " + name + ": " + e + "\n"); }
 }
 // knob and button colours as in the console: the cap colour as the dial's face, with a dark
-// needle on light caps; the LED colour as the toggle's checked colour
+// needle on light caps unless the knob has a needle colour, and its ring as the dial's
+// outline; the LED colour as the toggle's checked colour
 function rcolor(name, attr, c) {
 	rsend(name, attr, Math.round(c[0] * 1000) / 1000, Math.round(c[1] * 1000) / 1000,
 		Math.round(c[2] * 1000) / 1000, 1);
 }
-function rknobColor(i, cap) { rdialColor("mr_kd" + i, CAP[cap] || CAP.grey); }
-function rdialColor(name, c) {
+var R_OUTLINE = hex("#5a5f66");      // the remote dials' outline without a ring
+function rknobColor(i, cap, ring, needle) { rdialColor("mr_kd" + i, CAP[cap] || CAP.grey, ring, needle); }
+function rdialColor(name, c, ring, needle) {
 	var light = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] > 0.55;
 	rcolor(name, "bgcolor", c);
-	rcolor(name, "needlecolor", light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]);
+	rcolor(name, "needlecolor", NEEDLE[needle] || (light ? [0.07, 0.07, 0.08] : [0.97, 0.97, 0.95]));
+	rcolor(name, "outlinecolor", RING[ring] || R_OUTLINE);
 }
 function rtouched(name) { return Date.now() - (rem.touch[name] || 0) < R_TOUCH_MS; }
 function rpos(name, p) {
@@ -1050,7 +1059,7 @@ function remoteTick() {
 		rshow("mr_kl" + i, p);
 		rshow("mr_kd" + i, p);
 		rshow("mr_kv" + i, p);
-		if (p) rknobColor(i, capOf(vr, s[0], s[2]));
+		if (p) rknobColor(i, capOf(vr, s[0], s[2]), s[3], s[4]);
 		rtext("mr_kl" + i, s ? s[1] : "");
 		rpos("mr_kd" + i, p);
 		rvalue("mr_kv" + i, p);
@@ -1197,7 +1206,8 @@ function fitText(s, maxw, size) {
 	return s + "..";
 }
 
-function drawKnob(cx, cy, d, n, cap, alpha, tick) {
+// ring, needle: names in RING and NEEDLE, or null for the dark rim and the light needle
+function drawKnob(cx, cy, d, n, cap, alpha, tick, ring, needle) {
 	var R = d / 2, i, a, r0, deg = Math.PI / 180;
 	tick = tick || C.tick;
 	mgraphics.set_line_width(1);
@@ -1213,7 +1223,8 @@ function drawKnob(cx, cy, d, n, cap, alpha, tick) {
 	mgraphics.set_source_rgba(0, 0, 0, 0.45 * alpha);
 	mgraphics.ellipse(cx - rs + 1, cy - rs + 1.5, rs * 2, rs * 2);
 	mgraphics.fill();
-	mgraphics.set_source_rgba(0.12, 0.12, 0.13, alpha);
+	var rim = RING[ring] || RIM;
+	mgraphics.set_source_rgba(rim[0], rim[1], rim[2], alpha);
 	mgraphics.ellipse(cx - rs, cy - rs, rs * 2, rs * 2);
 	mgraphics.fill();
 	var rc = rs * 0.78;
@@ -1225,7 +1236,8 @@ function drawKnob(cx, cy, d, n, cap, alpha, tick) {
 	mgraphics.fill();
 	a = (135 + n * 270) * deg;
 	mgraphics.set_line_width(Math.max(1.5, R * 0.12));
-	mgraphics.set_source_rgba(0.97, 0.97, 0.95, alpha);
+	var nc = NEEDLE[needle] || [0.97, 0.97, 0.95];
+	mgraphics.set_source_rgba(nc[0], nc[1], nc[2], alpha);
 	mgraphics.move_to(cx + Math.cos(a) * rs * 0.15, cy + Math.sin(a) * rs * 0.15);
 	mgraphics.line_to(cx + Math.cos(a) * (rs - 1), cy + Math.sin(a) * (rs - 1));
 	mgraphics.stroke();
@@ -1578,7 +1590,8 @@ function drawStrip(st, x0, num) {
 		if (cell.kind == "knob") {
 			textC(cell.label, cx, cy + 9, 7, live ? pal.dim : [pal.dim[0], pal.dim[1], pal.dim[2], 0.5], false);
 			drawKnob(cx, cy + 12 + KNOB_D / 2, KNOB_D, p ? toPos(p, p.value) : 0,
-				CAP[capOf(vr, cell.param, cell.cap)] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2, pal.tick);
+				CAP[capOf(vr, cell.param, cell.cap)] || CAP.grey, p ? (live ? 1 : 0.45) : 0.2, pal.tick,
+				cell.ring, cell.needle);
 		} else {
 			var on = p && p.value >= 0.5;
 			drawButton(x0 + cell.x + 3, cy + 3, cell.w - 6, 14, on,

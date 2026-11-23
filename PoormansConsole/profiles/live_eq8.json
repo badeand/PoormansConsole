@@ -129,7 +129,8 @@
      {
       "knob": "Output Gain",
       "label": "OUTPUT",
-      "cap": "grey"
+      "cap": "grey",
+      "ring": "output"
      },
      {
       "knob": "Scale",

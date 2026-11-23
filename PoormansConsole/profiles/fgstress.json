@@ -7,14 +7,14 @@
  "sections": [
   {"name": "INPUT", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
-   [{"knob": "Input", "label": "INPUT", "cap": "black"},
-    {"knob": "Input Gain", "label": "IN dB", "cap": "grey"}]
+   [{"knob": "Input", "label": "INPUT", "cap": "black", "ring": "input", "needle": "threshold"},
+    {"knob": "Input Gain", "label": "IN dB", "cap": "grey", "ring": "input"}]
   ]},
   {"name": "COMP", "rows": [
-   [{"knob": "Attack", "label": "ATTACK", "cap": "black"},
-    {"knob": "Release", "label": "RELEASE", "cap": "black"}],
-   [{"knob": "Ratio", "label": "RATIO", "cap": "grey"},
-    {"knob": "Mix", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "black", "needle": "attack"},
+    {"knob": "Release", "label": "RELEASE", "cap": "black", "needle": "release"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "grey", "needle": "ratio"},
+    {"knob": "Mix", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Detector HP", "label": "DET HP", "led": "green"},
     {"button": "Detector Peak", "label": "PEAK", "led": "amber"}],
    [{"button": "Stereo Link", "label": "LINK", "led": "amber"}],
@@ -25,8 +25,8 @@
     {"button": "Audio HP", "label": "AUDIO HP", "led": "green"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output", "label": "OUTPUT", "cap": "black"},
-    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey"}]
+   [{"knob": "Output", "label": "OUTPUT", "cap": "black", "ring": "output"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "grey", "ring": "output"}]
   ]}
  ]
 }

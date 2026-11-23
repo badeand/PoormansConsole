@@ -9,24 +9,24 @@
  "sections": [
   {"name": "COMP", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
-   [{"knob": "Comp Threshold", "label": "THRESH", "cap": "white"},
-    {"knob": "Comp Ratio", "label": "RATIO", "cap": "white"}],
-   [{"knob": "Comp Release", "label": "RELEASE", "cap": "white"},
+   [{"knob": "Comp Threshold", "label": "THRESH", "cap": "white", "needle": "threshold"},
+    {"knob": "Comp Ratio", "label": "RATIO", "cap": "white", "needle": "ratio"}],
+   [{"knob": "Comp Release", "label": "RELEASE", "cap": "white", "needle": "release"},
     {"button": "Comp Linear Release", "label": "LIN", "led": "red"}],
    [{"button": "Comp Knee", "label": "HARD", "led": "red"},
     {"button": "Comp Fast Attack", "label": "F.ATK", "led": "red"}],
    [{"meter": "gr", "label": "GR"}]
   ]},
   {"name": "GATE", "rows": [
-   [{"knob": "Gate Threshold", "label": "THRESH", "cap": "green"},
-    {"knob": "Gate Range", "label": "RANGE", "cap": "green"}],
-   [{"knob": "Gate Release", "label": "RELEASE", "cap": "green"},
+   [{"knob": "Gate Threshold", "label": "THRESH", "cap": "green", "needle": "threshold"},
+    {"knob": "Gate Range", "label": "RANGE", "cap": "green", "needle": "ratio"}],
+   [{"knob": "Gate Release", "label": "RELEASE", "cap": "green", "needle": "release"},
     {"button": "Expander", "label": "EXP", "off": "GATE", "led": "red"}],
    [{"button": "Gate Fast Attack", "label": "F.ATK", "led": "red"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Mix", "label": "MIX", "cap": "brown"},
-    {"knob": "Output Gain", "label": "OUT", "cap": "brown"}],
+   [{"knob": "Mix", "label": "MIX", "cap": "brown", "ring": "mix"},
+    {"knob": "Output Gain", "label": "OUT", "cap": "brown", "ring": "output"}],
    [{"button": "Stereo Link", "label": "LINK", "led": "red"}]
   ]}
  ]

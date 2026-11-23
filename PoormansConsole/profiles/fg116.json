@@ -27,22 +27,22 @@
   {"name": "INPUT", "rows": [
    [{"button": "Device On", "label": "ON", "led": "red"}],
    [{"knob": "FET Model", "label": "MODEL", "cap": "white"},
-    {"knob": "Input", "label": "INPUT", "cap": "white"}]
+    {"knob": "Input", "label": "INPUT", "cap": "white", "ring": "input", "needle": "threshold"}]
   ]},
   {"name": "COMP", "rows": [
-   [{"knob": "Attack", "label": "ATTACK", "cap": "white"},
-    {"knob": "Release", "label": "RELEASE", "cap": "white"}],
-   [{"knob": "Ratio", "label": "RATIO", "cap": "white"},
-    {"knob": "Mix", "label": "MIX", "cap": "white"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "white", "needle": "attack"},
+    {"knob": "Release", "label": "RELEASE", "cap": "white", "needle": "release"}],
+   [{"knob": "Ratio", "label": "RATIO", "cap": "white", "needle": "ratio"},
+    {"knob": "Mix", "label": "MIX", "cap": "white", "ring": "mix"}],
    [{"button": "Compression", "label": "COMP", "led": "amber"},
     {"button": "Circuit", "label": "CIRC 2", "off": "CIRC 1", "led": "white"}],
    [{"button": "Sidechain HP", "label": "SC HP", "led": "amber"}],
    [{"meter": "gr", "label": "GR"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output", "label": "OUTPUT", "cap": "white"}],
-   [{"knob": "Input Gain", "label": "IN dB", "cap": "white"},
-    {"knob": "Output Gain", "label": "OUT dB", "cap": "white"}]
+   [{"knob": "Output", "label": "OUTPUT", "cap": "white", "ring": "output"}],
+   [{"knob": "Input Gain", "label": "IN dB", "cap": "white", "ring": "input"},
+    {"knob": "Output Gain", "label": "OUT dB", "cap": "white", "ring": "output"}]
   ]}
  ]
 }

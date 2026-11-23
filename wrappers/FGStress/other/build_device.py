@@ -24,7 +24,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
-from strip import Strip, load_params, BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM  # noqa: E402
+from strip import Strip, profile_roles, load_params, BG, SECTION, SECTION_BORDER, TEXT, TEXT_DIM  # noqa: E402
 
 # The bundle sits in a vendor subfolder, so vst3host~ gets the full path.
 PLUGIN_NAME = "/Library/Audio/Plug-Ins/VST3/Slate Digital/VM FG-Stress.vst3"
@@ -45,7 +45,7 @@ for i, title in EXPECT.items():
 
 DEVICE_W, DEVICE_H = 366, 169
 
-s = Strip(PARAMS)
+s = Strip(PARAMS, roles=profile_roles("fgstress"))
 comment = s.comment
 
 # =============================================================== DSP (patching view)

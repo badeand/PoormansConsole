@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
 import json  # noqa: E402
-from strip import Strip, load_params, rgba  # noqa: E402
+from strip import Strip, profile_roles, load_params, rgba  # noqa: E402
 
 # FG-2A faceplate: light grey-green with dark ink (issue #21). The palette lives in the console
 # profile, so PoormansConsole draws this device's block in the same colours.
@@ -55,7 +55,7 @@ for i, title in EXPECT.items():
 
 DEVICE_W, DEVICE_H = 299, 169
 
-s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_ink=TEXT)
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_ink=TEXT, roles=profile_roles("fg2a"))
 comment = s.comment
 
 # =============================================================== DSP (patching view)

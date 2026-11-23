@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
 import json  # noqa: E402
-from strip import Strip, load_params, raw_table, simplify, norm_to_phys, rgba  # noqa: E402
+from strip import Strip, profile_roles, load_params, raw_table, simplify, norm_to_phys, rgba  # noqa: E402
 
 # SSL 4K G faceplate: mid grey (issue #22). The palette lives in the console profile, so
 # PoormansConsole draws this device's block in the same colours.
@@ -42,7 +42,11 @@ PARAMS = load_params(os.path.join(HERE, "ssl4kg_params.json"))
 
 DEVICE_W, DEVICE_H = 668, 169
 
-s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK)
+# knob rings and needles as in the console profile, plus the gate, which the console leaves out
+ROLES = dict(profile_roles("ssl4kg"), **{"Gate Threshold": {"needle": "threshold"},
+                                         "Gate Range": {"needle": "ratio"},
+                                         "Gate Release": {"needle": "release"}})
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, roles=ROLES)
 panel, comment, dial = s.panel, s.comment, s.dial
 ssl_dial, ssl_button = s.plugin_dial, s.plugin_button
 

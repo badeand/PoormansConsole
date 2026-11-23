@@ -4,17 +4,17 @@
  "native": ["GlueCompressor"],
  "sections": [
   {"name": "COMP", "enable": "Device On", "rows": [
-   [{"knob": "Threshold", "label": "THRESH", "cap": "grey"},
-    {"knob": "Ratio", "label": "RATIO", "cap": "grey"}],
-   [{"knob": "Attack", "label": "ATTACK", "cap": "grey"},
-    {"knob": "Release", "label": "RELEASE", "cap": "grey"}],
-   [{"knob": "Range", "label": "RANGE", "cap": "grey"},
-    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Threshold", "label": "THRESH", "cap": "grey", "needle": "threshold"},
+    {"knob": "Ratio", "label": "RATIO", "cap": "grey", "needle": "ratio"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "grey", "needle": "attack"},
+    {"knob": "Release", "label": "RELEASE", "cap": "grey", "needle": "release"}],
+   [{"knob": "Range", "label": "RANGE", "cap": "grey", "needle": "ratio"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Device On", "label": "ON", "led": "red"},
     {"button": "Peak Clip In", "label": "CLIP", "led": "amber"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Makeup", "label": "MAKEUP", "cap": "grey"}]
+   [{"knob": "Makeup", "label": "MAKEUP", "cap": "grey", "ring": "output"}]
   ]}
  ]
 }

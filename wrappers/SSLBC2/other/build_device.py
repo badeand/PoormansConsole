@@ -24,7 +24,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ROOT)), "shared"))
-from strip import Strip, load_params, rgba  # noqa: E402
+from strip import Strip, profile_roles, load_params, rgba  # noqa: E402
 
 # Editor colours (sampled from its screenshot, issue #20). The palette lives in the console
 # profile, so PoormansConsole draws this device's block in the same colours.
@@ -51,7 +51,7 @@ for i, title in EXPECT.items():
 
 DEVICE_W, DEVICE_H = 340, 169
 
-s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_script="cs_needlemeter.js")
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_script="cs_needlemeter.js", roles=profile_roles("sslbc2"))
 comment = s.comment
 
 # =============================================================== DSP (patching view)

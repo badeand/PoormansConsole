@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(ROOT))
 sys.path.insert(0, os.path.join(REPO, "shared"))
-from strip import CAP, Strip, load_params, rgba  # noqa: E402
+from strip import CAP, Strip, profile_roles, load_params, rgba  # noqa: E402
 
 PROFILE = os.path.join(REPO, "PoormansConsole", "profiles", "fg116.json")
 VARIANTS = json.load(open(PROFILE, encoding="utf-8"))["variants"]["items"]
@@ -51,7 +51,7 @@ BG, SECTION, SECTION_BORDER = rgba(FIRST["bg"]), rgba(FIRST["section"]), rgba(FI
 TEXT, TEXT_DIM, TICK = rgba(FIRST["text"]), rgba(FIRST["dim"]), rgba(FIRST["tick"], 0.85)
 FIRST_CAPS = VARIANTS[0]["caps"]
 
-s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_ink=TEXT)
+s = Strip(PARAMS, text_dim=TEXT_DIM, tick=TICK, meter_ink=TEXT, roles=profile_roles("fg116"))
 comment = s.comment
 
 # =============================================================== DSP (patching view)

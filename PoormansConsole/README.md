@@ -69,7 +69,8 @@ strips, the remote keeps the last one.
   left to right), with each knob's label and value. Each console row with knobs takes one
   pair. Up to 8 buttons in a row below them (a button with an `off` label shows it when off).
   Knobs have the console's cap colours (as the dial's face, with a dark needle on light
-  caps), and buttons light in their LED colour.
+  caps), rings (as the dial's outline) and needle colours, and buttons light in their LED
+  colour.
   A lone knob leaves the pair's right slot empty.
 - Knobs and buttons with no parameter for the current device (an empty slot, or a profile
   name the device doesn't have) are hidden and moved out of the frame, so Mira drops them.
@@ -114,7 +115,8 @@ Every device type is a profile in `profiles/*.json`:
 | names | Profiles use longnames. The Live API reports a parameter's **short name**, so the build translates the names and requires the device's short names to be unique |
 | `Device On` | Live's on/off switch, which every device has. The console observes it for every profile: while it's off, the device's controls are dimmed and ignore the mouse and the Mira remote. Show it as `{"button": "Device On", "label": "ON", "led": "red"}`. Strip profiles may name it although it isn't in the strip's patcher |
 | `variants` | For a strip that hosts several plug-ins: `{"param": <enum longname>, "items": [{"label", "colors", "caps": {longname: cap}}, ...]}`, one item per enum entry, in order. The block's title, colours and knob caps, and the remote's, follow the parameter. `param` must be a control in the profile |
-| row item | `{"knob": longname, "label", "cap"}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
+| row item | `{"knob": longname, "label", "cap", "ring"?, "needle"?}` · `{"button": longname, "label", "off"?, "led"}` · `{"meter": "gr", "label"}` (full width). Up to 2 items per row |
+| `ring`, `needle` | Optional on a knob item. `ring`: `input`, `output` or `mix`, a coloured ring round the cap. `needle`: `threshold`, `ratio`, `attack` or `release`, the needle's colour on a dynamics control. A wrapper's panel reads them from its profile (`profile_roles` in `shared/strip.py`), so both mark the same knobs |
 | `show` | Optional on a knob or button item: a parameter that hides the item's whole row while it's off, and the device block shrinks to fit (EQ Eight's band switches). The Mira remote keeps the row |
 
 Caps: red, green, blue, black, brown, grey, white, gate, orange, navy, lightblue. LEDs: red, green, amber, white. Which cap and LED to give a control: [docs/knob-style-guide.md](../docs/knob-style-guide.md).

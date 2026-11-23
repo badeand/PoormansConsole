@@ -4,17 +4,17 @@
  "native": ["Compressor2"],
  "sections": [
   {"name": "COMP", "enable": "Device On", "rows": [
-   [{"knob": "Threshold", "label": "THRESH", "cap": "grey"},
-    {"knob": "Ratio", "label": "RATIO", "cap": "grey"}],
-   [{"knob": "Attack", "label": "ATTACK", "cap": "grey"},
-    {"knob": "Release", "label": "RELEASE", "cap": "grey"}],
-   [{"knob": "Knee", "label": "KNEE", "cap": "grey"},
-    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey"}],
+   [{"knob": "Threshold", "label": "THRESH", "cap": "grey", "needle": "threshold"},
+    {"knob": "Ratio", "label": "RATIO", "cap": "grey", "needle": "ratio"}],
+   [{"knob": "Attack", "label": "ATTACK", "cap": "grey", "needle": "attack"},
+    {"knob": "Release", "label": "RELEASE", "cap": "grey", "needle": "release"}],
+   [{"knob": "Knee", "label": "KNEE", "cap": "grey", "needle": "ratio"},
+    {"knob": "Dry/Wet", "label": "MIX", "cap": "grey", "ring": "mix"}],
    [{"button": "Device On", "label": "ON", "led": "red"},
     {"button": "Auto Release On/Off", "label": "AUTO", "led": "amber"}]
   ]},
   {"name": "OUTPUT", "rows": [
-   [{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey"},
+   [{"knob": "Output Gain", "label": "OUTPUT", "cap": "grey", "ring": "output"},
     {"button": "Makeup", "label": "MAKEUP", "led": "green"}]
   ]}
  ]

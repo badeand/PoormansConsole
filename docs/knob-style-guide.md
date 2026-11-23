@@ -21,7 +21,7 @@ Keep a device to a few caps. Colour marks what a knob belongs to (a band, a sect
 | `red` | `#c42a2a` | light | EQ high band (HF) |
 | `orange` | `#c8762a` | light | Drive, saturation, mic/preamp gain. EQ Eight band 7 |
 | `green` | `#2e8a45` | light | EQ high-mid band (HMF). Expander/gate on a device without a `gate` colour |
-| `lightblue` | `#5fa8dc` | dark | EQ Eight band 5 (console and remote only, see below) |
+| `lightblue` | `#5fa8dc` | dark | EQ Eight band 5 |
 | `blue` | `#2c5fb0` | light | EQ low-mid band (LMF) |
 | `navy` | `#00558a` | light | Plug-ins with navy knobs (SSLBC2) |
 | `gate` | `#3f7d4f` | light | Gate/expander section (SSL4KG) |
@@ -92,7 +92,7 @@ Every other knob keeps the default dark rim. Some examples:
 
 An input knob that drives a fixed-threshold compressor (FG116 `INPUT`, FGStress `INPUT`) gets both the orange ring and the red needle from the next section.
 
-The builders don't draw rings yet: the console's `drawKnob` and `cs_knob.js` draw a fixed dark rim. The ring colour has to be added there, and to the Mira remote's dials where they support it, and profiles need a way to set it, before devices follow this section.
+In a profile, set it on the knob item as `"ring": "input"`, `"output"` or `"mix"`. A wrapper's panel takes its rings and needles from its console profile (`profile_roles` in `shared/strip.py`), and `cs_knob.js` draws the ring from the dial's `dialcolor`. On the Mira remote the ring is the dial's outline.
 
 ## Needle colours on compressors and gates
 
@@ -116,7 +116,7 @@ For example, a dynamics section with grey caps:
 | `ATTACK` | `grey` | green |
 | `RELEASE` | `grey` | yellow |
 
-The builders don't draw these colours yet: the console and the Mira remote use a fixed needle colour, and each wrapper panel uses one needle colour for every knob. The needle colours have to be added to `shared/strip.py` (the dial's `needlecolor`) and to the console's `drawKnob` and `rdialColor` in `pmc_console_template.js`, and profiles need a way to set them, before devices follow this section.
+In a profile, set it on the knob item as `"needle": "threshold"` (red), `"ratio"` (light blue, also range and knee), `"attack"` (green) or `"release"` (yellow, also hold). `cs_knob.js` draws the needle from the dial's `needlecolor`. A wrapper knob the console doesn't show (SSL4KG's gate) gets its role in the wrapper's `build_device.py`.
 
 ## Devices with one knob colour
 
@@ -131,7 +131,5 @@ Add a new cap only when no existing one is close to the device's own. A cap name
 - `shared/strip.py` (`CAP`), for the wrapper panels
 - `PoormansConsole/other/pmc_console_template.js` (`CAP`), for the console and the Mira remote
 - `PoormansConsole/other/build_console.py` (`CAPS`), which rejects unknown cap names in profiles
-
-`lightblue` is currently defined only in the console and its check, because no wrapper panel uses it yet. Add it to `shared/strip.py` before using it on a panel.
 
 Add the colour to the palette table above, then rebuild the strips and the console.

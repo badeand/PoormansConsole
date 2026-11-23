@@ -1,5 +1,7 @@
 // ClassicStrip – console-style knob painter for live.dial (@jspainterfile cs_knob.js)
-// Cap colour comes from the dial's activedialcolor attribute, scale ticks from its tricolor.
+// Cap colour comes from the dial's activedialcolor attribute, scale ticks from its tricolor,
+// the rim round the cap from its dialcolor (an orange, blue or green ring marks an input,
+// output or mix knob) and the needle from its needlecolor (docs/knob-style-guide.md).
 // jspainter files must NOT call mgraphics.init(); the host object owns the context.
 // If anything here fails, we fall back to the stock live.dial drawing so a knob never disappears.
 
@@ -37,6 +39,13 @@ function tickcolour() {
 	try { c = box.getattr("tricolor"); } catch (err) {}
 	if (!c || c.length < 3) return [0.88, 0.88, 0.86, 0.85];
 	return [Number(c[0]), Number(c[1]), Number(c[2]), c.length > 3 ? Number(c[3]) : 1];
+}
+
+function attrcolour(name, d) {
+	var c = null;
+	try { c = box.getattr(name); } catch (err) {}
+	if (!c || c.length < 3) return d;
+	return [Number(c[0]), Number(c[1]), Number(c[2]), 1];
 }
 
 function capcolour() {
@@ -91,7 +100,8 @@ function drawknob() {
 	mgraphics.set_source_rgba(0, 0, 0, 0.45);
 	mgraphics.ellipse(cx - rs + 1, cy - rs + 1.5, rs * 2, rs * 2);
 	mgraphics.fill();
-	mgraphics.set_source_rgba(0.12, 0.12, 0.13, 1);
+	var rim = attrcolour("dialcolor", [0.12, 0.12, 0.13, 1]);
+	mgraphics.set_source_rgba(rim[0], rim[1], rim[2], 1);
 	mgraphics.ellipse(cx - rs, cy - rs, rs * 2, rs * 2);
 	mgraphics.fill();
 
@@ -108,7 +118,8 @@ function drawknob() {
 	// pointer
 	a = (135 + n * 270) * deg;
 	mgraphics.set_line_width(Math.max(1.5, R * 0.12));
-	mgraphics.set_source_rgba(0.97, 0.97, 0.95, 1);
+	var nc = attrcolour("needlecolor", [0.97, 0.97, 0.95, 1]);
+	mgraphics.set_source_rgba(nc[0], nc[1], nc[2], 1);
 	mgraphics.move_to(cx + Math.cos(a) * rs * 0.15, cy + Math.sin(a) * rs * 0.15);
 	mgraphics.line_to(cx + Math.cos(a) * (rs - 1), cy + Math.sin(a) * (rs - 1));
 	mgraphics.stroke();
