@@ -1,26 +1,25 @@
 ---
 name: fix-issue
-description: "Fix a Gitea issue by id on a new branch. Usage: /fix-issue <id>"
+description: "Fix a GitHub issue by id on a new branch. Usage: /fix-issue <id>"
 disable-model-invocation: true
 ---
 
 Fix the issue whose id the user passed. If no id was passed, ask for it.
 
-The issue tracker is Gitea at `http://srv-k16c-14.local:4343`, reached with the `tea` CLI (already logged in).
+The issue tracker is GitHub Issues on `badeand/PoormansConsole`, reached with the `gh` CLI (already logged in).
 
 ## 1. Read the issue
 
 ```sh
-tea issues <id> --comments --output json
+gh issue view <id> --json number,title,body,labels,comments
 ```
 
 State the issue's title. Read the body and every comment.
 
-Images in the body (`![...](/attachments/<uuid>)`) need auth to download. Fetch each into the scratchpad directory and view it with Read:
+Images in the body or comments are public URLs (`https://raw.githubusercontent.com/...` for issues migrated from Gitea, `https://github.com/user-attachments/...` for newer ones). Fetch each into the scratchpad directory and view it with Read:
 
 ```sh
-T=$(awk '/token:/{print $NF; exit}' "$HOME/Library/Application Support/tea/config.yml")
-curl -s -H "Authorization: token $T" -o <scratchpad>/<uuid>.png http://srv-k16c-14.local:4343/attachments/<uuid>
+curl -sL -o <scratchpad>/<name>.png '<image url>'
 ```
 
 Done when you can state, in one or two sentences, the wrong behaviour and the expected behaviour. If the issue is too vague to state that, ask the user before going further.
@@ -67,7 +66,7 @@ Commit to the issue branch with a message referencing the issue (`Fix #<id>: <ti
 After the commit, add one comment to the issue so the tracker records the fix:
 
 ```sh
-tea comment <id> "$(cat <<'EOF'
+gh issue comment <id> --body "$(cat <<'EOF'
 <comment body>
 EOF
 )"

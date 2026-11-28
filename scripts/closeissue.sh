@@ -1,5 +1,5 @@
 #!/bin/bash
-# Close the Gitea issue for the current branch (issue-<id>-...), then merge to main.
+# Close the GitHub issue for the current branch (issue-<id>-...), then merge to main.
 set -e
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -15,8 +15,7 @@ else
   exit 1
 fi
 
-tea comment "$ISSUE" "Fixed in branch \`$BRANCH\`."
-tea issues close "$ISSUE"
+gh issue close "$ISSUE" --comment "Fixed in branch \`$BRANCH\`."
 echo "Closed issue #$ISSUE."
 
 ./scripts/mergetomain.sh

@@ -2,11 +2,11 @@
 
 ### Issue tracker
 
-Issues live in the repo's self-hosted Gitea Issues (srv-k16c-14.local:4343), managed with the `tea` CLI. See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues (`badeand/PoormansConsole`), managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Default roles, except needs-info → `question` (Gitea's existing label). See `docs/agents/triage-labels.md`.
+Default roles, except needs-info → `question` (the existing label). See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
