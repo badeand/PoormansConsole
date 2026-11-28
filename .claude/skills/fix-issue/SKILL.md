@@ -31,9 +31,10 @@ The working tree must be clean; if it is not, stop and ask. Branch from `main`:
 ```sh
 git fetch origin
 git switch --no-track -c issue-<id>-<slug> origin/main
+git push -u origin issue-<id>-<slug>
 ```
 
-Keep `--no-track`: without it the new branch tracks `origin/main`, and a later plain `git push` fails because the upstream name doesn't match the branch name.
+Keep `--no-track`: without it the new branch tracks `origin/main`, and a later plain `git push` fails because the upstream name doesn't match the branch name. The `git push -u` creates `origin/issue-<id>-<slug>` at `main`'s commit and makes it the branch's upstream. Done when `git status -sb` shows `## issue-<id>-<slug>...origin/issue-<id>-<slug>`.
 
 `<slug>` is the issue title in lowercase kebab-case, ASCII only, at most ~5 words (`Console: GR meter stuck at zero` → `issue-1-console-gr-meter-stuck`).
 
@@ -96,4 +97,4 @@ Write for someone reading the issue later, not for the user in this session. Don
 
 ## 5. Hand back
 
-Leave the branch unmerged and unpushed, and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment. Remind the user that once they've checked it, `scripts/closeissue.sh` pushes the branch, closes the issue, merges it to `main` and deletes the branch.
+Leave the branch unmerged, keep the fix commit local (the upstream branch from step 2 stays at `main`'s commit), and leave the issue open: the user checks both by hand. Report the branch name, what caused the issue, what changed, how you verified it, and that the issue has a comment. Remind the user that once they've checked it, `scripts/closeissue.sh` pushes the branch, closes the issue, merges it to `main` and deletes the branch.
