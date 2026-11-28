@@ -20,7 +20,7 @@ Live parameter. The device panel, automation, undo and the console therefore alw
 tracks (A Reverb and B Delay) and SSLBC2 on the Master track. On the Keys track, EQ Eight
 is folded.*
 
-The whole user documentation (the project README, this manual and the device catalogue) is
+The whole user documentation (the [feature overview](../features/README.md), this manual and the device catalogue) is
 also available as one PDF: `dist/PoormansConsole-UserDocumentation.pdf`.
 
 ---

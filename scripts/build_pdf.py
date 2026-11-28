@@ -5,7 +5,7 @@ Builds the user documentation as one PDF:
   dist/PoormansConsole-UserDocumentation.pdf
 
 with, in this order:
-  1. README.md                       what PoormansConsole is
+  1. docs/features/README.md         what PoormansConsole is
   2. docs/manual/README.md           the user manual
   3. docs/devices/README.md          the device catalogue, then each device's page, in the
                                      order the catalogue lists them
@@ -27,7 +27,7 @@ from urllib.request import pathname2url
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(REPO, "dist", "PoormansConsole-UserDocumentation.pdf")
-README = "README.md"
+FEATURES = "docs/features/README.md"
 MANUAL = "docs/manual/README.md"
 CATALOGUE = "docs/devices/README.md"
 TITLE = "PoormansConsole user documentation"
@@ -53,7 +53,7 @@ def corner_logo():
         fail("%s: no width and height to set" % os.path.relpath(LOGO, REPO))
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
 # Pages whose first heading reads differently in the PDF than on their own.
-PDF_TITLES = {README: "Features", MANUAL: "How to use PoormansConsole"}
+PDF_TITLES = {FEATURES: "Features", MANUAL: "How to use PoormansConsole"}
 PX_PER_CSS = 2        # the pictures' pixels per Max pixel (build_catalogue.SCALE)
 MAX_W = 670           # CSS px: the width of an A4 page inside the margins (178 mm)
 MAX_H = 830           # CSS px: most of its height (220 mm), leaving room for a heading
@@ -119,8 +119,6 @@ def read(rel):
 
 def doc_id(rel):
     """An HTML id for a page: docs/devices/ssl4kge/README.md -> devices-ssl4kge."""
-    if rel == README:
-        return "readme"
     parts = rel.split("/")[1:-1] if rel.startswith("docs/") else rel.split("/")[:-1]
     return "-".join(parts)
 
@@ -243,19 +241,19 @@ def contents(devices):
     subs = "".join("<li>%s</li>" % item(r) for r in devices)
     return ('<nav class="toc"><h2>Contents</h2><ol>'
             "<li>%s</li><li>%s</li><li>%s<ol>%s</ol></li></ol></nav>"
-            % (item(README), item(MANUAL), item(CATALOGUE), subs))
+            % (item(FEATURES), item(MANUAL), item(CATALOGUE), subs))
 
 
 def main():
     devices = device_pages()
     # (page, heading shift): device pages sit one level below the catalogue in the outline
-    pages = [(README, 0), (MANUAL, 0), (CATALOGUE, 0)] + [(d, 1) for d in devices]
+    pages = [(FEATURES, 0), (MANUAL, 0), (CATALOGUE, 0)] + [(d, 1) for d in devices]
     included = {p for p, _ in pages}
 
     # The date the included pages last changed in git, so a rebuild of unchanged docs
     # gives the same cover.
     dated = subprocess.run(["git", "-C", REPO, "log", "-1", "--format=%cs", "--"]
-                           + [os.path.dirname(p) or p for p, _ in pages[:2]] + ["docs/devices"],
+                           + [os.path.dirname(p) for p, _ in pages[:2]] + ["docs/devices"],
                            capture_output=True, text=True).stdout.strip()
     body = ['<section class="cover"><img class="logo" src="%s" alt="PoormansConsole">'
             '<p>User documentation</p>'
@@ -287,7 +285,7 @@ def main():
             capture_output=True, text=True, timeout=180)
     if res.returncode or not os.path.isfile(OUT):
         fail("Chrome failed to print the PDF:\n%s" % res.stderr)
-    print("%s: %d documents (README, manual, catalogue and %d device pages)"
+    print("%s: %d documents (features, manual, catalogue and %d device pages)"
           % (os.path.relpath(OUT, REPO), len(pages), len(devices)))
 
 
